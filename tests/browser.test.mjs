@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { after, before, test } from 'node:test';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -34,12 +35,18 @@ after(() => new Promise(resolve => server.close(resolve)));
 
 const profiles = [
   ['桌機 Chromium', chromium, { viewport: { width: 1440, height: 900 } }],
-  ['手機 WebKit', webkit, devices['iPhone 13']],
-  ['平板 WebKit', webkit, devices['iPad (gen 7)']],
+  ['手機', webkit, devices['iPhone 13']],
+  ['平板', webkit, devices['iPad (gen 7)']],
 ];
+function launch(engine) {
+  const executablePath = process.env.LOCAL_CHROMIUM_PATH;
+  return executablePath ? chromium.launch({ executablePath, args: ['--disable-dev-shm-usage'] }) :
+    engine.launch();
+}
+
 for (const [name, engine, device] of profiles) {
   test(name + '：原站、體驗版與答題', { timeout: 40_000 }, async () => {
-    const browser = await engine.launch();
+    const browser = await launch(engine);
     try {
       const page = await browser.newPage(device);
       const errors = [];
@@ -58,6 +65,98 @@ for (const [name, engine, device] of profiles) {
       await page.locator('.opts button').first().click();
       await page.getByRole('button', { name: /下一步/ }).click();
       assert.match(await page.locator('#app').innerText(), /2\/10/);
+      assert.deepEqual(errors, []);
+    } finally {
+      await browser.close();
+    }
+  });
+}
+
+test('建置版本資訊與所有交付檔案的雜湊一致', async () => {
+  const response = await fetch(origin + '/version.json');
+  assert.equal(response.status, 200);
+  const version = await response.json();
+  assert.match(version.commit, /^[a-f0-9]{40}$/);
+  for (const [path, digest] of Object.entries(version.files)) {
+    const file = await fetch(origin + '/' + path);
+    assert.equal(file.status, 200, path);
+    assert.equal(createHash('sha256').update(Buffer.from(await file.arrayBuffer())).digest('hex'), digest, path);
+  }
+});
+
+for (const [name, engine, device] of profiles) {
+  test(name + '：豪華版路線、收藏、法規與體驗版存檔', { timeout: 80_000 }, async () => {
+    const browser = await launch(engine);
+    try {
+      const page = await browser.newPage(device);
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      page.on('response', response => {
+        if (response.status() >= 400) errors.push(response.status() + ': ' + response.url());
+      });
+      await page.addInitScript(() => {
+        if (!localStorage.getItem('tourismRPGPreview')) {
+          localStorage.setItem('tourismRPGPreview', JSON.stringify({
+            hero: 1, best: { 1: 60 }, wrong: ['0-v4-0'], sound: false, questionVersion: 4, futureField: 'retained',
+          }));
+        }
+      });
+      await page.goto(origin + '/deluxe/');
+      assert.equal(await page.locator('.case-grid .tile').count(), 7);
+      assert.match(await page.locator('.guild').innerText(), /凱伊.*Lv\. 1/s);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.getByRole('button', { name: '選擇冒險搭檔' }).click();
+      assert.equal(await page.locator('.hero-grid .tile').count(), 6);
+      await page.getByRole('button', { name: /露娜 Luna/ }).click();
+
+      for (let index = 0; index < 7; index++) {
+        await page.locator('.case-grid .tile').nth(index).click();
+        assert.equal(await page.locator('.route li').count(), 4);
+        await page.getByRole('button', { name: '返回總部' }).click();
+      }
+
+      await page.getByRole('button', { name: /錯題救援 \(1\)/ }).click();
+      await page.getByRole('button', { name: '開始調查' }).click();
+      await page.getByRole('button', { name: /銀行交易成功明細/ }).click();
+      await page.getByRole('button', { name: /下一步/ }).click();
+      await page.getByRole('button', { name: '返回總部' }).click();
+      assert.equal(await page.getByRole('button', { name: '錯題救援 (0)' }).count(), 1);
+
+      await page.locator('.case-grid .tile').first().click();
+      await page.getByRole('button', { name: '接受委託' }).click();
+      const answers = await page.evaluate(() => CASES[0].questions.map(question => question.options[question.correct]));
+      let checkpoints = 0;
+      for (const [position, answer] of answers.entries()) {
+        const checkpoint = page.getByRole('button', { name: '開始調查' });
+        if (await checkpoint.count()) {
+          checkpoints++;
+          assert.equal(await page.locator('.route [aria-current="step"]').count(), 1);
+          await checkpoint.click();
+        }
+        assert.match(await page.locator('#app > .row').innerText(), new RegExp((position + 1) + '/10'));
+        const option = page.locator('.opts button').filter({ hasText: answer });
+        assert.equal(await option.count(), 1);
+        await option.click();
+        assert.equal(await page.locator('.opts button:disabled').count(), 4);
+        await page.getByRole('button', { name: /下一步/ }).click();
+      }
+      assert.equal(checkpoints, 4);
+      assert.match(await page.locator('.reward').innerText(), /100 分/);
+      assert.match(await page.locator('.reward').innerText(), /升級至 Lv\. 2/);
+      await page.getByRole('button', { name: '返回總部' }).click();
+      await page.getByRole('button', { name: '榮耀收藏館' }).click();
+      assert.equal(await page.locator('.seal-label').count(), 2);
+      assert.equal(await page.locator('.medal').count(), 2);
+      await page.getByRole('button', { name: '返回總部' }).click();
+      await page.getByRole('button', { name: '法規圖鑑' }).click();
+      assert.equal(await page.locator('.dossier').count(), 7);
+      await page.getByText(/消失的訂房紀錄 · /).click();
+      assert.equal(await page.getByRole('link', { name: /臺北市政府法務局訂房爭議/ }).isVisible(), true);
+      await page.reload();
+      assert.match(await page.locator('.guild').innerText(), /露娜.*EXP 160/s);
+      const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('tourismRPGPreview')));
+      assert.equal(stored.futureField, 'retained');
+      assert.equal(stored.best[1], 60);
       assert.deepEqual(errors, []);
     } finally {
       await browser.close();

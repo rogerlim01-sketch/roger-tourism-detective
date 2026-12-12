@@ -1,0 +1,53 @@
+'use strict';
+
+const ministry = 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?';
+const tourism = article => ministry + 'pcode=K0110001&flno=' + article;
+const LEGAL_SOURCES = {
+  tourism3: ['發展觀光條例第 3 條', '中央及地方主管機關', tourism(3)],
+  tourism24: ['發展觀光條例第 24 條', '旅館業登記 · 民國 104 年 2 月 4 日修正', tourism(24)],
+  tourism25: ['發展觀光條例第 25 條', '民宿登記 · 民國 108 年 6 月 19 日修正', tourism(25)],
+  tourism26: ['發展觀光條例第 26 條', '旅行業核准及執照 · 條文版本見沿革', tourism(26)],
+  tourism27: ['發展觀光條例第 27 條', '旅行業務範圍及例外 · 民國 100 年 4 月 13 日修正', tourism(27)],
+  tourism30: ['發展觀光條例第 30 條', '旅行業保證金 · 條文版本見沿革', tourism(30)],
+  tourism31: ['發展觀光條例第 31 條', '責任保險及履約保證保險 · 民國 111 年 5 月 18 日修正', tourism(31)],
+  tourism32: ['發展觀光條例第 32 條', '領隊資格 · 民國 111 年 5 月 18 日修正，第 1 項於民國 112 年 7 月 1 日施行', tourism(32)],
+  tourism55: ['發展觀光條例第 55 條', '行政罰 · 民國 114 年 4 月 2 日修正', tourism(55)],
+  tourismHistory: ['發展觀光條例沿革', '查閱各條文修正及施行日', 'https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=K0110001'],
+  travel2: ['旅行業管理規則第 2 條', '交通部委任觀光署事項 · 法規整編版民國 115 年 9 月 18 日', ministry + 'pcode=K0110002&flno=2'],
+  travel66: ['旅行業管理規則第 66 條', '保險 · 法規整編版民國 115 年 9 月 18 日', ministry + 'pcode=K0110002&flno=66'],
+  eco2023: ['一次用旅宿用品限制使用對象及實施方式', '民國 112 年 7 月 17 日環署基字第 1121081126 號，114 年 1 月 1 日生效', 'https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg029132/ch07/type1/gov60/num20/Eg.pdf'],
+  eco2026: ['環境部修正一次用旅宿用品公告', '民國 115 年 12 月 1 日環部循字第 1156123499 號，第 4、5 項即日生效', 'https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032222/ch07/type1/gov60/num24/Eg.htm'],
+  rooms2017: ['個別旅客訂房定型化契約應記載及不得記載事項', '民國 106 年 1 月 24 日交路（一）字第 10682000635 號，即日生效', 'https://admin.taiwan.net.tw/fapi/ArtFile?c=1&id=1142&type=Regulation'],
+  taipei2026: ['臺北市政府法務局訂房爭議新聞稿', '民國 115 年 10 月 22 日 · 消保官說明與統計', 'https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&s=D7793B2923D5E7E6&sms=72544237BBE4C5F6'],
+  consumer4: ['消費者保護法第 4 條', '交易資訊與公平 · 法規整編版民國 104 年 6 月 17 日', ministry + 'pcode=J0170001&flno=4'],
+  consumer43: ['消費者保護法第 43 條', '申訴及企業處理期限 · 法規整編版民國 104 年 6 月 17 日', ministry + 'pcode=J0170001&flno=43'],
+  leader2023: ['領隊人員管理規則歷史條文', '民國 112 年 10 月 19 日發布並施行，供民國 113 年 6 月案情比對', 'https://law.moj.gov.tw/LawClass/LawOldVer.aspx?lnndate=20231019&lser=001&pcode=K0110022'],
+  emergency: ['外交部領事事務局海外急難說明', '2022 年 4 月 27 日發布，2026 年 7 月 7 日更新', 'https://www.boca.gov.tw/cp-88-245-94c13-1.html'],
+  civil224: ['民法第 224 條', '於法務部資料庫核對第 224 條，網站的尚未生效註記涉及其他條文', ministry + 'pcode=B0000001&flno=224'],
+  civil514: ['民法第 514 條之 5', '於法務部資料庫核對第 514 條之 5，網站的尚未生效註記涉及其他條文', ministry + 'pcode=B0000001&flno=514-5'],
+  foreign2016: ['國外旅遊定型化契約應記載及不得記載事項', '民國 105 年 9 月 13 日交路（一）字第 10582003605 號修正施行', 'https://admin.taiwan.net.tw/fapi/ArtFile?c=1&id=1005&type=Regulation'],
+};
+
+const DOSSIERS = [
+  { sources: ['tourism26', 'tourism27', 'tourismHistory', 'travel2'],
+    note: '先比對實際營業行為和執照。第 27 條第 3 項例外限於代售日常生活所需的國內客票。',
+    pending: '待核業者身分、事件當時的執照狀態、收款及開票紀錄。' },
+  { sources: ['eco2023', 'eco2026', 'rooms2017'],
+    note: '2026 年 2 月應先看原公告。公告列舉的一次用旅宿用品未包含可洗滌、重複使用的大浴巾；服務承諾另依當時訂房資訊核對。',
+    pending: '待核爭議交易成立時的用品揭示及訂房確認。' },
+  { sources: ['tourism24', 'tourism25', 'tourism55', 'tourismHistory', 'rooms2017'],
+    note: '先依實際經營事證辨認業態，旅館及民宿各有登記規定。房價爭議需另比對訂房成立及後續補價的資料。',
+    pending: '待核個案歷史登記、主管機關公文、原始訂房價格與退款結果。' },
+  { sources: ['tourism30', 'tourism31', 'travel2', 'travel66'],
+    note: '旅行業保證金、責任保險及履約保證保險的要件不同。先看公告異動類型，再核對行程有無履行及保險條件。',
+    pending: '待核 2026 年 11 月的原始異動名單及個別業者保單。' },
+  { sources: ['taipei2026', 'consumer4', 'consumer43'],
+    note: '北市公告的 405 件包括住宿、機票及其他交易。第 43 條的 15 日是企業應妥適處理的期限。',
+    pending: '個別交易的契約相對人、準據法、額外費用及賠付仍須逐筆查明。' },
+  { sources: ['tourism3', 'tourism26', 'tourism27', 'tourism32', 'tourismHistory', 'leader2023', 'emergency'],
+    note: '事件時間在 2024 年。當時領隊證核發與管理由交通部委任觀光署執行，個人領隊資格另與旅行業經營資格分開核對。',
+    pending: '待核當事人的有效證件、旅行業承辦關係、實際收款與個案裁處。' },
+  { sources: ['civil224', 'civil514', 'foreign2016'],
+    note: '出發前的通知不能直接套用以旅遊中為前提的第 20 點。第 21 點的兩倍以各項差額為計算基礎，適用仍須查可歸責性及約定內容。',
+    pending: '司法院裁判原文與確定狀態尚未取得，課堂敘述以教材摘要為限。' },
+];

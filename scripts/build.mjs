@@ -13,10 +13,8 @@ async function collect(directory) {
 }
 
 files.push('index.html', 'rpg-preview.html');
-try {
+if (process.env.CONTEXT !== 'production') {
   await collect('deluxe');
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
 }
 
 const commit = process.env.COMMIT_REF || process.env.GITHUB_SHA ||
