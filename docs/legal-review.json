@@ -678,20 +678,22 @@
       "answer": "出發前",
       "sources": [
         "civil514",
-        "foreign2016"
+        "foreign2016",
+        "court3016"
       ],
-      "applicabilityAndExplanation": "教材與轉載的日期顯示先通知後出發；缺司法院原文備查，不能把日期當成已核實的法院認定。",
-      "status": "hold"
+      "applicabilityAndExplanation": "官方判決記載原訂 2026 年 2 月 11 日起行，並依對話紀錄認定兩家旅行社於 1 月 7 日通知行程變更。答出發前。",
+      "status": "confirmed"
     },
     {
       "id": "07-02",
       "question": "旅客原定金的狀態？",
       "answer": "兩人共8萬元已退還",
       "sources": [
-        "foreign2016"
+        "foreign2016",
+        "court3016"
       ],
-      "applicabilityAndExplanation": "教材與轉載顯示 8 萬元為兩筆定金且已退；仍缺官方裁判或原始付款及退款文件。",
-      "status": "hold"
+      "applicabilityAndExplanation": "原答案與教材相符。官方裁判的被告答辯載收款旅行社稱於 1 月 12 日刷退共 8 萬元。上架題幹應寫「依裁判所載的業者答辯」，避免將答辯寫成法院另行認定的事實。",
+      "status": "confirmed"
     },
     {
       "id": "07-03",
@@ -700,9 +702,10 @@
       "sources": [
         "civil224",
         "civil514",
-        "foreign2016"
+        "foreign2016",
+        "court3016"
       ],
-      "applicabilityAndExplanation": "廣告、契約、預約及變更通知應交叉核對，對應原有服務與未能履行的原因。",
+      "applicabilityAndExplanation": "裁判所載的廣告、合團契約、訂位往來及通知紀錄可對應原題。AI 僅協助列出可查證的證據種類。",
       "status": "method"
     },
     {
@@ -711,19 +714,21 @@
       "answer": "需確認契約及B有無故意或過失",
       "sources": [
         "civil224",
-        "foreign2016"
+        "foreign2016",
+        "court3016"
       ],
-      "applicabilityAndExplanation": "原答案應補充辨認誰是債務人、履行輔助關係及故意過失。缺契約及裁判原文。",
-      "status": "hold"
+      "applicabilityAndExplanation": "裁判以定金收款與兩業者合團契約認定契約相對人與履行輔助人，再以第 224 條前段核對過失。委託未使原契約相對人自動免除責任。",
+      "status": "confirmed"
     },
     {
       "id": "07-05",
       "question": "不得任意變更旅遊內容對應哪條？",
       "answer": "民法第514條之5",
       "sources": [
-        "civil514"
+        "civil514",
+        "court3016"
       ],
-      "applicabilityAndExplanation": "第 514 條之 5 對變更原因、費用、旅客不同意及返程有四項規定；本題只定位規則，不判斷該案全部符合。",
+      "applicabilityAndExplanation": "第 514 條之 5 是旅客援引的變更法源。法院認定的要點另見裁判貳、三，不能把當事人援引的條文都寫成法院據以判決的理由。",
       "status": "confirmed"
     },
     {
@@ -732,9 +737,10 @@
       "answer": "民法第224條",
       "sources": [
         "civil224",
-        "foreign2016"
+        "foreign2016",
+        "court3016"
       ],
-      "applicabilityAndExplanation": "第 224 條為履行輔助人故意或過失規則；讀者應同時比對條文例外及旅遊契約不得記載第 10 點。",
+      "applicabilityAndExplanation": "第 224 條前段經一審實際引用。法院就行程揭示及業者聯繫往來判斷，難認有過失或未依廣告履行。另保留契約條款可能受規範限制的說明。",
       "status": "confirmed"
     },
     {
@@ -754,9 +760,10 @@
       "sources": [
         "civil224",
         "civil514",
-        "foreign2016"
+        "foreign2016",
+        "court3016"
       ],
-      "applicabilityAndExplanation": "這題是證據層級題。原答案應明示轉載及教材有缺口，案件仍待核官方裁判。",
+      "applicabilityAndExplanation": "原題寫的是未取得原文的假設情境，答案仍是明示轉載身分與待核範圍。2026 年 12 月 12 日已取得本案司法院原文。",
       "status": "confirmed"
     },
     {
@@ -776,10 +783,13 @@
       "sources": [
         "civil224",
         "civil514",
-        "foreign2016"
+        "foreign2016",
+        "court3016",
+        "civil249",
+        "consumer51"
       ],
-      "applicabilityAndExplanation": "第三方轉載指一審駁回，但司法院正本及確定狀態未核；正式題庫先封存本題。",
-      "status": "hold"
+      "applicabilityAndExplanation": "司法院原文確認 2026 年 10 月 21 日一審駁回。請求涉及民法第 249 條第 3 款、消保法第 51 條及旅遊契約。原文附上訴方式，不能據此判斷是否確定。",
+      "status": "confirmed"
     }
   ]
 }
