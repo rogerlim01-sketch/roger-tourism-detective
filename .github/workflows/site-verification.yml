@@ -1,0 +1,41 @@
+name: Site verification
+on:
+  push:
+    branches: [site-verification, main]
+  workflow_dispatch:
+  schedule:
+    - cron: '30 23 * * *'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout expected production source
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check public pages and compare deployed bytes
+        shell: bash
+        run: |
+          set -uo pipefail
+          failed=0
+          echo '## Production verification' >> "$GITHUB_STEP_SUMMARY"
+          echo "Expected main commit: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          for page in index.html rpg-preview.html; do
+            url="https://wondrous-gaufre-72aa69.netlify.app/$page"
+            if curl --fail --silent --show-error --location --retry 2 --max-time 45 "$url" -o "/tmp/$page"; then
+              if test -s "/tmp/$page" && cmp -s "$page" "/tmp/$page"; then
+                echo "- $page: reachable; exact content match" >> "$GITHUB_STEP_SUMMARY"
+              else
+                echo "- $page: content mismatch or missing local file; deployment not verified" >> "$GITHUB_STEP_SUMMARY"
+                failed=1
+              fi
+            else
+              echo "- $page: HTTP check failed" >> "$GITHUB_STEP_SUMMARY"
+              failed=1
+            fi
+          done
+          echo 'This checks two public files only, not gameplay, full deployment identity, or legal accuracy.' >> "$GITHUB_STEP_SUMMARY"
+          exit "$failed"
