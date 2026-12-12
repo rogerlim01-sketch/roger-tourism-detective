@@ -1,0 +1,795 @@
+{
+  "reviewedOn": "2026-12-12",
+  "originalCommit": "400b26b9711bd93f1dbffef536462fe0f7a99960",
+  "statusDefinitions": {
+    "confirmed": "就原題命題範圍完成初核。只在有足夠法規或官方資料時確認，不對外部個案擴張。",
+    "method": "查證或證據辨識題，沒有可單獨套用的法條構成要件。紀錄相關官方資料和答案推理。",
+    "hold": "欠缺個案原始資料、歷史名單、契約或官方裁判，原答案留存供複核。"
+  },
+  "items": [
+    {
+      "id": "01-01",
+      "question": "哪個線索最值得先查？",
+      "answer": "業者是否具合法旅行業資格",
+      "sources": [
+        "tourism26",
+        "tourism27"
+      ],
+      "applicabilityAndExplanation": "先查是否持有效執照及行為是否屬旅行業；低價只提示查核。缺業者識別碼與歷史執照紀錄。",
+      "status": "hold"
+    },
+    {
+      "id": "01-02",
+      "question": "哪一項仍待確認？",
+      "answer": "實際登記身分與契約",
+      "sources": [
+        "tourism26",
+        "tourism27"
+      ],
+      "applicabilityAndExplanation": "應查證登記和契約內容。報導中的主管機關說法不等同登記或交易紀錄，尚缺個別訂單及收款人。",
+      "status": "hold"
+    },
+    {
+      "id": "01-03",
+      "question": "AI應先協助什麼？",
+      "answer": "整理事實、疑點與官方搜尋詞",
+      "sources": [
+        "tourism26",
+        "tourism27"
+      ],
+      "applicabilityAndExplanation": "可用 AI 整理時間線與條文檢索詞。官方法律要求另以原文判斷，這題考查核方法。",
+      "status": "method"
+    },
+    {
+      "id": "01-04",
+      "question": "低價就一定違法嗎？",
+      "answer": "不能只憑價格判斷",
+      "sources": [
+        "tourism26",
+        "tourism27"
+      ],
+      "applicabilityAndExplanation": "經營資格與業務行為是法條要件；題設僅給低價，資訊不足以判定違法。",
+      "status": "confirmed"
+    },
+    {
+      "id": "01-05",
+      "question": "哪一條涉及旅行業經營資格？",
+      "answer": "發展觀光條例第26條",
+      "sources": [
+        "tourism26",
+        "tourismHistory"
+      ],
+      "applicabilityAndExplanation": "第 26 條涉及核准、公司登記及領取旅行業執照。題目問法條定位，沒有判定個別業者。",
+      "status": "confirmed"
+    },
+    {
+      "id": "01-06",
+      "question": "哪一條規範旅行業業務範圍？",
+      "answer": "發展觀光條例第27條",
+      "sources": [
+        "tourism27",
+        "tourismHistory"
+      ],
+      "applicabilityAndExplanation": "第 27 條第 1 項第 1、3 款分別對應客票代售、代購及旅遊安排。",
+      "status": "confirmed"
+    },
+    {
+      "id": "01-07",
+      "question": "非旅行業者代售客票的限制有無例外？",
+      "answer": "有日常生活所需國內交通客票的例外",
+      "sources": [
+        "tourism27",
+        "tourismHistory"
+      ],
+      "applicabilityAndExplanation": "第 27 條第 3 項例外是代售日常生活所需國內運輸客票。題設的國際客票不符合國內範圍。",
+      "status": "confirmed"
+    },
+    {
+      "id": "01-08",
+      "question": "旅客應先保存什麼？",
+      "answer": "匯款、訂單及對話紀錄",
+      "sources": [
+        "consumer43"
+      ],
+      "applicabilityAndExplanation": "保存匯款、訂單及對話可辨認交易相對人與原請求；正式申訴途徑可參照第 43 條。",
+      "status": "method"
+    },
+    {
+      "id": "01-09",
+      "question": "哪個來源最適合查執照？",
+      "answer": "觀光署官方旅行業資料",
+      "sources": [
+        "travel2",
+        "tourism26",
+        "licenseLookup"
+      ],
+      "applicabilityAndExplanation": "觀光署官方 FAQ 指向旅行業資料與保險查詢，支持原答案。該業者的歷史執照仍無個案證據。",
+      "status": "confirmed"
+    },
+    {
+      "id": "01-10",
+      "question": "最適當的案件結論？",
+      "answer": "若查證未具資格而經營旅行業務，可能違反規定",
+      "sources": [
+        "tourism26",
+        "tourism27",
+        "tourism55"
+      ],
+      "applicabilityAndExplanation": "欠缺歷史執照、收款及開票資料。只能以條件句說明可能的行政適用，無法就個案定責。",
+      "status": "hold"
+    },
+    {
+      "id": "02-01",
+      "question": "最重要的問題是？",
+      "answer": "減塑政策實際適用哪些用品",
+      "sources": [
+        "eco2023",
+        "rooms2017"
+      ],
+      "applicabilityAndExplanation": "先以 2025 年生效的原公告辨認用品，再與服務承諾比較；本案缺原始訂房畫面。",
+      "status": "hold"
+    },
+    {
+      "id": "02-02",
+      "question": "哪一項不能直接推論？",
+      "answer": "環保政策允許取消所有用品",
+      "sources": [
+        "eco2023"
+      ],
+      "applicabilityAndExplanation": "原公告第 1 項是指定用品清單，不能以其推得所有旅館用品均取消。",
+      "status": "confirmed"
+    },
+    {
+      "id": "02-03",
+      "question": "AI應如何整理？",
+      "answer": "區分一次性用品與必要用品",
+      "sources": [
+        "eco2023",
+        "rooms2017"
+      ],
+      "applicabilityAndExplanation": "原題的「必要用品」建議改為「可重複用品與契約有無承諾的服務」，避免從分類推導供應義務。",
+      "status": "method"
+    },
+    {
+      "id": "02-04",
+      "question": "飯店說減塑，所以一律不必說明服務內容？",
+      "answer": "需要修正",
+      "sources": [
+        "rooms2017",
+        "consumer4"
+      ],
+      "applicabilityAndExplanation": "房價所含服務屬訂房規範第 3 點相關範圍。須先確認訂房規範涵蓋該交易及訂約當時揭示。",
+      "status": "hold"
+    },
+    {
+      "id": "02-05",
+      "question": "減塑政策主要涉及？",
+      "answer": "公告列舉的液態盥洗保養用品及一次用個人衛生用品",
+      "sources": [
+        "eco2023",
+        "eco2026"
+      ],
+      "applicabilityAndExplanation": "事件時間應用原公告第 1、3 項，包含列舉的一次用液態及個人衛生用品。12 月修正第 4、5 項；可洗滌浴巾不在原列舉。",
+      "status": "confirmed"
+    },
+    {
+      "id": "02-06",
+      "question": "最能核對飯店承諾的資料？",
+      "answer": "訂房頁及訂房確認通知",
+      "sources": [
+        "rooms2017"
+      ],
+      "applicabilityAndExplanation": "題目問證據種類。訂房頁與確認通知應以成交當時版本為優先，缺一時需交叉核對。",
+      "status": "method"
+    },
+    {
+      "id": "02-07",
+      "question": "旅客抵達前應如何確認？",
+      "answer": "詢問用品提供情況並保留回覆",
+      "sources": [
+        "rooms2017"
+      ],
+      "applicabilityAndExplanation": "向業者確認並留存回覆可供辨認有無約定，未取得回覆時不得推定有變更。",
+      "status": "method"
+    },
+    {
+      "id": "02-08",
+      "question": "哪個是官方政策來源？",
+      "answer": "環境部官方公告及旅宿政策說明",
+      "sources": [
+        "eco2023",
+        "eco2026",
+        "lodgingPolicy"
+      ],
+      "applicabilityAndExplanation": "原公告是用品政策的法源；觀光署 2025 年 10 月 24 日說明可交叉核對非一次性備品與揭示做法。",
+      "status": "confirmed"
+    },
+    {
+      "id": "02-09",
+      "question": "若用品與承諾不符，先做什麼？",
+      "answer": "核對約定並向業者反映",
+      "sources": [
+        "rooms2017",
+        "consumer43"
+      ],
+      "applicabilityAndExplanation": "宜先核對服務約定與現場提供項目，再反映爭議；第 43 條提供申訴途徑。",
+      "status": "method"
+    },
+    {
+      "id": "02-10",
+      "question": "本案的偵探原則？",
+      "answer": "不要只看減塑兩字就下結論",
+      "sources": [
+        "eco2023",
+        "rooms2017"
+      ],
+      "applicabilityAndExplanation": "用途分類查原公告；房價所含服務查訂房文件。兩項分開核對，保留原題的證據辨識目標。",
+      "status": "method"
+    },
+    {
+      "id": "03-01",
+      "question": "除了漲價，哪項資訊更值得查？",
+      "answer": "住宿是否依法登記",
+      "sources": [
+        "tourism24",
+        "tourism25"
+      ],
+      "applicabilityAndExplanation": "住宿登記另查。媒體轉述地方機關說法，仍缺官方查處公文與查詢時點。",
+      "status": "hold"
+    },
+    {
+      "id": "03-02",
+      "question": "哪項證據適合確認原價格？",
+      "answer": "原訂單與付款紀錄",
+      "sources": [
+        "rooms2017"
+      ],
+      "applicabilityAndExplanation": "優先用成交時的訂單、付款、對話及確認書，排除僅詢價的紀錄。",
+      "status": "method"
+    },
+    {
+      "id": "03-03",
+      "question": "AI應協助區分哪些問題？",
+      "answer": "登記合法性與訂房價格爭議",
+      "sources": [
+        "tourism24",
+        "tourism25",
+        "rooms2017"
+      ],
+      "applicabilityAndExplanation": "分別整理業態資格與價格契約。AI 可協助分類，登記與合意仍以證據核查。",
+      "status": "method"
+    },
+    {
+      "id": "03-04",
+      "question": "平台上架就代表合法登記？",
+      "answer": "不能如此推論",
+      "sources": [
+        "tourism24",
+        "tourism25"
+      ],
+      "applicabilityAndExplanation": "平台刊登不是主管機關登記行為，無法作為取得旅館或民宿登記的充分證據。",
+      "status": "confirmed"
+    },
+    {
+      "id": "03-05",
+      "question": "旅館業登記主要對應哪一條？",
+      "answer": "發展觀光條例第24條",
+      "sources": [
+        "tourism24",
+        "tourism55"
+      ],
+      "applicabilityAndExplanation": "原答案第 24 條為旅館登記依據，第 55 條是未領證營業相關行政罰。欠主管機關認定與最終裁處。",
+      "status": "hold"
+    },
+    {
+      "id": "03-06",
+      "question": "民宿登記主要對應哪一條？",
+      "answer": "發展觀光條例第25條",
+      "sources": [
+        "tourism25",
+        "tourismHistory"
+      ],
+      "applicabilityAndExplanation": "第 25 條是民宿規範，用於比較。題目不可用新聞稱呼推定涉案住宿應適用第 25 條。",
+      "status": "confirmed"
+    },
+    {
+      "id": "03-07",
+      "question": "旅宿登記應向哪一層主管機關確認？",
+      "answer": "地方主管機關",
+      "sources": [
+        "tourism24",
+        "tourism25"
+      ],
+      "applicabilityAndExplanation": "旅館業及民宿登記均涉及地方主管機關。若改考觀光旅館，須另設題幹及法源。",
+      "status": "confirmed"
+    },
+    {
+      "id": "03-08",
+      "question": "業者沒有登記時，可以直接確定退款金額嗎？",
+      "answer": "不能，仍須查交易及相關規範",
+      "sources": [
+        "tourism55",
+        "rooms2017"
+      ],
+      "applicabilityAndExplanation": "裁罰與退費屬不同問題。個案退款需有契約、付款、取消或違約內容及相關文件。",
+      "status": "hold"
+    },
+    {
+      "id": "03-09",
+      "question": "哪項資訊最能應證合法性？",
+      "answer": "官方登記紀錄",
+      "sources": [
+        "tourism24",
+        "tourism25",
+        "lodgingLookup"
+      ],
+      "applicabilityAndExplanation": "觀光署官方合法旅宿查詢可支持查詢當下的狀態，歷史登記須另憑主管機關紀錄。",
+      "status": "method"
+    },
+    {
+      "id": "03-10",
+      "question": "最恰當的分析方式？",
+      "answer": "先核對旅宿資格，再分析價格與約定",
+      "sources": [
+        "tourism24",
+        "tourism25",
+        "rooms2017"
+      ],
+      "applicabilityAndExplanation": "分別查經營資格與交易價格，保留教材原結論的查證界線。",
+      "status": "method"
+    },
+    {
+      "id": "04-01",
+      "question": "停業名單代表什麼？",
+      "answer": "應確認異動原因與日期",
+      "sources": [
+        "travel2",
+        "travelStatus2026",
+        "travelStatusGuide"
+      ],
+      "applicabilityAndExplanation": "11 月 2 日版官方附件有 12 家廢撤照及 36 家停業期間紀錄，且列異動事由、日期或有效期間。停業是不同於廢照的分類。",
+      "status": "confirmed"
+    },
+    {
+      "id": "04-02",
+      "question": "旅客已付款，先查什麼？",
+      "answer": "契約與是否能履行行程",
+      "sources": [
+        "tourism31",
+        "travel66"
+      ],
+      "applicabilityAndExplanation": "付款後先確認自己交易的契約與行程能否履行，再查保障。",
+      "status": "method"
+    },
+    {
+      "id": "04-03",
+      "question": "AI應整理哪些角色？",
+      "answer": "旅客、旅行社、主管機關、保險公司",
+      "sources": [
+        "tourism31",
+        "travel66"
+      ],
+      "applicabilityAndExplanation": "保留原答案的四類角色；業者、旅客及保險公司必須對應同筆交易。",
+      "status": "method"
+    },
+    {
+      "id": "04-04",
+      "question": "停業就一定由保險全額退款？",
+      "answer": "需要修正",
+      "sources": [
+        "tourism31",
+        "travel66"
+      ],
+      "applicabilityAndExplanation": "停業不足以得出保險必然全額給付，還要看險種、事故條件與保額。",
+      "status": "confirmed"
+    },
+    {
+      "id": "04-05",
+      "question": "旅行業履約保證保險主要對應？",
+      "answer": "發展觀光條例第31條",
+      "sources": [
+        "tourism30",
+        "tourism31"
+      ],
+      "applicabilityAndExplanation": "第 30 條是保證金制度，第 31 條分別規定責任保險及履約保證保險。",
+      "status": "confirmed"
+    },
+    {
+      "id": "04-06",
+      "question": "財務困難致旅遊活動無法完成的保險規範，課堂查哪條？",
+      "answer": "旅行業管理規則第66條",
+      "sources": [
+        "travel66"
+      ],
+      "applicabilityAndExplanation": "第 66 條第 4 項涉及財務困難不能繼續經營而無力支付旅遊費用、使旅遊活動無法完成，並受保額限制。",
+      "status": "confirmed"
+    },
+    {
+      "id": "04-07",
+      "question": "誰掌握營運異動公告？",
+      "answer": "觀光署",
+      "sources": [
+        "travel2",
+        "travelStatus2026",
+        "travelStatusGuide"
+      ],
+      "applicabilityAndExplanation": "確認 2026 年 11 月 2 日版附件由觀光署提供；主管機關另有公告類型說明。",
+      "status": "confirmed"
+    },
+    {
+      "id": "04-08",
+      "question": "公告是否等於政府直接退款？",
+      "answer": "不等於",
+      "sources": [
+        "travel2",
+        "travel66"
+      ],
+      "applicabilityAndExplanation": "行政名單更新不直接成立給付。保險給付須符合第 66 條或個案保單條件。",
+      "status": "confirmed"
+    },
+    {
+      "id": "04-09",
+      "question": "業者尚未妥善回覆時，何者較完整？",
+      "answer": "保存證據、向業者申訴並查保障",
+      "sources": [
+        "consumer43",
+        "travel66"
+      ],
+      "applicabilityAndExplanation": "可保留交易文件、向業者等適當管道反映，再依保單及事故查保障。",
+      "status": "method"
+    },
+    {
+      "id": "04-10",
+      "question": "最精確的結論？",
+      "answer": "按異動原因、契約與保險條件逐案確認",
+      "sources": [
+        "travel2",
+        "travel66",
+        "travelStatus2026",
+        "travelStatusGuide"
+      ],
+      "applicabilityAndExplanation": "已核當期 11 月 2 日官方名單；受影響旅行契約及保單未齊，個別公司是否履約或理賠仍待核。",
+      "status": "hold"
+    },
+    {
+      "id": "05-01",
+      "question": "抵達飯店查無訂單，先找誰？",
+      "answer": "平台與飯店協助核對",
+      "sources": [
+        "taipei2026"
+      ],
+      "applicabilityAndExplanation": "北市消保官建議先確認訂單與立即聯絡平台，並可與旅宿核對是否保留房間。",
+      "status": "confirmed"
+    },
+    {
+      "id": "05-02",
+      "question": "405件申訴是否全是查無訂單？",
+      "answer": "不是，包含其他旅遊交易",
+      "sources": [
+        "taipei2026"
+      ],
+      "applicabilityAndExplanation": "北市 2026 年 10 月 22 日原新聞稿涵蓋住宿、機票及其他旅遊交易，統計不能寫成 405 筆查無訂單。",
+      "status": "confirmed"
+    },
+    {
+      "id": "05-03",
+      "question": "AI應協助整理什麼？",
+      "answer": "角色關係、交易流程及待查證資料",
+      "sources": [
+        "taipei2026",
+        "consumer4"
+      ],
+      "applicabilityAndExplanation": "整理角色、流程與文件。平台轉售、同步等情形是可能原因，不是每筆交易的既定事實。",
+      "status": "method"
+    },
+    {
+      "id": "05-04",
+      "question": "平台涉及第三方就完全免責？",
+      "answer": "不能如此推論",
+      "sources": [
+        "taipei2026",
+        "consumer4"
+      ],
+      "applicabilityAndExplanation": "北市指出第三方參與不足以免除平台依法或依約責任；實際責任須另查契約。",
+      "status": "confirmed"
+    },
+    {
+      "id": "05-05",
+      "question": "交易資訊充分正確主要對應哪條？",
+      "answer": "消費者保護法第4條",
+      "sources": [
+        "consumer4"
+      ],
+      "applicabilityAndExplanation": "第 4 條直接規範企業提供充分、正確資訊與維護交易公平，與題目對應。",
+      "status": "confirmed"
+    },
+    {
+      "id": "05-06",
+      "question": "消費申訴管道主要對應哪條？",
+      "answer": "消費者保護法第43條",
+      "sources": [
+        "consumer43"
+      ],
+      "applicabilityAndExplanation": "第 43 條第 1 項列申訴對象，第 2 項為十五日妥適處理，第 3 項為未處理時可向地方消保官申訴。",
+      "status": "confirmed"
+    },
+    {
+      "id": "05-07",
+      "question": "飯店最可能掌握什麼？",
+      "answer": "實際訂單與房況",
+      "sources": [
+        "taipei2026"
+      ],
+      "applicabilityAndExplanation": "飯店適合確認有無登錄客房與現場房況；不應將推定等同取得個案紀錄。",
+      "status": "method"
+    },
+    {
+      "id": "05-08",
+      "question": "平台最可能掌握什麼？",
+      "answer": "交易條款與客服退款紀錄",
+      "sources": [
+        "taipei2026",
+        "consumer4"
+      ],
+      "applicabilityAndExplanation": "平台適合提供交易條款、客服紀錄與退款狀態，仍須核對版本及相對人。",
+      "status": "method"
+    },
+    {
+      "id": "05-09",
+      "question": "臨時另找住宿後應保留？",
+      "answer": "確認信、付款、客服及額外支出單據",
+      "sources": [
+        "taipei2026"
+      ],
+      "applicabilityAndExplanation": "北市原新聞稿建議留存訂房頁、確認信、付款、聯繫及額外住宿或交通支出單據。",
+      "status": "confirmed"
+    },
+    {
+      "id": "05-10",
+      "question": "本案最恰當的結論？",
+      "answer": "先查約定、第三方關係及適用法律",
+      "sources": [
+        "taipei2026",
+        "consumer4",
+        "consumer43"
+      ],
+      "applicabilityAndExplanation": "欠個別交易條款、相對人及適用法律資料，官方新聞稿只能支持一般查證方向。",
+      "status": "hold"
+    },
+    {
+      "id": "06-01",
+      "question": "最值得查的資格？",
+      "answer": "領隊證及旅行業執照",
+      "sources": [
+        "tourism26",
+        "tourism27",
+        "tourism32",
+        "leader2023"
+      ],
+      "applicabilityAndExplanation": "個人領隊執業證與業者執照適用對象不同；判斷烏茲別克行程時另看歷史規則第 4 條的證照分類。",
+      "status": "confirmed"
+    },
+    {
+      "id": "06-02",
+      "question": "哪一項還沒有確認？",
+      "answer": "主管機關最終裁處",
+      "sources": [
+        "tourism27",
+        "tourism55"
+      ],
+      "applicabilityAndExplanation": "公視報導支持爭議背景，未獲主管機關個案最終裁處及理由。",
+      "status": "hold"
+    },
+    {
+      "id": "06-03",
+      "question": "AI應如何列出旅行社角色？",
+      "answer": "若有承辦才列出並註明待查",
+      "sources": [
+        "tourism26",
+        "tourism27",
+        "leader2023"
+      ],
+      "applicabilityAndExplanation": "無實際委任、收款及契約證據前，旅行社是否承辦應列待查。",
+      "status": "method"
+    },
+    {
+      "id": "06-04",
+      "question": "有領隊證就能自行收費經營旅行團？",
+      "answer": "需要核對經營資格與實際行為",
+      "sources": [
+        "tourism26",
+        "tourism27",
+        "tourism32",
+        "leader2023"
+      ],
+      "applicabilityAndExplanation": "領隊執業資格不能替代旅行業經營資格。是否屬旅行業經營要用招攬、收費與安排的事證判斷。",
+      "status": "confirmed"
+    },
+    {
+      "id": "06-05",
+      "question": "中央主管機關依第3條是？",
+      "answer": "交通部",
+      "sources": [
+        "tourism3",
+        "tourismHistory"
+      ],
+      "applicabilityAndExplanation": "第 3 條中央主管機關為交通部；和第 2 條規則委任機制有別。",
+      "status": "confirmed"
+    },
+    {
+      "id": "06-06",
+      "question": "領隊人員執業證核發及管理依管理規則第2條委任哪個機關？",
+      "answer": "交通部觀光署",
+      "sources": [
+        "leader2023"
+      ],
+      "applicabilityAndExplanation": "事件時適用民國 112 年 10 月 19 日歷史版本，第 2 條已規定委任交通部觀光署。",
+      "status": "confirmed"
+    },
+    {
+      "id": "06-07",
+      "question": "領隊執業條件主要對應哪一條？",
+      "answer": "發展觀光條例第32條",
+      "sources": [
+        "tourism32",
+        "tourismHistory",
+        "leader2023"
+      ],
+      "applicabilityAndExplanation": "第 32 條第 1 項於 2023 年 7 月 1 日施行，早於 2024 年 6 月。題目問法源定位。個人證件狀態未核。",
+      "status": "confirmed"
+    },
+    {
+      "id": "06-08",
+      "question": "海外急難協助可能找誰？",
+      "answer": "外交部或駐外館處",
+      "sources": [
+        "emergency",
+        "leader2023"
+      ],
+      "applicabilityAndExplanation": "海外急難救助屬外交部與駐外館處協助範圍，與資格主管機關不同。題目問一般適當對象。",
+      "status": "confirmed"
+    },
+    {
+      "id": "06-09",
+      "question": "誰掌握付款紀錄？",
+      "answer": "旅客與收款方",
+      "sources": [
+        "tourism27"
+      ],
+      "applicabilityAndExplanation": "由付款人及收款方查匯款與交易資料。明細能支持收付款，尚需比對契約關係。",
+      "status": "method"
+    },
+    {
+      "id": "06-10",
+      "question": "本案最恰當的判斷？",
+      "answer": "查證個人資格、承辦資格及實際交易",
+      "sources": [
+        "tourism26",
+        "tourism27",
+        "tourism32",
+        "leader2023"
+      ],
+      "applicabilityAndExplanation": "缺當事人執業證、旅行業實際承辦、收款與主管機關結果，只能列判斷要件。",
+      "status": "hold"
+    },
+    {
+      "id": "07-01",
+      "question": "變更發生在何時？",
+      "answer": "出發前",
+      "sources": [
+        "civil514",
+        "foreign2016",
+        "court3016"
+      ],
+      "applicabilityAndExplanation": "官方判決記載原訂 2026 年 2 月 11 日起行，並依對話紀錄認定兩家旅行社於 1 月 7 日通知行程變更。答出發前。",
+      "status": "confirmed"
+    },
+    {
+      "id": "07-02",
+      "question": "旅客原定金的狀態？",
+      "answer": "兩人共8萬元已退還",
+      "sources": [
+        "foreign2016",
+        "court3016"
+      ],
+      "applicabilityAndExplanation": "原答案與教材相符。官方裁判的被告答辯載收款旅行社稱於 1 月 12 日刷退共 8 萬元。上架題幹應寫「依裁判所載的業者答辯」，避免將答辯寫成法院另行認定的事實。",
+      "status": "confirmed"
+    },
+    {
+      "id": "07-03",
+      "question": "AI最應協助找哪些證據？",
+      "answer": "廣告、契約、訂位及通知紀錄",
+      "sources": [
+        "civil224",
+        "civil514",
+        "foreign2016",
+        "court3016"
+      ],
+      "applicabilityAndExplanation": "裁判所載的廣告、合團契約、訂位往來及通知紀錄可對應原題。AI 僅協助列出可查證的證據種類。",
+      "status": "method"
+    },
+    {
+      "id": "07-04",
+      "question": "A委託B安排，所以A一定無責？",
+      "answer": "需確認契約及B有無故意或過失",
+      "sources": [
+        "civil224",
+        "foreign2016",
+        "court3016"
+      ],
+      "applicabilityAndExplanation": "裁判以定金收款與兩業者合團契約認定契約相對人與履行輔助人，再以第 224 條前段核對過失。委託未使原契約相對人自動免除責任。",
+      "status": "confirmed"
+    },
+    {
+      "id": "07-05",
+      "question": "不得任意變更旅遊內容對應哪條？",
+      "answer": "民法第514條之5",
+      "sources": [
+        "civil514",
+        "court3016"
+      ],
+      "applicabilityAndExplanation": "第 514 條之 5 是旅客援引的變更法源。法院認定的要點另見裁判貳、三，不能把當事人援引的條文都寫成法院據以判決的理由。",
+      "status": "confirmed"
+    },
+    {
+      "id": "07-06",
+      "question": "履行輔助人故意或過失的規範？",
+      "answer": "民法第224條",
+      "sources": [
+        "civil224",
+        "foreign2016",
+        "court3016"
+      ],
+      "applicabilityAndExplanation": "第 224 條前段經一審實際引用。法院就行程揭示及業者聯繫往來判斷，難認有過失或未依廣告履行。另保留契約條款可能受規範限制的說明。",
+      "status": "confirmed"
+    },
+    {
+      "id": "07-07",
+      "question": "國外旅遊契約規範第20點可直接套用本案？",
+      "answer": "不可直接套用，先看旅遊中與出發前的差異",
+      "sources": [
+        "foreign2016"
+      ],
+      "applicabilityAndExplanation": "第 20 點以旅遊中及不可抗力或不可歸責為前提。若題設為出發前，不能直接援引。",
+      "status": "confirmed"
+    },
+    {
+      "id": "07-08",
+      "question": "未取得司法院裁判原文時，如何呈現一審理由？",
+      "answer": "標為教材及公開轉載摘要，待核原文",
+      "sources": [
+        "civil224",
+        "civil514",
+        "foreign2016",
+        "court3016"
+      ],
+      "applicabilityAndExplanation": "原題寫的是未取得原文的假設情境，答案仍是明示轉載身分與待核範圍。2026 年 12 月 12 日已取得本案司法院原文。",
+      "status": "confirmed"
+    },
+    {
+      "id": "07-09",
+      "question": "AI說景點取消必賠兩倍團費，如何修正？",
+      "answer": "須符合相關條件；第21點的基礎為各該差額",
+      "sources": [
+        "foreign2016"
+      ],
+      "applicabilityAndExplanation": "第 21 點要求可歸責且未達約定，原則是各項差額兩倍，未說明差額時另有至少旅費 5% 的規定。",
+      "status": "confirmed"
+    },
+    {
+      "id": "07-10",
+      "question": "如何描述本案裁判？",
+      "answer": "一審駁回，尚未確認是否確定",
+      "sources": [
+        "civil224",
+        "civil514",
+        "foreign2016",
+        "court3016",
+        "civil249",
+        "consumer51"
+      ],
+      "applicabilityAndExplanation": "司法院原文確認 2026 年 10 月 21 日一審駁回。請求涉及民法第 249 條第 3 款、消保法第 51 條及旅遊契約。原文附上訴方式，不能據此判斷是否確定。",
+      "status": "confirmed"
+    }
+  ]
+}
