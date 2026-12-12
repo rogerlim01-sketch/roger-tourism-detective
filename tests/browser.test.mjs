@@ -163,3 +163,44 @@ for (const [name, engine, device] of profiles) {
     }
   });
 }
+
+test('七案完整通關、公會總章及隨機挑戰', { timeout: 100_000 }, async () => {
+  const browser = await launch(chromium);
+  try {
+    const page = await browser.newPage();
+    await page.goto(origin + '/deluxe/');
+    const answers = await page.evaluate(() => CASES.map(record =>
+      record.questions.map(question => question.options[question.correct])));
+    assert.equal(answers.flat().length, 70);
+    const homeButton = page.getByRole('button', { name: '返回總部' });
+    for (const [index, caseAnswers] of answers.entries()) {
+      await page.locator('.case-grid .tile').nth(index).click();
+      await page.getByRole('button', { name: '接受委託' }).click();
+      for (const answer of caseAnswers) {
+        const checkpoint = page.getByRole('button', { name: '開始調查' });
+        if (await checkpoint.count()) await checkpoint.click();
+        const options = page.locator('.opts button');
+        const labels = await options.allTextContents();
+        const choice = labels.findIndex(label => label.slice(2) === answer);
+        assert.ok(choice >= 0, answer);
+        await options.nth(choice).click();
+        await page.getByRole('button', { name: /下一步/ }).click();
+      }
+      assert.match(await page.locator('.score').innerText(), /100 分/);
+      await homeButton.click();
+    }
+    assert.match(await page.locator('.guild').innerText(), /Lv\. 8.*EXP 700.*7\/7/s);
+    await page.getByRole('button', { name: '榮耀收藏館' }).click();
+    assert.equal(await page.getByText('皇家公會總章 · 七案全破').count(), 1);
+    assert.equal(await page.locator('.medal').count(), 8);
+    assert.ok(await page.locator('.medal').evaluateAll(images => Promise.all(images.map(
+      async image => { await image.decode(); return image.naturalWidth > 0; }
+    )).then(results => results.every(Boolean))));
+    await homeButton.click();
+    await page.getByRole('button', { name: '隨機挑戰' }).click();
+    await page.getByRole('button', { name: '開始調查' }).click();
+    assert.match(await page.locator('#app > .row').innerText(), /1\/15/);
+  } finally {
+    await browser.close();
+  }
+});
