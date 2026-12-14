@@ -132,3 +132,37 @@
 .reader button {padding:.25rem .55rem}
 }
 @media(prefers-reduced-motion:reduce){.reader img,.speech,.pouch .earned{animation:none}}
+
+/* Dialogue performance */
+.speaker {display:block;position:relative;isolation:isolate;transform-origin:50% 85%;--jaw:0}
+.talk {grid-template-columns:clamp(86px,18vw,144px) minmax(0,1fr)}
+.talk .speaker img,.reader .speaker img {animation:none;display:block;width:100%;margin:0}
+.lip-layer {position:absolute;inset:2px;width:calc(100% - 4px);pointer-events:none}
+.reader .lip-layer {inset:3px;width:calc(100% - 6px)}
+.lip {transform:scaleY(var(--jaw));transition:transform 52ms linear}
+.speaking .speaker {animation:nod 1.1s ease-in-out infinite}
+.speaking .speaker img {border-color:#ffdc8b;box-shadow:0 0 17px #eeb45666}
+.pulse {display:none;position:absolute;bottom:1%;left:50%;transform:translateX(-50%);align-items:center;justify-content:center;gap:3px;height:21px;width:43px;border:1px solid #d7bb83;border-radius:12px;background:#07172ef5}
+.speaking .pulse {display:flex}
+.pulse b {width:3px;background:#ffdc97;border-radius:3px;height:12px;animation:meter .38s infinite alternate}
+.pulse b:nth-child(2) {animation-delay:-.25s}
+.pulse b:nth-child(3) {animation-delay:-.12s}
+.pulse b:nth-child(4) {animation-delay:-.34s}
+.pause .pulse b {animation:none;height:3px}
+.typing span {opacity:0}
+.typing .lit {opacity:1;animation:ink .23s ease-out}
+#app .skip-line {display:block;visibility:hidden;font-size:.82rem;min-height:32px;padding:.12rem .5rem;color:#f6d48d;background:transparent;border:1px solid #ad905577;margin:.15rem 0 .15rem auto}
+:is(.speaking,.waiting) {cursor:pointer}
+#app :is(.speaking,.waiting) .skip-line {visibility:visible}
+@keyframes ink {from {color:#ffe790;text-shadow:0 0 8px #f7ae52}}
+@keyframes nod {0%,100% {transform:rotate(-.7deg)} 45% {transform:translateY(-2px) rotate(1.1deg) scale(1.025)} 70% {transform:rotate(.3deg)}}
+@keyframes meter {from {transform:scaleY(.22)} to {transform:scaleY(1)}}
+@media(max-width:640px){
+  .reader .speaker {width:106px;margin:0 auto -.9rem}
+  .talk {gap:.55rem;grid-template-columns:clamp(72px,21vw,105px) minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  #app .skip-line,.pulse,.lip-layer {display:none}
+  .speaking .speaker,.typing .lit {animation:none}
+  .typing span {opacity:1}
+}
