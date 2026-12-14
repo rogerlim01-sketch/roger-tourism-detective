@@ -371,3 +371,37 @@ test('從地圖追問說書人及使用小助手', async()=>{
     assert.equal(await page.locator('.earned').count(),1);
   } finally {await browser.close();}
 });
+
+test('逐字對話、跳過、換段、搭檔提示與減少動畫', async () => {
+  const browser = await launch(chromium);
+  try {
+    const page = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference'});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.goto(origin+'/deluxe/');
+    await page.locator('.case-grid .tile').first().click();
+    await page.locator('.reader.speaking .lit').first().waitFor();
+    await page.locator('.reader .skip-line').click();
+    assert.equal(await page.locator('.typing').count(),0);
+    await page.locator('[data-action=nextLine]').click();
+    await page.locator('.reader.speaking').waitFor();
+    await page.locator('[data-action=start]').click();
+    await page.locator('[data-action=question]').click();
+    await page.locator('.talk.speaking .lit').first().waitFor();
+    const y=await page.locator('.opts').evaluate(el=>el.offsetTop);
+    await page.locator('.talk.speaking').screenshot({path:'output/playwright/speaking.png'});
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.opts').evaluate(el=>el.offsetTop),y);
+    await page.locator('.whisper summary').click();
+    await page.locator('.whisper .speaking').waitFor();
+    await page.locator('.whisper .speaking p').click();
+    await page.locator('.opts button').first().click();
+    await page.locator('#feedback .speaking').waitFor();
+    await page.locator('#feedback .typing').waitFor({state:'detached',timeout:9000});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.locator('[data-action=next]').click();
+    assert.equal(await page.locator('.typing').count(),0);
+    assert.deepEqual(errors,[]);
+  } finally {await browser.close();}
+});

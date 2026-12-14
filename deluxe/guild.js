@@ -317,7 +317,8 @@ function answer(index) {
     <p><strong>正解</strong> ${question.options[question.correct]}</p>
     <button class="primary" data-action="next">下一步 →</button>`;
   burst(correct);
-  feedback.querySelector('button').focus();
+  feedback.querySelector('[data-action=next]').focus();
+  playLine(feedback.querySelector('.talk'));
 }
 
 function next() {
@@ -513,5 +514,6 @@ app.addEventListener('click', event => {
   }
 });
 
+installDialogue(app);
 home(false);
 showVersion();

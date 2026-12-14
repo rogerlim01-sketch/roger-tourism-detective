@@ -39,7 +39,7 @@ const hooks = [
 const praise = ['這條線索接上了！','兩份資料對得起來了。','抓到關鍵了，搭檔！','證據到手，繼續追！','你找出了那個容易忽略的細節。','這一筆，記進調查簿！'];
 function talk(line,style='') {
   const [name,role] = heroes[player.hero];
-  return `<div class="talk ${style}">${portrait(player.hero)}<div><small>${name} · ${role}｜遊戲對話</small><p>${line}</p></div></div>`;
+  return `<div class="talk ${style}">${speaker(portrait(player.hero),heroes[player.hero][2])}<div><small>${name} · ${role}</small><p>${line}</p>${skipLine}</div></div>`;
 }
 function burst(good) {
   const node=app.querySelector('.talk.hit,.talk.miss');
@@ -87,7 +87,7 @@ const chronicles = [
 function testimony(i, page) {
   const labels=['事件起因','後續發展','調查方向'];
   return `<div class="chapter">${labels[page]}　${page+1} / 3</div>
-    <p class="speech">${chronicles[i][page]}</p>
+    <p class="speech">${chronicles[i][page]}</p>${skipLine}
     <div class="row">${page ? '<button data-action="previousLine">上一段</button>' : ''}
     ${page<2 ? `<button data-action="nextLine">${page?'該查什麼？':'後來呢？'} ▸</button>` :
     '<button data-action="restartStory">重看案情</button>'}</div>`;
@@ -95,14 +95,16 @@ function testimony(i, page) {
 function tell(delta) {
   const panel=app.querySelector('.testimony');
   const page=Math.max(0,Math.min(2,Number(panel.dataset.page)+delta));
+  finishLine();
   panel.dataset.page=page;
   panel.innerHTML=testimony(Number(panel.dataset.file),page);
-  panel.querySelector('button:last-child').focus({preventScroll:true});
+  panel.querySelector('.row button:last-child').focus({preventScroll:true});
+  playLine(panel.closest('.reader'));
 }
 function narrator(i) {
   return `<div class="story-stage">
     ${scene(i)}
-    <div class="reader"><img src="assets/iris.webp" alt="伊莉絲" width="620" height="620">
+    <div class="reader">${speaker('<img src="assets/iris.webp" alt="伊莉絲" width="620" height="620">','iris')}
     <div><strong>伊莉絲 · 公會說書人</strong>
     <div class="testimony" aria-live="polite" data-page="0" data-file="${i}">${testimony(i,0)}</div></div></div>
   </div>`;
