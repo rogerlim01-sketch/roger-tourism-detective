@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { after, before, test } from 'node:test';
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium, devices, webkit } from 'playwright';
 
@@ -14,6 +14,8 @@ const types = {
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
 };
+const legalReview = JSON.parse(await readFile('docs/legal-review.json', 'utf8'));
+const pendingLegalCount = legalReview.items.filter(item => item.status === 'hold').length;
 let origin;
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;
@@ -28,7 +30,11 @@ const server = createServer(async (request, response) => {
   }
 });
 before(async () => {
-  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  await mkdir('output/playwright', { recursive: true });
   origin = 'http://127.0.0.1:' + server.address().port;
 });
 after(() => new Promise(resolve => server.close(resolve)));
@@ -103,10 +109,12 @@ for (const [name, engine, device] of profiles) {
       });
       await page.goto(origin + '/deluxe/');
       assert.equal(await page.locator('.case-grid .tile').count(), 7);
+      await page.screenshot({ path: 'output/playwright/' + name + '-home.png', fullPage: true });
       assert.match(await page.locator('.guild').innerText(), /凱伊.*Lv\. 1/s);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.getByRole('button', { name: '選擇冒險搭檔' }).click();
       assert.equal(await page.locator('.hero-grid .tile').count(), 6);
+      await page.screenshot({ path: 'output/playwright/' + name + '-heroes.png', fullPage: true });
       await page.getByRole('button', { name: /露娜 Luna/ }).click();
 
       for (let index = 0; index < 7; index++) {
@@ -142,6 +150,7 @@ for (const [name, engine, device] of profiles) {
       }
       assert.equal(checkpoints, 4);
       assert.match(await page.locator('.reward').innerText(), /100 分/);
+      await page.screenshot({ path: 'output/playwright/' + name + '-reward.png', fullPage: true });
       assert.match(await page.locator('.reward').innerText(), /升級至 Lv\. 2/);
       await page.getByRole('button', { name: '返回總部' }).click();
       await page.getByRole('button', { name: '榮耀收藏館' }).click();
@@ -150,8 +159,11 @@ for (const [name, engine, device] of profiles) {
       await page.getByRole('button', { name: '返回總部' }).click();
       await page.getByRole('button', { name: '法規圖鑑' }).click();
       assert.equal(await page.locator('.dossier').count(), 7);
+      await page.locator('.review-question').first().waitFor({ state: 'attached' });
+      assert.equal(await page.locator('.review-question').count(), 70);
+      assert.ok((await page.locator('#review-status').innerText()).includes(pendingLegalCount + ' 題待核'));
       await page.getByText(/消失的訂房紀錄 · /).click();
-      assert.equal(await page.getByRole('link', { name: /臺北市政府法務局訂房爭議/ }).isVisible(), true);
+      assert.equal(await page.getByRole('link', { name: /臺北市政府法務局訂房爭議/ }).first().isVisible(), true);
       await page.reload();
       assert.match(await page.locator('.guild').innerText(), /露娜.*EXP 160/s);
       const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('tourismRPGPreview')));
@@ -203,4 +215,84 @@ test('七案完整通關、公會總章及隨機挑戰', { timeout: 100_000 }, a
   } finally {
     await browser.close();
   }
+});
+
+
+test('損毀存檔容錯、原始備份與最新高分保護', { timeout: 60_000 }, async () => {
+  const browser = await launch(chromium);
+  try {
+    for (const value of ['{broken', '[]', '{"hero":"constructor"}', '{"hero":{"toString":3}}']) {
+      const page = await browser.newPage();
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      await page.addInitScript(raw => localStorage.setItem('tourismRPGPreview', raw), value);
+      await page.goto(origin + '/deluxe/');
+      assert.match(await page.locator('.guild').innerText(), /亞瑟/);
+      await page.getByRole('button', { name: '選擇冒險搭檔' }).click();
+      await page.getByRole('button', { name: /露娜 Luna/ }).click();
+      assert.equal(await page.evaluate(() => localStorage.getItem('tourismRPGPreview:before-deluxe')), value);
+      assert.deepEqual(errors, []);
+      await page.close();
+    }
+    const page = await browser.newPage();
+    await page.goto(origin + '/deluxe/');
+    // A storage write can arrive before its cross-tab event is delivered.
+    await page.evaluate(() => localStorage.setItem('tourismRPGPreview', JSON.stringify({
+      hero: 2, best: { 6: 100 }, futureField: 'newer', questionVersion: 4,
+    })));
+    await page.getByRole('button', { name: '選擇冒險搭檔' }).click();
+    await page.getByRole('button', { name: /露娜 Luna/ }).click();
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('tourismRPGPreview')));
+    assert.equal(saved.best[6], 100);
+    assert.equal(saved.futureField, 'newer');
+    assert.equal(saved.hero, 4);
+  } finally { await browser.close(); }
+});
+
+test('關卡離開需確認、重複下一步不跳題', { timeout: 40_000 }, async () => {
+  const browser = await launch(chromium);
+  try {
+    const page = await browser.newPage();
+    await page.goto(origin + '/deluxe/');
+    await page.locator('.case-grid .tile').first().click();
+    await page.getByRole('button', { name: '接受委託' }).click();
+    page.once('dialog', dialog => dialog.dismiss());
+    await page.getByRole('button', { name: '返回總部' }).click();
+    assert.equal(await page.getByRole('button', { name: '開始調查' }).count(), 1);
+    await page.getByRole('button', { name: '開始調查' }).click();
+    await page.locator('.opts button').first().click();
+    await page.evaluate(() => { next(); next(); });
+    assert.match(await page.locator('#app > .row').innerText(), /2\/10/);
+  } finally { await browser.close(); }
+});
+
+
+test('逐題法規檔案載入失敗可重試且離頁不覆寫', { timeout: 40_000 }, async () => {
+  const browser = await launch(chromium);
+  try {
+    const page = await browser.newPage();
+    await page.route('**/deluxe/legal-review.json', route => route.fulfill({ status: 503, body: 'unavailable' }));
+    await page.goto(origin + '/deluxe/');
+    await page.getByRole('button', { name: '法規圖鑑' }).click();
+    await page.getByRole('button', { name: '重新載入查證紀錄' }).waitFor();
+    await page.unroute('**/deluxe/legal-review.json');
+    await page.getByRole('button', { name: '重新載入查證紀錄' }).click();
+    await page.locator('.review-question').first().waitFor({ state: 'attached' });
+    assert.equal(await page.locator('.review-question').count(), 70);
+    assert.equal(await page.locator('.review-status').filter({ hasText: '待核・未通過' }).count(), pendingLegalCount);
+    await page.locator('.dossier > summary').first().click();
+    await page.locator('.review-question > summary').first().click();
+    assert.match(await page.locator('.review-question').first().innerText(), /事件時點的執照/);
+    await page.screenshot({ path: 'output/playwright/legal-review.png', fullPage: true });
+    await page.getByRole('button', { name: '返回總部' }).click();
+    let release;
+    const pending = new Promise(resolve => { release = resolve; });
+    await page.route('**/deluxe/legal-review.json', async route => { await pending; await route.continue(); });
+    await page.getByRole('button', { name: '法規圖鑑' }).click();
+    await page.getByRole('button', { name: '返回總部' }).click();
+    release();
+    await page.waitForLoadState('networkidle');
+    assert.equal(await page.locator('.case-grid .tile').count(), 7);
+    assert.equal(await page.locator('#review-status').count(), 0);
+  } finally { await browser.close(); }
 });

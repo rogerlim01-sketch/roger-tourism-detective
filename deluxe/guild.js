@@ -29,17 +29,24 @@ const all = CASES.flatMap((record, caseIndex) =>
   }))
 );
 let session;
+let originalSave;
+let saveBackedUp = false;
 
 function readSave() {
   let data = {};
   try {
-    data = JSON.parse(localStorage.getItem(saveKey) || '{}') || {};
+    const raw = localStorage.getItem(saveKey);
+    if (originalSave === undefined) originalSave = raw;
+    data = JSON.parse(raw || '{}') || {};
+    if (typeof data !== 'object' || Array.isArray(data)) data = {};
   } catch (error) {
     // A blocked or unreadable store can still play in memory.
   }
   return {
     ...data,
-    hero: heroes[data.hero] ? Number(data.hero) : 0,
+    hero: (typeof data.hero === 'number' || typeof data.hero === 'string') &&
+      Number.isInteger(Number(data.hero)) && Number(data.hero) >= 0 &&
+      Number(data.hero) < heroes.length ? Number(data.hero) : 0,
     best: Object.fromEntries(Object.entries(data.best || {}).filter(([key, score]) =>
       /^[0-6]$/.test(key) && Number.isInteger(score) && score >= 0 && score <= 100)),
     wrong: data.questionVersion === questionVersion && Array.isArray(data.wrong)
@@ -53,6 +60,19 @@ let player = readSave();
 
 function savePlayer() {
   try {
+    // Preserve the original bytes before the deluxe edition first changes a shared save.
+    if (!saveBackedUp && originalSave !== null && originalSave !== undefined) {
+      const backupKey = saveKey + ':before-deluxe';
+      if (localStorage.getItem(backupKey) === null) localStorage.setItem(backupKey, originalSave);
+      saveBackedUp = true;
+    }
+    // Another tab may have completed a case since this screen was opened.
+    const latest = readSave();
+    const best = { ...latest.best };
+    for (const [index, score] of Object.entries(player.best)) {
+      best[index] = Math.max(best[index] || 0, score);
+    }
+    player = { ...player, ...latest, best, hero: player.hero, wrong: player.wrong, sound: player.sound };
     localStorage.setItem(saveKey, JSON.stringify(player));
   } catch (error) {
     document.querySelector('#build').textContent = '此瀏覽器目前無法儲存進度';
@@ -60,7 +80,7 @@ function savePlayer() {
 }
 
 window.addEventListener('storage', event => {
-  if (event.key === saveKey) player = readSave();
+  if (event.key === saveKey || event.key === null) player = readSave();
 });
 
 async function showVersion() {
@@ -116,7 +136,8 @@ function home(moveFocus = true) {
       <div>
         <h2>${name} <span class="level">Lv. ${level()}</span></h2>
         <p>${role} · EXP ${xp()} · 已破案 ${solved}/${CASES.length}</p>
-        <progress max="100" value="${xp() % 100}" aria-label="距離下一級的經驗進度"></progress>
+        <progress max="100" value="${xp() === 700 ? 100 : xp() % 100}" aria-label="${xp() === 700 ? '已達最高等級' : '距離下一級的經驗進度'}"></progress>
+        ${xp() === 700 ? '<p>已達最高等級 · 皇家大偵探</p>' : ''}
         <div class="row"><button class="primary" data-action="heroes">選擇冒險搭檔</button></div>
       </div>
       <div class="row guild-tools">
@@ -224,7 +245,7 @@ function enter() {
     return;
   }
   const index = question.caseIndex;
-  render(`${homeButton}<section class="panel">${scene(index)}
+  render(`<button data-action="leave">返回總部</button><section class="panel">${scene(index)}
     <p class="eyebrow">${realms[index][0]} · ${stages[stage]}</p>
     <h2>${realms[index][4][stage]}</h2>${route(index, stage)}
     <p>${heroes[player.hero][0]}：「${heroes[player.hero][3]}」</p>
@@ -297,6 +318,7 @@ function answer(index) {
 
 function next() {
   if (!session.locked) return;
+  session.locked = false;
   session.position++;
   if (session.position < session.items.length) enter();
   else finish();
@@ -332,14 +354,126 @@ function collection() {
     </section>`).join('')}</div>`);
 }
 
+function reviewText(tag, text, className) {
+  const element = document.createElement(tag);
+  element.textContent = String(text ?? '未提供');
+  if (className) element.className = className;
+  return element;
+}
+
+function reviewSources(ids) {
+  const list = document.createElement('ul');
+  list.className = 'source-list';
+  for (const id of Array.isArray(ids) ? ids : []) {
+    const item = document.createElement('li');
+    const source = LEGAL_SOURCES[id];
+    if (Array.isArray(source)) {
+      let url;
+      try { url = new URL(source[2]); } catch { /* Show missing source below. */ }
+      if (url?.protocol === 'https:') {
+        const link = reviewText('a', source[0]);
+        link.href = url.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        item.append(link, reviewText('small', source[1]));
+      } else item.textContent = '來源連結無效：' + id;
+    } else item.textContent = '待補來源：' + id;
+    list.append(item);
+  }
+  return list;
+}
+
+function reviewChecks(value) {
+  const labels = {
+    officialTextCheck: '官方原文核對', applicabilityCheck: '個案適用性核對',
+    answerCheck: '答案解析核對', status: '核對狀態', scope: '適用範圍',
+    missingEvidence: '尚缺證據', explanation: '解析', reviewedOn: '核對日期',
+    previousStatus: '前次狀態', caseEstablished: '個案事實已確立',
+    questionChanged: '原題是否變更', id: '題號', sourceIds: '官方來源',
+    note: '補充說明', sources: '參考來源', officialText: '官方原文',
+    applicability: '個案適用性', answer: '答案解析',
+  };
+  const statuses = {
+    confirmed: '已完成限定範圍初核', method: '查證方法紀錄', hold: '待核，尚未通過',
+    case_evidence_incomplete: '個案證據不足，尚待補件',
+    supported_with_scope_limit: '答案有依據，但須遵守適用範圍限制',
+    verified_for_listed_scope: '已核對所列範圍的官方原文',
+    verified_question_scope: '已核對題目所限定的適用範圍',
+  };
+  const list = document.createElement('dl');
+  list.className = 'review-checks';
+  for (const [key, entry] of Object.entries(value || {})) {
+    const detail = document.createElement('dd');
+    if (key === 'sourceIds' || key === 'sources') detail.append(reviewSources(entry));
+    else if (key === 'status' || key === 'previousStatus') {
+      detail.textContent = statuses[entry] || '核對狀態尚待說明';
+    }
+    else if (entry && typeof entry === 'object' && !Array.isArray(entry)) detail.append(reviewChecks(entry));
+    else detail.textContent = typeof entry === 'boolean' ? (entry ? '是' : '否') :
+      Array.isArray(entry) ? entry.join('、') : String(entry ?? '未提供');
+    list.append(reviewText('dt', labels[key] || '補充核對紀錄'), detail);
+  }
+  return list;
+}
+
+async function loadReview(status, containers) {
+  try {
+    const response = await fetch('legal-review.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const review = await response.json();
+    if (!Array.isArray(review.items) || review.items.length !== 70 ||
+      new Set(review.items.map(item => item.id)).size !== 70 ||
+      review.items.some(item => !/^(0[1-7])-(0[1-9]|10)$/.test(item.id))) {
+      throw new Error('查證紀錄不完整');
+    }
+    // Detached containers belong to an earlier screen; never replace a newer view.
+    if (!status.isConnected) return;
+    const pending = review.items.filter(item => item.status === 'hold').length;
+    status.textContent = '原始法律題共 70 題；' + pending +
+      ' 題待核，尚未通過驗收。紀錄日期：' + (review.followUpReviewedOn || review.reviewedOn || '未提供') +
+      '。初核與查證方法紀錄均不表示外部個案事實已成立。';
+    const names = { confirmed: '範圍限定初核', method: '查證方法紀錄', hold: '待核・未通過' };
+    for (const [index, container] of containers.entries()) {
+      const items = review.items.filter(item => Number(item.id.slice(0, 2)) === index + 1);
+      container.replaceChildren(reviewText('h3', '原始法律題查證檔案 · 10 題'));
+      for (const item of items) {
+        const card = document.createElement('details');
+        card.className = 'review-question';
+        card.append(reviewText('summary', item.id + ' · ' + item.question));
+        card.append(reviewText('p', '狀態：' + (names[item.status] || '未知狀態・待核'), 'review-status'));
+        card.append(reviewText('p', review.statusDefinitions?.[item.status] || '此狀態尚未定義。'));
+        card.append(reviewText('p', '原答案（留存供複核）：' + item.answer));
+        card.append(reviewText('p', '適用性與解析：' + item.applicabilityAndExplanation));
+        card.append(reviewText('h4', '官方來源'), reviewSources(item.sources));
+        for (const [key, title] of [['tripleCheck', '三重核對紀錄'], ['latestRecheck', '最新複核紀錄']]) {
+          if (item[key] && typeof item[key] === 'object') {
+            card.append(reviewText('h4', title), reviewChecks(item[key]));
+          }
+        }
+        container.append(card);
+      }
+    }
+  } catch (error) {
+    if (!status.isConnected) return;
+    status.replaceChildren(reviewText('p', '逐題查證紀錄載入失敗，無法確認完整性。請重試。'));
+    const retry = reviewText('button', '重新載入查證紀錄');
+    retry.type = 'button';
+    retry.dataset.action = 'reviewRetry';
+    status.append(retry);
+  }
+}
+
 function library() {
   render(`${homeButton}<h2>法規收藏圖鑑</h2>
-    <p>法規原文開放課堂查閱。案件破案後，收藏館會同步標記該案的研讀紀錄。</p>
+    <p>以下為原始法律題查證檔案；目前遊戲使用證據推理題，兩者並非同一套題目。收藏只記錄遊戲研讀進度，不代表法規驗收通過。</p>
+    <div id="review-status" role="status">正在載入 70 題原始法律題查證紀錄……</div>
     ${DOSSIERS.map((record, index) => `<details class="dossier">
       <summary>${CASES[index].title} · ${player.best[index] >= 60 ? '已收藏' : '可研讀'}</summary>
       <p>${record.note}</p><ul class="source-list">${links(index)}</ul>
       <p class="muted">${record.pending}</p>
+      <div class="review-items"></div>
     </details>`).join('')}`);
+  loadReview(app.querySelector('#review-status'), [...app.querySelectorAll('.review-items')]);
 }
 
 const handlers = {
@@ -350,6 +484,7 @@ const handlers = {
   start: index => start('case', index),
   collection,
   library,
+  reviewRetry: library,
   wrong: () => start('wrong'),
   random: () => start('random'),
   sound: () => { player.sound = !player.sound; savePlayer(); home(); },
@@ -361,7 +496,9 @@ const handlers = {
 };
 app.addEventListener('click', event => {
   const button = event.target.closest('button[data-action]');
-  if (button) handlers[button.dataset.action](Number(button.dataset.index));
+  if (button && !button.disabled && Object.hasOwn(handlers, button.dataset.action)) {
+    handlers[button.dataset.action](Number(button.dataset.index));
+  }
 });
 
 home(false);

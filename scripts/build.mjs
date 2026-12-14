@@ -22,11 +22,17 @@ const commit = process.env.COMMIT_REF || process.env.GITHUB_SHA ||
 if (!/^[a-f0-9]{40}$/.test(commit)) throw new Error('Expected a full Git commit SHA');
 
 const version = { commit, files: {} };
+const generated = process.env.CONTEXT !== 'production'
+  ? { 'deluxe/legal-review.json': 'docs/legal-review.json' } : {};
 await rm('dist', { recursive: true, force: true });
 for (const file of files.sort()) {
   const target = join('dist', file);
   await mkdir(dirname(target), { recursive: true });
   await copyFile(file, target);
   version.files[file] = createHash('sha256').update(await readFile(target)).digest('hex');
+}
+for (const [target, source] of Object.entries(generated)) {
+  await copyFile(source, join('dist', target));
+  version.files[target] = createHash('sha256').update(await readFile(source)).digest('hex');
 }
 await writeFile('dist/version.json', JSON.stringify(version, null, 2) + '\n');
