@@ -19,6 +19,9 @@ const pendingLegalCount = legalReview.items.filter(item => item.status === 'hold
 let origin;
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;
+  const rules = (await readFile('dist/_redirects', 'utf8')).trim().split('\n').map(line => line.split(/\s+/));
+  const rule = rules.find(([from]) => from === pathname);
+  if (rule) return response.writeHead(Number(rule[2]), { Location: rule[1] }).end();
   const path = pathname.endsWith('/') ? pathname + 'index.html' : pathname;
   try {
     const file = await readFile(resolve('dist', '.' + path));
@@ -51,26 +54,18 @@ function launch(engine) {
 }
 
 for (const [name, engine, device] of profiles) {
-  test(name + '：原站、體驗版與答題', { timeout: 40_000 }, async () => {
+  test(name + '：舊網址一律進入豪華版', { timeout: 40_000 }, async () => {
     const browser = await launch(engine);
     try {
       const page = await browser.newPage(device);
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
-      assert.equal((await page.goto(origin + '/')).status(), 200);
-      assert.match(await page.locator('h1').innerText(), /觀光事件偵探社/);
-      assert.equal((await page.goto(origin + '/rpg-preview.html?v=5')).status(), 200);
-      assert.equal(await page.locator('.case-no').count(), 7);
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      await page.getByRole('button', { name: /選擇冒險搭檔/ }).click();
-      assert.equal(await page.locator('.tile').count(), 6);
-      await page.locator('.tile').nth(2).click();
-      await page.getByRole('button', { name: /接受委託 · 10題/ }).first().click();
-      await page.getByRole('button', { name: '接受委託', exact: true }).click();
-      assert.equal(await page.locator('.opts button').count(), 4);
-      await page.locator('.opts button').first().click();
-      await page.getByRole('button', { name: /下一步/ }).click();
-      assert.match(await page.locator('#app').innerText(), /2\/10/);
+      for (const path of ['/', '/index.html', '/rpg-preview.html?v=5', '/rpg-preview?v=5']) {
+        assert.equal((await page.goto(origin + path)).status(), 200);
+        assert.equal(new URL(page.url()).pathname, '/deluxe/');
+        assert.match(await page.title(), /豪華版/);
+        assert.equal(await page.locator('.case-grid .tile').count(), 7);
+      }
       assert.deepEqual(errors, []);
     } finally {
       await browser.close();

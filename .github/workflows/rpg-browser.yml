@@ -1,7 +1,7 @@
 name: RPG browser acceptance
 on:
   push:
-    branches: [rpg-v2-deluxe]
+    branches: [rpg-v2-deluxe, deluxe-only]
   pull_request:
     branches: [main]
 permissions:

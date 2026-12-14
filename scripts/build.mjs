@@ -12,7 +12,7 @@ async function collect(directory) {
   }
 }
 
-files.push('index.html', 'rpg-preview.html');
+files.push('_redirects');
 await collect('deluxe');
 
 const commit = process.env.COMMIT_REF || process.env.GITHUB_SHA ||
@@ -26,6 +26,7 @@ for (const file of files.sort()) {
   const target = join('dist', file);
   await mkdir(dirname(target), { recursive: true });
   await copyFile(file, target);
+  if (file === '_redirects') continue; // Netlify consumes routing rules at deploy time.
   version.files[file] = createHash('sha256').update(await readFile(target)).digest('hex');
 }
 for (const [target, source] of Object.entries(generated)) {
