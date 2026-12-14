@@ -65,7 +65,7 @@ for (const [name, engine, device] of profiles) {
         assert.equal((await page.goto(origin + path)).status(), 200);
         assert.equal(new URL(page.url()).pathname, '/deluxe/');
         assert.match(await page.title(), /豪華版/);
-        assert.equal(await page.locator('.case-grid .tile').count(), 7);
+        assert.equal(await page.locator('.case-grid .tile').count(), 12);
       }
       assert.deepEqual(errors, []);
     } finally {
@@ -104,10 +104,10 @@ for (const [name, engine, device] of profiles) {
         }
       });
       await page.goto(origin + '/deluxe/');
-      assert.equal(await page.locator('.case-grid .tile').count(), 7);
+      assert.equal(await page.locator('.case-grid .tile').count(), 12);
       await page.screenshot({ path: 'output/playwright/' + name + '-home.png', fullPage: true });
       assert.equal(await page.locator('.pin.won').count(), 1);
-      await page.locator('.terrain').evaluate(img => img.decode());
+      await page.locator('.terrain').first().evaluate(img => img.decode());
       assert.equal(await page.locator('.pin').evaluateAll(pins => pins.every(pin => {
         const r = pin.getBoundingClientRect();
         return pin.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)) || r.bottom > innerHeight || r.top < 0;
@@ -119,7 +119,7 @@ for (const [name, engine, device] of profiles) {
       await page.screenshot({ path: 'output/playwright/' + name + '-heroes.png', fullPage: true });
       await page.getByRole('button', { name: /露娜 Luna/ }).click();
 
-      for (let index = 0; index < 7; index++) {
+      for (let index = 0; index < 12; index++) {
         await page.locator('.case-grid .tile').nth(index).click();
         assert.equal(await page.locator('.route li').count(), 4);
         await page.getByRole('button', { name: '返回總部' }).click();
@@ -160,7 +160,7 @@ for (const [name, engine, device] of profiles) {
       assert.equal(await page.locator('.medal').count(), 2);
       await page.getByRole('button', { name: '返回總部' }).click();
       await page.getByRole('button', { name: '法規圖鑑' }).click();
-      assert.equal(await page.locator('.dossier').count(), 7);
+      assert.equal(await page.locator('.dossier').count(), 12);
       await page.locator('.review-question').first().waitFor({ state: 'attached' });
       assert.equal(await page.locator('.review-question').count(), 70);
       assert.ok((await page.locator('#review-status').innerText()).includes(pendingLegalCount + ' 題待核'));
@@ -178,14 +178,14 @@ for (const [name, engine, device] of profiles) {
   });
 }
 
-test('七案完整通關、公會總章及隨機挑戰', { timeout: 100_000 }, async () => {
+test('十二案完整通關、公會總章及隨機挑戰', { timeout: 100_000 }, async () => {
   const browser = await launch(chromium);
   try {
     const page = await browser.newPage();
     await page.goto(origin + '/deluxe/');
     const answers = await page.evaluate(() => CASES.map(record =>
       record.questions.map(question => question.options[question.correct])));
-    assert.equal(answers.flat().length, 70);
+    assert.equal(answers.flat().length, 120);
     const homeButton = page.getByRole('button', { name: '返回總部' });
     for (const [index, caseAnswers] of answers.entries()) {
       await page.locator('.case-grid .tile').nth(index).click();
@@ -201,25 +201,25 @@ test('七案完整通關、公會總章及隨機挑戰', { timeout: 100_000 }, a
         await page.getByRole('button', { name: /下一步/ }).click();
       }
       assert.match(await page.locator('.score').innerText(), /100 分/);
-      assert.equal(await page.locator('dialog[open]').count(), index === 6 ? 1 : 0);
-      if (index === 6) {
+      assert.equal(await page.locator('dialog[open]').count(), index === 11 ? 1 : 0);
+      if (index === 11) {
         await page.locator('.pause').click();
         assert.equal(await page.locator('.pause').innerText(), '繼續播放');
         await page.locator('.pause').click();
         await page.locator('.memory').waitFor();
         await page.locator('.skip').click();
-        assert.equal(await page.locator('.bright').count(), 7);
-        assert.match(await page.locator('.award').innerText(), /700 EXP/);
+        assert.equal(await page.locator('.bright').count(), 12);
+        assert.match(await page.locator('.award').innerText(), /1200 EXP/);
         await page.locator('.exit').click();
       }
       await homeButton.click();
     }
-    assert.match(await page.locator('.guild').innerText(), /Lv\. 8.*EXP 700.*7\/7/s);
+    assert.match(await page.locator('.guild').innerText(), /Lv\. 13.*EXP 1200.*12\/12/s);
     await page.getByRole('button', { name: '榮耀收藏館' }).click();
     await page.locator('[data-action=replay]').click();
     await page.locator('.exit').click();
     assert.equal(await page.getByText('皇家公會總章 · 七案全破').count(), 1);
-    assert.equal(await page.locator('.medal').count(), 8);
+    assert.equal(await page.locator('.medal').count(), 13);
     assert.ok(await page.locator('.medal').evaluateAll(images => Promise.all(images.map(
       async image => { await image.decode(); return image.naturalWidth > 0; }
     )).then(results => results.every(Boolean))));
@@ -307,7 +307,7 @@ test('逐題法規檔案載入失敗可重試且離頁不覆寫', { timeout: 40_
     await page.getByRole('button', { name: '返回總部' }).click();
     release();
     await page.waitForLoadState('networkidle');
-    assert.equal(await page.locator('.case-grid .tile').count(), 7);
+    assert.equal(await page.locator('.case-grid .tile').count(), 12);
     assert.equal(await page.locator('#review-status').count(), 0);
   } finally { await browser.close(); }
 });
@@ -346,13 +346,19 @@ test('週任務答錯重試、17 週印記、舊存檔和全學期動畫', {time
     page.setDefaultTimeout(5500);
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    await page.addInitScript(()=>localStorage.setItem('tourismRPGPreview',JSON.stringify({hero:3,best:{0:60,1:70,2:80,3:90,4:100,5:80,6:70}})));
+    await page.addInitScript(()=>localStorage.setItem('tourismRPGPreview',JSON.stringify({hero:3,best:{0:60,1:70,2:80,3:90,4:100,5:80,6:70,7:80,8:90,9:60,10:70,11:90}})));
     await page.goto(origin+'/deluxe/');
     await page.locator('[data-action=board]').click();
     assert.equal(await page.locator('.weekgrid button').count(),17);
     for(let i=0;i<17;i++){
       await page.locator('.weekgrid button').nth(i).click();
-      const answers=await page.evaluate(i=>weeks[i].slice(3).map(q=>q[1]),i);
+      const answers=await page.evaluate(i=>quest.lesson.slice(3).map(q=>q[1]),i);
+      if(i===13){
+        await page.locator('[data-action=reduce]').click();
+        assert.equal(await page.locator('.removed').count(),1);
+        await page.locator('[data-action=focusClue]').click();
+        assert.ok(await page.locator('.clue').innerText());
+      }
       if(i===0){
         await page.locator(".whisper summary").click();
         assert.equal(await page.locator(".whisper .talk").isVisible(),true);

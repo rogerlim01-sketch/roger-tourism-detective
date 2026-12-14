@@ -107,3 +107,15 @@
 .boss {border:2px solid #ee9665;background:linear-gradient(155deg,#5b2630,#17192e 70%)}
 .boss-title {font:bold 1.1rem Georgia,serif;letter-spacing:.12em;text-align:center;color:#ffdc98;padding:.7rem;animation:stamp .6s both}
 @media(prefers-reduced-motion:reduce){.mine,.boss-title{animation:none}}
+.coast-art {background-image:url(assets/coast.webp);background-position:var(--x) var(--y);background-size:210% auto}
+.reel img {width:min(6.4vw,54px)}
+.reward .medal {border-radius:50%;border:4px double #edca7e}
+#track {color:#ffe3a4;font-size:.84rem}
+#coast {scroll-margin-top:1rem}
+.last-four {display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:.4rem}
+.last-four button {background:linear-gradient(145deg,#273e56,#121c30);border-top:2px solid var(--gold);text-align:center}
+.last-four small,.clue {color:#ffda95}
+.aid button {font-size:.86rem;padding:.35rem .6rem}
+.clue:not(:empty){padding:.7rem;background:#0a1b2c;margin-top:.5rem}
+.opts .removed {opacity:.52;text-decoration:line-through}
+select {max-width:100%;font:inherit;padding:.5rem;background:#182737;color:#ffeec8}

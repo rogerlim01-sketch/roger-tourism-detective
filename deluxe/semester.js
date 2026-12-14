@@ -16,9 +16,12 @@ function evidence17(i, includeLinks=true) {
   const [title,credit,fact,limit] = files17[i];
   const extra = i===7 ? [[parkLaw,'觀光遊樂業管理規則 §36、37']] : i===8 ?
     [[sourceUrls[9],'中央社 · 同日報導'],[sourceUrls[10],'旅館業管理規則 §29']] :
+    i===9 ? [[sourceUrls[11],'交通部公告原文']] :
+    i===10 ? [['https://www.nexttv.com.tw/NextTV/News/Home/Life/2026-04-27/2327700.html','壹電視 · 旅客說法'],[LEGAL_SOURCES.foreign2016[2],'國外旅遊定型化契約應記載及不得記載事項']] :
+    i===11 ? [[LEGAL_SOURCES.foreign2016[2],'國外旅遊定型化契約應記載及不得記載事項']] :
     DOSSIERS[i].sources.map(id=>[LEGAL_SOURCES[id][2],LEGAL_SOURCES[id][0]]);
   return `<aside class="proof"><strong>${title} · 事件查核</strong><p>${fact}</p>
-  <a target="_blank" rel="noopener noreferrer" href="${sourceUrls[i]}">${credit} ↗</a>
+  <a target="_blank" rel="noopener noreferrer" href="${sourceUrls[i>=9?i+2:i]}">${credit} ↗</a>
   <p class="limit">證據界線｜${limit}</p>
   ${includeLinks?extra.map(([url,name])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a>`).join('　'):''}</aside>`;
 }
@@ -35,8 +38,8 @@ const weeks = [
  ['想核對臺中這處住宿當時的登記狀態，最適合向誰查？','臺中市政府觀光旅遊局','信用卡客服','訂房網站的評論者','向地方主管機關核對名稱、地址與當時登記資料。']],
  ['新人三項提醒',1,'寫三句可以直接對訂房旅客說的提醒。',
  ['哪組提醒最能減少服務認知落差？','看房型說明、問清用品、留存確認內容','只看星等、人氣和折扣','先付款、刪對話、到店再問','保留訂房時的揭示，日後才能比較。']],
- ['把新聞對回條文',7,'在法規連結搜尋第 36 條，記下查核對象與紀錄。',
- ['想查業者定期或不定期檢查、製作紀錄的依據，要查哪裡？','觀光遊樂業管理規則第 36 條','園方的售票說明','社群留言的排序','第 36 條規範業者檢查與紀錄，是否落實仍需資料。']],
+ ['新聞查證',9,'在交通部公告裡找出處分範圍。',
+ ['想核對富國島事件的處分，要先看哪份資料？','交通部公告','旅行團廣告','旅客留言','查公告的處分對象和適用期間。']],
  ['住宿身分辨識',2,'核對住宿名稱、地址與旅宿登記。',
  ['平台標成民宿，可以直接確認是哪一種登記嗎？','要比對官方登記類別及地址','可以，平台標籤就是登記證','只要能包棟就屬合法民宿','廣告用語不能取代主管機關登記。']],
  ['期中個人報告',1,'用三分鐘介紹一個觀光工作及新手提醒。',
@@ -49,24 +52,18 @@ const weeks = [
  ['哪一組資料最適合重建訂房流程？','確認信、付款明細與旅店回覆時間','飯店外觀與周邊景點','同平台的其他旅客星等','對照交易識別資料及每個時間點的回覆。']],
  ['追查招攬關係',5,'畫出招攬、收款和實際承辦者的關係。',
  ['查到有人自稱持有領隊證，下一步要查什麼？','核對證照、承辦旅行業及收款人','直接判定其有旅行業執照','直接判定收費構成犯罪','個人證照與實際承辦單位是不同問題。']],
- ['法庭卷宗解讀',6,'找出主文與抗辯的差別，列兩項法規依據。',
+ ['法庭卷宗解讀',6,'找出主文與抗辯的差別。',
  ['判決記載 8 萬元已刷退的說法，應標在哪裡？','收款旅行社的答辯','主文命令另付 8 萬元','已確定的二審判決','查事實及理由中被告答辯，主文則是駁回原告之訴。']],
  ['高空停機之謎',7,'期末第 4 頁｜拆成兩個爭點，各寫依據與缺少的證據。',
  ['天雨濕滑是誰的說明？','園方經中央社轉述的說明','司法判決的認定','政府最終調查結論','事件發生與原因認定要分開。'],
  ['檢查義務與復運條件要分開查，哪組資料最合適？','業者檢查紀錄及主管機關檢查結果','票價及排隊時間','停機影片的按讚數','分別對照管理規則第 36、37 條。'],
- ['依第 37 條，判斷未複檢合格前不得使用的前提，要查哪一項？','主管機關檢查是否認定不合規定或有危險之虞','是否有人上傳影片','設施當天是否售票','停機事實不能單獨替代主管機關檢查結果。']],
+ ['要確認設施能不能重新使用，應先查什麼？','主管機關檢查是否認定不合規定或有危險之虞','是否有人上傳影片','設施當天是否售票','停機事實不能單獨替代主管機關檢查結果。']],
  ['十二萬元的證據',8,'期末第 5 頁｜保留 AI 原句，查原文，再寫修正理由。',
  ['依市府說明，哪些單位聯合到場？','觀旅局與衛生局','法院與旅行社','航空公司與地政事務所','2 月 22 日聯合稽查，2 月 23 日發布說明。'],
- ['AI 若說旅館業管理規則第 29 條固定罰 12 萬元，哪裡要修正？','這條說明檢查權責，不能單憑它算出金額','只需把新臺幣改成美元','罰鍰一律按住房人數計算','請把檢查規定、個案處分和已付款證明分開。'],
+ ['AI 說只要接受檢查就一定罰 12 萬元，你怎麼看？','還要看違規情形及裁處依據','只需把新臺幣改成美元','罰鍰一律按住房人數計算','請把檢查規定、個案處分和已付款證明分開。'],
  ['哪句最符合市府新聞稿內文？','市府當時表示將裁處 12 萬元','業者已繳清 12 萬元','每位房客已收到 12 萬元','「將裁處」不能當成收款證明。']],
- ['三方行動方案',8,'期末第 6 頁｜沿用自己的案件，提出旅客、業者和機關的處理與預防措施。',
- ['旅客如何保留有用的住宿紀錄？','留存房況照片、日期與反映紀錄，避開他人個資','公開所有房客姓名','刪除訂單後口頭轉述','證據應能對應到該次入住。'],
- ['旅館哪項措施最容易追蹤改善成效？','記錄清潔人員、複核時間及缺失改善結果','只調整房間宣傳照','移除客訴管道','提出可檢驗的改善建議，不代表該店已經執行。'],
- ['若要驗證主管機關後續追蹤，最需要什麼？','後續複查紀錄及處理文件','第一次新聞稿的分享數','一篇匿名留言','提出後續應查資料，不能預設複查已合格。']],
- ['三分鐘結案發表',7,'沿用自己的同一案件，用六頁正文做三分鐘發表。本關只練習發表準備。',
- ['前三頁用什麼順序最符合報告要求？','事件與問題、人物與權責、規定與官方來源','先宣布違法，再猜原因，最後補故事','每頁介紹不同案件','前三頁先建立事實和查證基礎。'],
- ['第四至第六頁怎麼銜接？','爭點及缺口、AI 查核、個人分析和改善','三頁都抄新聞標題','省略查證，只秀總分','保留實際完整提問，口頭至少說明一項 AI 查證。'],
- ['以義大案例示範，哪句適合作為結案發言？','園方有說明，仍要查主管機關檢查結果才能判斷後續限制','有新聞就能確定裁罰','只要重新運作就證明從沒問題','結案要說明可以確認什麼、還缺什麼。']]
+ ['改善提案',7],
+ ['結案發表',7]
 ];
 
 const hooks = [
@@ -108,40 +105,53 @@ let quest, temporary=false;
 function graduate(){return passed.size===weeks.length && nextPort()===-1;}
 function missionDoor(){
   return `<div class="dispatch desk"><button class="primary" data-action="board">✦ 週任務公會　${passed.size}/17</button>
-    ${graduate()?'<button data-action="replay">全學期回顧</button>':'<small>第 14–17 週 · 高空停機、旅館稽查、提案與結案</small>'}</div>`;
+    ${graduate()?'<button data-action="replay">全學期回顧</button>':'<small><a href="#coast">前往遠洋五境 ↓</a> · <a href="#ledger">按週次選案</a></small>'}</div>`;
 }
 function board(){
   render(`${homeButton}<h2>週任務公會 · ${passed.size} / 17</h2>
-    <p>自由選週。每關答對才能前進，答錯可查看卷宗再試。週印記與七境主線分開計算。</p>
+    <p>自由選週。每關答對才能前進，答錯可查看卷宗再試。週印記與冒險主線分開計算。</p>
     <progress value="${passed.size}" max="17" aria-label="週任務進度"></progress>
-    ${graduate()?'<button class="primary" data-action="replay">全學期回顧</button>':'<p class="muted">集滿 17 週印記和七境主線的 7 枚勳章，解鎖學期終章。</p>'}
-    ${[0,9,13].map((start,g)=>`<h3>${['見習偵探','七境實案','終章委託'][g]}</h3><div class="grid weekgrid">${weeks.map(([name,id],i)=>i>=start && i<[9,13,17][g]?
-      `<button data-action="week" data-index="${i}" class="${passed.has(i)?'cleared':''}"><small>第 ${i+1} 週　${passed.has(i)?'✓ 已取得印記':'◇ '+(weeks[i].length-3)+' 關'}</small><br>${name}</button>`:'').join('')}</div>`).join('')}`);
+    ${graduate()?'<button class="primary" data-action="replay">全學期回顧</button>':'<p class="muted">集滿 17 週印記和冒險主線的 12 枚勳章，解鎖學期終章。</p>'}
+    ${[0,9,13].map((start,g)=>`<h3>${['見習偵探','實案調查','終章委託'][g]}</h3><div class="grid weekgrid">${weeks.map(([name,id],i)=>i>=start && i<[9,13,17][g]?
+      `<button data-action="week" data-index="${i}" class="${passed.has(i)?'cleared':''}"><small>第 ${i+1} 週　${passed.has(i)?'✓ 已取得印記':'◇ '+(i>=15?3:weeks[i].length-3)+' 關'}</small><br>${name}</button>`:'').join('')}</div>`).join('')}`);
 }
+let chosenFile=7;
+try {
+  const savedId=Number(localStorage.getItem('guild:reportCase') ?? 7);
+  if(Number.isInteger(savedId) && files17[savedId]) chosenFile=savedId;
+} catch {}
 function week(i){
-  quest={i,step:0,streak:0};
+  const lesson=i>=15?finalQuest(i,chosenFile):weeks[i];
+  quest={i,step:0,streak:0,lesson};
   promptQuest();
 }
 function promptQuest(){
   const {i,step}=quest;
-  const [name,id,task,...questions]=weeks[i];
+  const [name,id,task,...questions]=quest.lesson;
   const [q,a,b,c]=questions[step];
   quest.choices=shuffled([a,b,c]);
   quest.locked=false;
   render(`<div class="row"><button data-action="board">回週任務</button><span>第 ${i+1} 週 · ${step+1} / ${questions.length}</span></div>
-  <section class="panel quest-room" style="--land:url(assets/realm-${[1,2,3,4,5,6,7,8,2][id]}.webp)">
-    <div class="quest-heading"><small>公會委託　✦　${step+1} / ${questions.length}</small><h2>${name}</h2></div>
+  <section data-case="${id}" class="panel quest-room" style="--land:url(assets/realm-${[1,2,3,4,5,6,7,8,2,1,3,7][id]}.webp)">
+    ${i>=15?`<label>本次調查案件 <select id="reportCase" ${step?'disabled':''}>${files17.map(([title],n)=>`<option value="${n}" ${id===n?'selected':''}>${title}</option>`).join('')}</select></label>`:weekCases(i)}<div class="quest-heading"><small>公會委託　✦　${step+1} / ${questions.length}</small><h2>${name}</h2></div>
     ${talk(step===0?hooks[id]:step===1?'第二份卷宗送到了。這次換你帶路。':'最後一關！想清楚，哪些話我們有證據能說？')}
     <details class="casefile"><summary>翻開真實卷宗 · ${files17[id][0]}</summary>${evidence17(id)}</details>
-    <h3>${q}</h3>${partner(id)}<p class="eyebrow">你要怎麼回答？</p>
+    <h3>${q}</h3>${partner(id)}${quickHelp()}<p class="eyebrow">你要怎麼回答？</p>
     <div class="opts">${quest.choices.map((v,n)=>`<button data-action="reply" data-index="${n}">▸ ${v}</button>`).join('')}</div>
     <div id="feedback" aria-live="polite"></div></section>`);
 }
+document.addEventListener('change',event=>{
+    if(event.target.id!=='reportCase') return;
+    chosenFile=Number(event.target.value);
+    try {localStorage.setItem('guild:reportCase',String(chosenFile));} catch {}
+    week(quest.i);
+  });
 function reply(n){
   if(quest.locked) return;
   quest.locked=true;
+  app.querySelector('.aid').remove();
   const {i,step}=quest;
-  const [,id,,...questions]=weeks[i];
+  const [,id,,...questions]=quest.lesson;
   const [,answer,,,why]=questions[step];
   const good=quest.choices[n]===answer;
   quest.streak=good?quest.streak+1:0;
@@ -158,20 +168,20 @@ function reply(n){
 }
 function advance(){
   const {i}=quest;
-  if(++quest.step < weeks[i].length-3) return promptQuest();
+  if(++quest.step < quest.lesson.length-3) return promptQuest();
   const first=!graduate();
   passed.add(i);
   readBook().forEach(v=>passed.add(v));
   try {localStorage.setItem(bookKey,JSON.stringify([...passed]));} catch {temporary=true;}
   const next=weeks.findIndex((_,n)=>!passed.has(n));
-  render(`<section class="panel reward"><div class="weekseal">✦<br>W${String(i+1).padStart(2,'0')}</div>
+  render(`<section class="panel reward" data-reward="true"><div class="weekseal">✦<br>W${String(i+1).padStart(2,'0')}</div>
     <h2>印記入手 · ${weeks[i][0]}</h2><p>${passed.size} / 17 週</p>
     ${temporary?'<p>瀏覽器未允許儲存，本次進度僅在此頁保留。</p>':''}
     ${talk('這份委託完成了！帶回課堂的任務是……')}
-    <p>${weeks[i][2]}</p>
+    <p>${quest.lesson[2]}</p>
     <div class="row">${next>=0?`<button class="primary" data-action="week" data-index="${next}">前往第 ${next+1} 週</button>`:''}
     <button data-action="board">回週任務</button>${homeButton}</div></section>
-    ${evidence17(weeks[i][1])}`);
+    ${evidence17(quest.lesson[1])}`);
   if(first && graduate()) finale();
 }
 
@@ -189,5 +199,5 @@ function partner(i){
   ];
   return `<details class="whisper"><summary>✧ 問搭檔 · 我漏掉了什麼？</summary>
     <div class="mine">我有點卡住了。你會從哪裡查起？</div>
-    ${talk(heroes[player.hero][3]+' '+cues[i])}</details>`;
+    ${talk(heroes[player.hero][3]+' '+(cues[i] || hooks[i]))}</details>`;
 }

@@ -17,6 +17,7 @@ const realms = [
   ['絲路秘境', '絲路勇者章', '冒險羅盤', '沙漠嚮導在市集招募同行者。出發前，公會請你釐清誰收費、誰承辦，以及誰有資格帶隊。', ['駱駝市集', '領隊驛站', '承辦帳房', '邊境門樓']],
   ['極光冰域', '極光冰龍章', '航行契約', '冰河遊船從行程表上消失了。沿著碼頭、通知站和卷宗室，還原行程變更與旅客收到通知的時間。', ['極光碼頭', '航班通知站', '旅遊卷宗室', '冰域仲裁廳']],
 ];
+addCoastCases(realms);
 const stages = ['初級・辨認線索', '中級・比對證據', '高級・綜合推理', 'BOSS・提交案情'];
 const app = document.querySelector('#app');
 const saveKey = 'tourismRPGPreview';
@@ -48,7 +49,7 @@ function readSave() {
       Number.isInteger(Number(data.hero)) && Number(data.hero) >= 0 &&
       Number(data.hero) < heroes.length ? Number(data.hero) : 0,
     best: Object.fromEntries(Object.entries(data.best || {}).filter(([key, score]) =>
-      /^[0-6]$/.test(key) && Number.isInteger(score) && score >= 0 && score <= 100)),
+      /^(?:[0-9]|1[01])$/.test(key) && Number.isInteger(score) && score >= 0 && score <= 100)),
     wrong: data.questionVersion === questionVersion && Array.isArray(data.wrong)
       ? [...new Set(data.wrong)].filter(id => all.some(question => question.id === id)) : [],
     sound: data.sound !== false,
@@ -100,6 +101,7 @@ async function showVersion() {
 
 function render(markup, moveFocus = true) {
   app.innerHTML = markup;
+  app.dispatchEvent(new Event('screen'));
   if (moveFocus) {
     app.focus({ preventScroll: true });
     app.scrollIntoView({ block: 'start' });
@@ -117,13 +119,14 @@ function portrait(index) {
 }
 
 function scene(index) {
+  if(index>=7) return coastImage(index,"scene");
   return '<img class="scene" src="assets/realm-' + (index + 1) + '.webp" alt="" width="764" height="252">';
 }
 
 function seal(index, score) {
   const tier = score === 100 ? '傳說' : score >= 90 ? '鑽石' : score >= 80 ? '黃金' :
     score >= 70 ? '白銀' : '青銅';
-  return '<img class="medal" alt="" src="assets/seal-' + (index + 1) + '.webp" width="400" height="400">' +
+  return '<img class="medal" alt="" src="' + badgeFile(index) + '" width="400" height="400">' +
     '<strong class="seal-label">' + tier + '・' + realms[index][1] + '</strong>';
 }
 
@@ -136,8 +139,8 @@ function home(moveFocus = true) {
       <div>
         <h2>${name} <span class="level">Lv. ${level()}</span></h2>
         <p>${role} · EXP ${xp()} · 已破案 ${solved}/${CASES.length}</p>
-        <progress max="100" value="${xp() === 700 ? 100 : xp() % 100}" aria-label="${xp() === 700 ? '已達最高等級' : '距離下一級的經驗進度'}"></progress>
-        ${xp() === 700 ? '<p>已達最高等級 · 皇家大偵探</p>' : ''}
+        <progress max="100" value="${xp() === CASES.length * 100 ? 100 : xp() % 100}" aria-label="${xp() === CASES.length * 100 ? '已達最高等級' : '距離下一級的經驗進度'}"></progress>
+        ${xp() === CASES.length * 100 ? '<p>已達最高等級 · 皇家大偵探</p>' : ''}
         <div class="row"><button class="primary" data-action="heroes">選擇冒險搭檔</button></div>
       </div>
       <div class="row guild-tools">
@@ -147,7 +150,7 @@ function home(moveFocus = true) {
         <button data-action="wrong">錯題救援 (${player.wrong.length})</button>
       </div>
     </section>
-    ${missionDoor()}
+    ${missionDoor()}${finalDoors()}
     ${atlas(solved)}`, moveFocus);
 }
 
@@ -168,6 +171,7 @@ function links(index) {
 }
 
 function details(index) {
+  if(index>=7) return evidence17(index);
   const record = CASES[index];
   return `${evidence17(index,false)}<small>以下按教材整理，事件細節以來源所載及說法歸屬為限。</small>
     <h3>案情與查核順序</h3><ol>${record.timeline.map(item => '<li>' + item + '</li>').join('')}</ol>
@@ -184,7 +188,7 @@ function route(index, active = -1) {
 
 function brief(index) {
   const [realm, , item, story] = realms[index];
-  render(`${homeButton}<section class="panel">
+  render(`${homeButton}<section class="panel" data-case="${index}">
     ${scene(index)}<p class="eyebrow">${realm} · 公會委託</p><h2>${CASES[index].title}</h2>
     ${talk(story)}${route(index)}
     <p>任務道具 · ${item}</p>
@@ -236,7 +240,7 @@ function enter() {
     return;
   }
   const index = question.caseIndex;
-  render(`<button data-action="leave">返回總部</button><section class="panel ${stage===3?'boss':''}">${scene(index)}
+  render(`<button data-action="leave">返回總部</button><section data-case="${index}" data-stage="${stage}" class="panel ${stage===3?'boss':''}">${scene(index)}
     ${stage===3?'<div class="boss-title">✦ 最終推理 · BOSS ✦</div>':''}
     <p class="eyebrow">${realms[index][0]} · ${stages[stage]}</p>
     <h2>${realms[index][4][stage]}</h2>${route(index, stage)}
@@ -252,12 +256,12 @@ function showQuestion() {
   const stage = stageFor(question);
   render(`<div class="row"><button data-action="leave">返回總部</button>
     <span>${session.score} 題正確 · ${session.position + 1}/${session.items.length}</span></div>
-    <section class="panel">
+    <section class="panel" data-stage="${stage}" data-case="${question.caseIndex}">
       ${scene(question.caseIndex)}
       <p class="eyebrow">${CASES[question.caseIndex].title} · ${stages[stage]}</p>
       <progress max="${session.items.length}" value="${session.position}" aria-label="關卡進度"></progress>
       <details><summary>查閱案件檔案</summary>${details(question.caseIndex)}</details>
-      ${talk(question.q)}${partner(question.caseIndex)}<p class="eyebrow">你的判斷</p>
+      ${talk(question.q)}${partner(question.caseIndex)}${quickHelp()}<p class="eyebrow">你的判斷</p>
       <div class="opts">${question.choices.map((choice, index) =>
         `<button data-action="answer" data-index="${index}">${String.fromCharCode(65 + index)}．${choice.label}</button>`
       ).join('')}</div>
@@ -269,6 +273,7 @@ function showQuestion() {
 function answer(index) {
   if (session.locked) return;
   session.locked = true;
+  app.querySelector('.aid').remove();
   const question = current();
   const correct = question.choices[index].correct;
   session.streak = correct ? session.streak + 1 : 0;
@@ -313,7 +318,7 @@ function finish() {
     player.best[session.index] = Math.max(player.best[session.index] || 0, score);
     savePlayer();
   }
-  render(`<section class="panel reward"><h2>${score >= 60 ? '任務完成' : '繼續修練'}</h2>
+  render(`<section class="panel reward" data-reward="${score>=60}"><h2>${score >= 60 ? '任務完成' : '繼續修練'}</h2>
     <p class="score">${score} 分</p><p>${session.score}/${session.items.length} 題正確 · EXP +${xp() - oldXp}</p>
     ${level() > oldLevel ? '<p class="level">升級至 Lv. ' + level() + '</p>' : ''}
     ${isCase && score >= 60 ? seal(session.index, score) + '<p>取得道具 · ' + realms[session.index][2] + '</p>' : ''}
@@ -326,9 +331,9 @@ function finish() {
 }
 
 function collection() {
-  const complete = realms.every((realm, index) => player.best[index] >= 60);
+  const complete = realms.slice(0,7).every((realm, index) => player.best[index] >= 60);
   const guildSeal = complete ? '<section class="panel reward"><img class="medal" src="assets/seal-8.webp" alt="" width="400" height="400"><strong>皇家公會總章 · 七案全破</strong></section>' : '';
-  render(`${homeButton}<h2>榮耀收藏館</h2>${guildSeal}${complete ? replayButton() : ''}<div class="grid">${realms.map((realm, index) =>
+  render(`${homeButton}<h2>榮耀收藏館</h2>${guildSeal}${nextPort()===-1 ? replayButton() : ''}<div class="grid">${realms.map((realm, index) =>
     `<section class="panel reward">
       ${player.best[index] >= 60 ? seal(index, player.best[index]) + '<p>' + realm[2] + '</p>' :
         '<h3>' + realm[1] + '</h3><p>尚未解鎖 · 達 60 分取得</p>'}
@@ -454,13 +459,14 @@ function library() {
       <p>${record.note}</p><ul class="source-list">${links(index)}</ul>
       <p class="muted">${record.pending}</p>
       <div class="review-items"></div>
-    </details>`).join('')}`);
+    </details>`).join('')}
+    ${CASES.slice(7).map((c,n)=>`<details class="dossier"><summary>${c.title} · 事件查核</summary>${evidence17(n+7)}</details>`).join('')}`);
   loadReview(app.querySelector('#review-status'), [...app.querySelectorAll('.review-items')]);
 }
 
 const handlers = {
   home: () => home(),
-  board, week, reply, advance, redo: promptQuest,
+  reduce, focusClue, board, week, reply, advance, redo: promptQuest,
   replay: finale,
   heroes: choose,
   choose: index => { player.hero = index; savePlayer(); home(); },
