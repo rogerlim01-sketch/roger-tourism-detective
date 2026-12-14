@@ -381,7 +381,7 @@ test('逐字對話、跳過、換段、搭檔提示與減少動畫', async () =>
     await page.goto(origin+'/deluxe/');
     await page.locator('.case-grid .tile').first().click();
     await page.locator('.reader.speaking .lit').first().waitFor();
-    await page.locator('.reader .skip-line').click();
+    await page.locator('.reader .answer-note summary').click();
     assert.equal(await page.locator('.typing').count(),0);
     await page.locator('[data-action=nextLine]').click();
     await page.locator('.reader.speaking').waitFor();
@@ -392,9 +392,9 @@ test('逐字對話、跳過、換段、搭檔提示與減少動畫', async () =>
     await page.locator('.talk.speaking').screenshot({path:'output/playwright/speaking.png'});
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('.opts').evaluate(el=>el.offsetTop),y);
-    await page.locator('.whisper summary').click();
+    await page.locator('.whisper > summary').click();
     await page.locator('.whisper .speaking').waitFor();
-    await page.locator('.whisper .speaking p').click();
+    await page.locator('.whisper .speaking > div > p').click();
     await page.locator('.opts button').first().click();
     await page.locator('#feedback .speaking').waitFor();
     await page.locator('#feedback .typing').waitFor({state:'detached',timeout:9000});
@@ -419,7 +419,7 @@ test('答錯後可等台詞結束再展開全文、收合或直接下一步',asy
       const [wrong,why]=await page.evaluate(()=>[current().choices.findIndex(c=>!c.correct),current().explain]);
       await page.locator('.opts button').nth(wrong).click();
       const toggle=page.locator('#feedback .answer-note summary');
-      const note=page.locator('#feedback .answer-note p');
+      const note=page.locator('#feedback .answer-note .reason');
       await toggle.waitFor();
       await page.locator('#feedback .typing').waitFor({state:'detached'});
       assert.equal(await toggle.innerText(),'顯示全文');
@@ -435,6 +435,51 @@ test('答錯後可等台詞結束再展開全文、收合或直接下一步',asy
       }
       await page.locator('[data-action=next]').click();
       assert.equal(await toggle.count(),0);
+    }
+  }finally{await browser.close();}
+});
+
+test('十二案來源、說書人、關卡、搭檔和正誤回饋均可隨時閱讀', {timeout:60000}, async()=>{
+  const browser=await launch(chromium);
+  try{
+    const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+    await page.goto(origin+'/deluxe/');
+    const hosts=['udn.com','www.cna.com.tw','udn.com','www.managertoday.com.tw','dlacp.gov.taipei','news.pts.org.tw','lawplayer.com','www.cna.com.tw','info.tainan.gov.tw','www.motc.gov.tw','www.nexttv.com.tw','www.cna.com.tw'];
+    const sources=new Set();
+    async function inspect(selector,i){
+      const panel=page.locator(selector+' .answer-note').first();
+      const toggle=panel.locator('summary');
+      assert.equal(await toggle.innerText(),'顯示全文');
+      await toggle.click();
+      const link=panel.locator('a.original');
+      assert.ok(await link.isVisible());
+      assert.equal(await link.getAttribute('target'),'_blank');
+      const url=new URL(await link.getAttribute('href'));
+      assert.equal(url.hostname,hosts[i]);
+      assert.match(await panel.locator('.credit').innerText(),/202[46]/);
+      assert.equal(await panel.getAttribute('data-reading'),String(i));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await toggle.click();
+      assert.ok(await link.isHidden());
+      return url.href;
+    }
+    for(let i=0;i<12;i++){
+      await page.locator('.case-grid .tile').nth(i).click();
+      sources.add(await inspect('.reader',i));
+      if(i<11) await page.locator('[data-action=home]').click();
+    }
+    assert.equal(sources.size,12);
+    await page.locator('[data-action=start]').click();
+    await inspect('.talk',11);
+    await page.locator('[data-action=question]').click();
+    await inspect('.talk',11);
+    await page.locator('.whisper > summary').click();
+    await inspect('.whisper',11);
+    for(const correct of [true,false]){
+      const idx=await page.evaluate(ok=>current().choices.findIndex(x=>x.correct===ok),correct);
+      await page.locator('.opts button').nth(idx).click();
+      await inspect('#feedback',11);
+      await page.locator('[data-action=next]').click();
     }
   }finally{await browser.close();}
 });
