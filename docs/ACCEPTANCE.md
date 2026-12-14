@@ -1,4 +1,6 @@
 # 觀光事件偵探社 RPG V2 豪華版驗收紀錄
+目前發布僅提供豪華版。首頁與歷史體驗版網址均轉至 `/deluxe/`，保留同一瀏覽器存檔。以下為歷次驗收紀錄。
+
 
 2026-12-12（台灣時間）。實作於 `rpg-v2-deluxe`，以 [草稿 PR #2](https://github.com/rogerlim01-sketch/roger-tourism-detective/pull/2) 集中提交。正式站新建置僅包含既有站點與版本清單，豪華版只在開發驗收建置提供。
 

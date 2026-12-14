@@ -33,11 +33,11 @@ test('70 題初核紀錄對應原題、法源及版本', async () => {
   }
 });
 
-test('正式建置包含豪華版且保留既有入口', async () => {
+test('正式建置僅發布豪華版並轉址舊入口', async () => {
   const temporary = await mkdtemp(join(tmpdir(), 'tourism-production-'));
   try {
     const source = new URL('../', import.meta.url);
-    for (const page of ['index.html', 'rpg-preview.html']) {
+    for (const page of ['_redirects']) {
       await copyFile(new URL(page, source), join(temporary, page));
     }
     await cp(new URL('deluxe/', source), join(temporary, 'deluxe'), { recursive: true });
@@ -48,7 +48,12 @@ test('正式建置包含豪華版且保留既有入口', async () => {
       env: { ...process.env, CONTEXT: 'production', COMMIT_REF: 'a'.repeat(40) },
     });
     const version = JSON.parse(await readFile(join(temporary, 'dist/version.json'), 'utf8'));
-    for (const file of ['index.html', 'rpg-preview.html', 'deluxe/index.html', 'deluxe/legal-review.json']) assert.ok(version.files[file]);
+    for (const file of ['deluxe/index.html', 'deluxe/legal-review.json']) assert.ok(version.files[file]);
+    assert.ok(Object.keys(version.files).every(path => path.startsWith('deluxe/')));
+    for (const file of ['index.html', 'rpg-preview.html']) {
+      await assert.rejects(readFile(join(temporary, 'dist', file)), { code: 'ENOENT' });
+    }
+    assert.doesNotMatch(await readFile(join(temporary, 'dist/deluxe/index.html'), 'utf8'), /rpg-preview|體驗版/);
     assert.equal(version.commit, 'a'.repeat(40));
   } finally {
     await rm(temporary, { recursive: true, force: true });
@@ -56,8 +61,8 @@ test('正式建置包含豪華版且保留既有入口', async () => {
 });
 
 
-test('原始題庫與正式入口保持既有內容，待核法規阻擋發布', async () => {
-  for (const file of ['index.html', 'rpg-preview.html', 'docs/original-legal-questions.json']) {
+test('原始題庫保持既有內容，待核法規阻擋發布', async () => {
+  for (const file of ['docs/original-legal-questions.json']) {
     const original = execFileSync('git', ['show', 'd613642e81e6d34685c1ef7f73ba2f7c37209cbf:' + file]);
     assert.deepEqual(await readFile(file), original, file);
   }

@@ -19,23 +19,12 @@ jobs:
       - name: Check public pages and compare deployed bytes
         shell: bash
         run: |
-          set -uo pipefail
-          failed=0
-          echo '## Production verification' >> "$GITHUB_STEP_SUMMARY"
-          echo "Expected main commit: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
-          for page in index.html rpg-preview.html; do
-            url="https://wondrous-gaufre-72aa69.netlify.app/$page"
-            if curl --fail --silent --show-error --location --retry 2 --max-time 45 "$url" -o "/tmp/$page"; then
-              if test -s "/tmp/$page" && cmp -s "$page" "/tmp/$page"; then
-                echo "- $page: reachable; exact content match" >> "$GITHUB_STEP_SUMMARY"
-              else
-                echo "- $page: content mismatch or missing local file; deployment not verified" >> "$GITHUB_STEP_SUMMARY"
-                failed=1
-              fi
-            else
-              echo "- $page: HTTP check failed" >> "$GITHUB_STEP_SUMMARY"
-              failed=1
-            fi
+          set -euo pipefail
+          base=https://wondrous-gaufre-72aa69.netlify.app
+          node scripts/build.mjs
+          for path in / /index.html /rpg-preview.html?v=5 /rpg-preview?v=5 /deluxe/; do
+            final=$(curl -fsSL --retry 2 --max-time 45 -o /tmp/game -w '%{url_effective}' "$base$path")
+            test "${final%%\?*}" = "$base/deluxe/"
+            cmp /tmp/game dist/deluxe/index.html
           done
-          echo 'This checks two public files only, not gameplay, full deployment identity, or legal accuracy.' >> "$GITHUB_STEP_SUMMARY"
-          exit "$failed"
+          node scripts/verify-deploy.mjs "$base" "$(git rev-parse HEAD)"
