@@ -186,6 +186,13 @@ test('十二案完整通關、公會總章及隨機挑戰', { timeout: 100_000 }
     const answers = await page.evaluate(() => CASES.map(record =>
       record.questions.map(question => question.options[question.correct])));
     assert.equal(answers.flat().length, 120);
+    const bank = await page.evaluate(() => all);
+    assert.equal(new Set(bank.map(item => item.q)).size, 120);
+    for (const [n,item] of bank.entries()) {
+      assert.equal(item.level, [1,1,2,2,2,3,3,3,4,4][n%10]);
+      assert.equal(new Set(item.options).size, 4);
+      assert.ok(item.hint && item.hint !== item.explain && !item.hint.includes(item.options[item.correct]),item.q);
+    }
     const homeButton = page.getByRole('button', { name: '返回總部' });
     for (const [index, caseAnswers] of answers.entries()) {
       await page.locator('.case-grid .tile').nth(index).click();
