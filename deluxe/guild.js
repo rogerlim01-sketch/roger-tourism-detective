@@ -343,11 +343,12 @@ function finish() {
     <p class="score">${score} 分</p><p>${session.score}/${session.items.length} 題正確 · EXP +${xp() - oldXp}</p>
     ${level() > oldLevel ? '<p class="level">升級至 Lv. ' + level() + '</p>' : ''}
     ${isCase && score >= 60 ? seal(session.index, score) + '<p>取得道具 · ' + realms[session.index][2] + '</p>' : ''}
+    ${isCase ? fullReading(session.index) : ""}
     <div class="row">${isCase && nextPort() === -1 ? replayButton() : isCase && score >= 60 ? `<button class="primary" data-action="brief" data-index="${nextPort()}">下一站 · ${realms[nextPort()][0]}</button>` : ''}
     ${homeButton}<button data-action="wrong">錯題救援</button>
     <button data-action="retry">再挑戰</button></div></section>
     ${session.mistakes.map(question => `<section class="panel"><h3>${question.q}</h3>
-    <p>正解 · ${question.options[question.correct]}</p><p>${question.explain}</p></section>`).join('')}`);
+    <p>正解 · ${question.options[question.correct]}</p><p>${question.explain}</p>${fullReading(question.caseIndex)}</section>`).join('')}`);
   if (isCase && incomplete && nextPort() === -1) finale();
 }
 

@@ -98,5 +98,3 @@ function installDialogue(root) {
   });
   motionPreference.addEventListener('change',finishLine);
 }
-
-const skipLine = '<button type="button" class="skip-line">▸ 顯示全文</button>';
