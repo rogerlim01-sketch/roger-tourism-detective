@@ -13,17 +13,14 @@ async function collect(directory) {
 }
 
 files.push('index.html', 'rpg-preview.html');
-if (process.env.CONTEXT !== 'production') {
-  await collect('deluxe');
-}
+await collect('deluxe');
 
 const commit = process.env.COMMIT_REF || process.env.GITHUB_SHA ||
   execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 if (!/^[a-f0-9]{40}$/.test(commit)) throw new Error('Expected a full Git commit SHA');
 
 const version = { commit, files: {} };
-const generated = process.env.CONTEXT !== 'production'
-  ? { 'deluxe/legal-review.json': 'docs/legal-review.json' } : {};
+const generated = { 'deluxe/legal-review.json': 'docs/legal-review.json' };
 await rm('dist', { recursive: true, force: true });
 for (const file of files.sort()) {
   const target = join('dist', file);
