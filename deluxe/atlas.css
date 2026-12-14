@@ -166,3 +166,9 @@
   .speaking .speaker,.typing .lit {animation:none}
   .typing span {opacity:1}
 }
+
+.answer-note {margin-top:.6rem;padding:0 .7rem;border-color:#ad9055}
+.answer-note summary {min-height:44px;padding:.6rem 0;font-weight:700}
+.answer-note:not([open]) summary span:last-child,
+.answer-note[open] summary span:first-child {display:none}
+.answer-note p {padding-bottom:.55rem}

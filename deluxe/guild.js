@@ -313,11 +313,11 @@ function answer(index) {
   const feedback = document.querySelector('#feedback');
   feedback.innerHTML = `<h3>${session.streak >= 2 ? '✦ ' + session.streak + ' 連擊 · 取得線索' : correct ? '取得線索' : '重新核對線索'}</h3>
     <div class="mine">我的判斷是「${question.choices[index].label}」。</div>
-    ${talk((correct?praise[player.hero]:'先等等，再核對一次。')+' '+question.explain,correct?'hit':'miss')}
+    ${correct ? talk(praise[player.hero]+' '+question.explain,'hit') : talk('先等等，再核對一次。','miss',question.explain)}
     <p><strong>正解</strong> ${question.options[question.correct]}</p>
     <button class="primary" data-action="next">下一步 →</button>`;
   burst(correct);
-  feedback.querySelector('[data-action=next]').focus();
+  feedback.querySelector('.answer-note summary, [data-action=next]').focus();
   playLine(feedback.querySelector('.talk'));
 }
 
