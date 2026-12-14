@@ -147,6 +147,7 @@ function home(moveFocus = true) {
         <button data-action="wrong">錯題救援 (${player.wrong.length})</button>
       </div>
     </section>
+    ${missionDoor()}
     ${atlas(solved)}`, moveFocus);
 }
 
@@ -168,8 +169,8 @@ function links(index) {
 
 function details(index) {
   const record = CASES[index];
-  return `<p>${record.story}</p>
-    <h3>事件時間線</h3><ol>${record.timeline.map(item => '<li>' + item + '</li>').join('')}</ol>
+  return `${evidence17(index,false)}<small>以下按教材整理，事件細節以來源所載及說法歸屬為限。</small>
+    <h3>案情與查核順序</h3><ol>${record.timeline.map(item => '<li>' + item + '</li>').join('')}</ol>
     <h3>相關人物</h3><p>${record.people}</p>
     <h3>官方參考資料</h3><ul class="source-list">${links(index)}</ul>
     <p class="muted">${DOSSIERS[index].pending}</p>`;
@@ -185,7 +186,7 @@ function brief(index) {
   const [realm, , item, story] = realms[index];
   render(`${homeButton}<section class="panel">
     ${scene(index)}<p class="eyebrow">${realm} · 公會委託</p><h2>${CASES[index].title}</h2>
-    <p>${story}</p>${route(index)}
+    ${talk(story)}${route(index)}
     <p>任務道具 · ${item}</p>
     <details><summary>查閱課堂案件檔案</summary>${details(index)}</details>
     <p><button class="primary" data-action="start" data-index="${index}">接受委託</button></p>
@@ -235,10 +236,11 @@ function enter() {
     return;
   }
   const index = question.caseIndex;
-  render(`<button data-action="leave">返回總部</button><section class="panel">${scene(index)}
+  render(`<button data-action="leave">返回總部</button><section class="panel ${stage===3?'boss':''}">${scene(index)}
+    ${stage===3?'<div class="boss-title">✦ 最終推理 · BOSS ✦</div>':''}
     <p class="eyebrow">${realms[index][0]} · ${stages[stage]}</p>
     <h2>${realms[index][4][stage]}</h2>${route(index, stage)}
-    <p>${heroes[player.hero][0]}：「${heroes[player.hero][3]}」</p>
+    ${talk(stage===0 ? hooks[index] : stage===3 ? '最後一道關卡！卷宗已經備齊，現在由你提交推理。' : heroes[player.hero][3])}
     <details><summary>查閱案件檔案</summary>${details(index)}</details>
     <p><button class="primary" data-action="question">開始調查</button></p>
   </section>`);
@@ -255,7 +257,7 @@ function showQuestion() {
       <p class="eyebrow">${CASES[question.caseIndex].title} · ${stages[stage]}</p>
       <progress max="${session.items.length}" value="${session.position}" aria-label="關卡進度"></progress>
       <details><summary>查閱案件檔案</summary>${details(question.caseIndex)}</details>
-      <h2>${question.q}</h2>
+      ${talk(question.q)}${partner(question.caseIndex)}<p class="eyebrow">你的判斷</p>
       <div class="opts">${question.choices.map((choice, index) =>
         `<button data-action="answer" data-index="${index}">${String.fromCharCode(65 + index)}．${choice.label}</button>`
       ).join('')}</div>
@@ -285,8 +287,11 @@ function answer(index) {
   });
   const feedback = document.querySelector('#feedback');
   feedback.innerHTML = `<h3>${session.streak >= 2 ? '✦ ' + session.streak + ' 連擊 · 取得線索' : correct ? '取得線索' : '重新核對線索'}</h3>
-    <p><strong>正解</strong> ${question.options[question.correct]}</p><p>${question.explain}</p>
+    <div class="mine">我的判斷是「${question.choices[index].label}」。</div>
+    ${talk((correct?praise[player.hero]:'先等等，再核對一次。')+' '+question.explain,correct?'hit':'miss')}
+    <p><strong>正解</strong> ${question.options[question.correct]}</p>
     <button class="primary" data-action="next">下一步 →</button>`;
+  burst(correct);
   feedback.querySelector('button').focus();
 }
 
@@ -455,6 +460,7 @@ function library() {
 
 const handlers = {
   home: () => home(),
+  board, week, reply, advance, redo: promptQuest,
   replay: finale,
   heroes: choose,
   choose: index => { player.hero = index; savePlayer(); home(); },
