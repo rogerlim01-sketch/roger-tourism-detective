@@ -1,0 +1,1988 @@
+{
+  "reviewedOn": "2026-12-14",
+  "scope": "70 題當輪逐題複核；記錄已確認範圍、方法推論及未取得的官方或個案證據。",
+  "originalQuestionBankSha256": "dc39d05a998906caca3f41945a8dfc37d2a201a86dcf59c80ffc0d61f7017be4",
+  "preservationDecision": "保留題幹、選項、正答、故事與原題庫檔案；不把未證實真實個案改寫成教學假設以繞過驗收。",
+  "sources": {
+    "tourism24": {
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110001&flno=24",
+      "locator": "第 24 條第 1 項",
+      "shortOfficialExcerpt": "領取登記證及專用標識後，始得營業。",
+      "retrievedOn": "2026-12-14"
+    },
+    "tourism26": {
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110001&flno=26",
+      "locator": "第 26 條",
+      "shortOfficialExcerpt": "領取旅行業執照，始得營業。",
+      "retrievedOn": "2026-12-14"
+    },
+    "tourism27": {
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110001&flno=27",
+      "locator": "第 27 條第 1、3 項",
+      "shortOfficialExcerpt": "非旅行業者不得經營旅行業業務。",
+      "retrievedOn": "2026-12-14"
+    },
+    "tourism55": {
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110001&flno=55",
+      "locator": "第 55 條第 4 項",
+      "shortOfficialExcerpt": "並勒令歇業。",
+      "retrievedOn": "2026-12-14"
+    },
+    "tourism32": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0110001",
+      "locator": "第 32 條第 1、2 項",
+      "shortOfficialExcerpt": "應經中央主管機關發給執業證",
+      "retrievedOn": "2026-12-14"
+    },
+    "consumer4": {
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0170001&flno=4",
+      "locator": "第 4 條",
+      "shortOfficialExcerpt": "提供消費者充分與正確之資訊",
+      "retrievedOn": "2026-12-14"
+    },
+    "eco2023": {
+      "url": "https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL007865",
+      "locator": "112 年公告事項一、三；2025-01-01 生效",
+      "shortOfficialExcerpt": "液態盥洗及保養用品",
+      "retrievedOn": "2026-12-14"
+    },
+    "rooms2017": {
+      "url": "https://www.ey.gov.tw/File/E9EE77286036F2D4?A=C",
+      "locator": "106 年 1 月 24 日版，前言及應記載事項三",
+      "shortOfficialExcerpt": "房價所含之商品（服務）及提供之設施設備。",
+      "retrievedOn": "2026-12-14"
+    },
+    "travel66": {
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110002&flno=66",
+      "locator": "第 66 條第 4 項",
+      "shortOfficialExcerpt": "旅行業因財務困難，未能繼續經營",
+      "retrievedOn": "2026-12-14"
+    },
+    "travelStatusGuide": {
+      "url": "https://admin.taiwan.net.tw/BusinessInfo/Articles?a=2660",
+      "locator": "具法定公告事由之旅行業公告名單說明",
+      "shortOfficialExcerpt": "各項具法定公告事由之旅行業異動日期均有不同",
+      "retrievedOn": "2026-12-14"
+    },
+    "taipei2026": {
+      "url": "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&s=D7793B2923D5E7E6&sms=72544237BBE4C5F6",
+      "locator": "115 年 10 月 22 日新聞稿，申訴類型段",
+      "shortOfficialExcerpt": "平台與第三方供應商間資訊落差",
+      "retrievedOn": "2026-12-14"
+    },
+    "tourism3": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0110001",
+      "locator": "第 3 條",
+      "shortOfficialExcerpt": "在中央為交通部",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_page_text"
+    },
+    "tourism25": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0110001",
+      "locator": "第 25 條第 2 項",
+      "shortOfficialExcerpt": "應向地方主管機關申請登記",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_page_text"
+    },
+    "tourism30": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0110001",
+      "locator": "第 30 條",
+      "shortOfficialExcerpt": "應依規定繳納保證金",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_page_text"
+    },
+    "tourism31": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0110001",
+      "locator": "第 31 條第 1、2 項",
+      "shortOfficialExcerpt": "應依規定投保履約保證保險",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_page_text"
+    },
+    "consumer43": {
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0170001&flno=43",
+      "locator": "第 43 條第 1 至 3 項",
+      "shortOfficialExcerpt": "應於申訴之日起十五日內妥適處理之",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_page_text"
+    },
+    "licenseLookup": {
+      "url": "https://admin.taiwan.net.tw/Service/FAQ?a=57&id=7&p=3",
+      "locator": "如何辨別旅行社是否合法，正文",
+      "shortOfficialExcerpt": "旅行業資料與保險",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_page_text"
+    },
+    "lodgingLookup": {
+      "url": "https://www.taiwanstay.net.tw/TSA/web_page/TSA020100.jsp",
+      "locator": "官方合法旅宿查詢，登記證號欄",
+      "shortOfficialExcerpt": "全台合法旅宿這裡搜",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_page_text"
+    },
+    "lodgingPolicy": {
+      "url": "https://admin.taiwan.net.tw/News/NewsTravel?a=35&id=34735",
+      "locator": "114 年 10 月 24 日第 1、3 段",
+      "shortOfficialExcerpt": "非一次性基本旅宿用品",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_page_text"
+    },
+    "eco2026": {
+      "url": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032222/ch07/type1/gov60/num24/Eg.htm",
+      "locator": "115 年 12 月 1 日公告事項一、二，官方搜尋索引",
+      "shortOfficialExcerpt": "第四項刪除。",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_search_index"
+    },
+    "leader2023": {
+      "url": "https://motclaw.motc.gov.tw/webMotcLaw2018/Law/ArticleContent?LawID=L0033006&type=-1",
+      "locator": "112 年 10 月 19 日版第 2、4 條，交通部官方搜尋索引",
+      "shortOfficialExcerpt": "由交通部委任交通部觀光署執行之",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_search_index"
+    },
+    "emergency": {
+      "url": "https://www.boca.gov.tw/cp-88-245-94c13-1.html",
+      "locator": "海外遭遇急難如何尋找駐外館處協助，正文第 1、3 段",
+      "shortOfficialExcerpt": "各館處均設置有急難救助專線電話",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_page_text"
+    },
+    "civil224": {
+      "url": "https://mojlaw.moj.gov.tw/LawContentExtentHistory.aspx?LSID=FL001351&LawNo=224&media=print",
+      "locator": "民法第 224 條前段與但書",
+      "shortOfficialExcerpt": "債務人應與自己之故意或過失負同一責任",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_page_text"
+    },
+    "civil514": {
+      "url": "https://mojlaw.moj.gov.tw/LawContentExtentHistory.aspx?LSID=FL001351&LawNo=514-5",
+      "locator": "民法第 514 條之 5 第 1 項",
+      "shortOfficialExcerpt": "非有不得已之事由，不得變更旅遊內容",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_page_text"
+    },
+    "civil249": {
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=249",
+      "locator": "民法第 249 條第 3 款",
+      "shortOfficialExcerpt": "應加倍返還其所受之定金",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_page_text"
+    },
+    "consumer51": {
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0170001&flno=51",
+      "locator": "消費者保護法第 51 條",
+      "shortOfficialExcerpt": "損害額五倍以下之懲罰性賠償金",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_page_text"
+    },
+    "foreign2016": {
+      "url": "https://law.tad.gov.tw/MOTCTALRS/web_page/MOTCTALRS010300.jsp?LawLevel=%E6%B3%95%E8%A6%8F%E5%91%BD%E4%BB%A4&LawName=%E5%9C%8B%E5%A4%96%E6%97%85%E9%81%8A%E5%AE%9A%E5%9E%8B%E5%8C%96%E5%A5%91%E7%B4%84%E6%87%89%E8%A8%98%E8%BC%89%E5%8F%8A%E4%B8%8D%E5%BE%97%E8%A8%98%E8%BC%89%E4%BA%8B%E9%A0%85",
+      "locator": "105 年 9 月 13 日版，第 3、20、21 點及不得記載事項第 10 點",
+      "shortOfficialExcerpt": "各該差額二倍之違約金",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_page_text"
+    },
+    "travel2": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0110002",
+      "locator": "115 年 9 月 18 日版第 2 條，官方搜尋索引",
+      "shortOfficialExcerpt": "由交通部委任交通部觀光署執行之",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_search_index"
+    },
+    "travelStatus2026": {
+      "url": "https://admin.taiwan.net.tw/fapi/AttFile?id=40605&type=AttFile",
+      "locator": "回傳檔名 115年停業公告1151210.xlsx，PDF 第 1 頁",
+      "retrievedOn": "2026-12-14",
+      "status": "content_changed",
+      "finding": "本輪回傳 1151210 版，廢照或撤銷表列 13 筆；不能憑同一 URL 回溯證實 11 月 2 日的 12／36 筆。",
+      "accessMethod": "official_pdf_text"
+    },
+    "court3016": {
+      "url": "https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=TPEV%2C115%2C%E5%8C%97%E5%B0%8F%2C3016%2C20261021%2C1",
+      "retrievedOn": "2026-12-14",
+      "status": "unavailable_this_run",
+      "finding": "兩種網址編碼讀取皆失敗；官方網域搜尋未取得原文。第三方轉載不作本輪官方複核完成證明。"
+    },
+    "tourismHistory": {
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=K0110001",
+      "retrievedOn": "2026-12-14",
+      "status": "unavailable_this_run",
+      "finding": "沿革頁讀取失敗；第 32 條第 1 項施行時間另以地方政府留存官方法規 PDF 交叉確認。"
+    },
+    "tourism32Effective": {
+      "url": "https://www.tourism.taichung.gov.tw/media/932403/%E7%99%BC%E5%B1%95%E8%A7%80%E5%85%89%E6%A2%9D%E4%BE%8B.pdf",
+      "locator": "臺中市觀光旅遊局留存法規 PDF 首頁生效說明",
+      "shortOfficialExcerpt": "定自中華民國一百十二年七月一日施行。",
+      "retrievedOn": "2026-12-14",
+      "accessMethod": "official_search_index"
+    }
+  },
+  "items": [
+    {
+      "id": "01-01",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "hold",
+      "status": "hold",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism26",
+          "tourism27"
+        ]
+      },
+      "applicabilityCheck": {
+        "status": "case_evidence_incomplete",
+        "scope": "查核方向成立；沒有確認本案業者無照。",
+        "missingEvidence": "事件時點的執照、統一編號及實際營業資料"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "先查執照和業務內容，價格不能取代法定要件。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "01-02",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "hold",
+      "status": "hold",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism26",
+          "tourism27"
+        ]
+      },
+      "applicabilityCheck": {
+        "status": "case_evidence_incomplete",
+        "scope": "原題要求指出未知事項，僅能支持應查身分與契約。",
+        "missingEvidence": "歷史登記、契約、訂單及收款方資料"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "資格與實際業務須分開核對，報導不能取代契約。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "01-03",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism26",
+          "tourism27"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "AI 整理屬查證方法，不是法規授權 AI 定責；條文可產生資格與業務檢索詞。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "整理事實與疑點可用，仍須人工核對原文；不推論個案違法。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "01-04",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism26",
+          "tourism27"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "僅價格資訊未具備資格與業務的判斷要件。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "低價不等於無照或經營法定旅行業務，不能單憑價格定責。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "01-05",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism26"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "只問法條位置，無須證實新聞業者身分。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "第 26 條載核准、公司登記及執照三項步驟。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "01-06",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism27"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "只問業務範圍法源。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "第 27 條列客票、簽證、食宿交通安排等業務。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "01-07",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism27"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "例外限國內且日常生活所需代售客票。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "國際客票不能援用此例外；也不能把所有國內旅遊業務視為例外。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "01-08",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "consumer43"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "保存資料是證據整理建議；第 43 條本身沒有逐項規定必存哪些文件。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "訂單、付款及對話可用來查交易與主張，申訴途徑另見條文。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "01-09",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "licenseLookup",
+          "tourism26"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "官方 FAQ 明示官方旅行業資料查詢，僅支持查詢管道。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "現況查詢不等於事件時點的歷史證照證明。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "01-10",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "hold",
+      "status": "hold",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism26",
+          "tourism27",
+          "tourism55"
+        ]
+      },
+      "applicabilityCheck": {
+        "status": "case_evidence_incomplete",
+        "scope": "條件式答案有法律依據；條件是否成就仍未證實。",
+        "missingEvidence": "個案歷史執照、開票收款資料、主管機關裁處"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "只有先證實未具資格且經營法定業務後，才能進入違規判斷。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "02-01",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "hold",
+      "status": "hold",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "eco2023",
+          "rooms2017"
+        ]
+      },
+      "applicabilityCheck": {
+        "status": "case_evidence_incomplete",
+        "scope": "用品範圍與契約承諾應分別核對；未認定本案違約。",
+        "missingEvidence": "訂房成立時畫面、確認信及用品承諾"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "原公告列舉用品並限制提供方式，不能擴張成全部用品免供。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "02-02",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "eco2023"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "原公告列舉範圍有限。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "不能從指定一次用品限制推論全部旅宿用品均可取消。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "02-03",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "hold",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "eco2023",
+          "rooms2017"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "incomplete",
+        "scope": "原答「必要用品」不是原公告法定分類，亦可能誤導必須提供的義務。",
+        "missingEvidence": "待釐清「必要用品」教學用語並保留原題修訂對照。"
+      },
+      "answerCheck": {
+        "status": "needs_evidence_or_qualification",
+        "explanation": "應補明以公告列舉用品與契約約定服務分類；原題保留，待教學用語校正。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "02-04",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "hold",
+      "status": "hold",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "rooms2017",
+          "consumer4"
+        ]
+      },
+      "applicabilityCheck": {
+        "status": "case_evidence_incomplete",
+        "scope": "一般命題可否定；個案契約適用及揭示仍待核。",
+        "missingEvidence": "原訂房內容、交易相對人與約定服務"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "減塑不會當然免除服務資訊義務；房價包含項目須核對契約。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "02-05",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "eco2023",
+          "eco2026"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "案情在 2026 年 2 月，12 月修正不回溯替代原公告。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "原公告列洗沐液態及一次個人衛生用品；12 月刪第 4、5 項不改此題的列舉分類。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "02-06",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "rooms2017"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "契約含房價商品服務，但官方條文不保證任一截圖已反映最後合意。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "優先查成交時訂房頁與確認信，並比對修改紀錄。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "02-07",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "rooms2017"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "抵達前詢問能補證據；不能單方改寫契約。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "保留業者回覆並與原約定比對，不把未回覆視為同意。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "02-08",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "eco2023",
+          "lodgingPolicy"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "官方公告定範圍，觀光署政策說明補充揭示方式。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "機關原文優於社群摘要；不以說明稿單獨認定特定旅館違約。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "02-09",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "rooms2017",
+          "consumer43"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "用品爭議先辨認約定，第 43 條提供反映與申訴途徑。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "先核對承諾及現場，再向業者反映並留存紀錄。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "02-10",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "eco2023",
+          "rooms2017"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "政策管制與契約服務是兩層問題。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "減塑標語不能取代列舉範圍及訂房承諾查核。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "03-01",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "hold",
+      "status": "hold",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism24"
+        ]
+      },
+      "applicabilityCheck": {
+        "status": "case_evidence_incomplete",
+        "scope": "旅館登記是獨立查證事項；不能憑漲價推定無照。",
+        "missingEvidence": "實際業態、歷史旅宿登記、主管機關公文"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "第 24 條規定旅館登記，業態與歷史登記應另查。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "03-02",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "rooms2017"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "房價與付款方式是契約記載項目。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "用原訂單及付款核對成交價格，不能把詢價當已成立約定。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "03-03",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism24",
+          "tourism25",
+          "rooms2017"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "旅館／民宿登記與訂房價格分屬不同要件。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "分類整理合理，但 AI 分類不能代替登記與契約證據。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "03-04",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism24",
+          "tourism25"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "法定登記主體是主管機關，不是平台。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "平台上架本身沒有證明取得登記證的效果。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "03-05",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "hold",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism24"
+        ]
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "題幹僅問旅館業登記法條，沒有個案違法或裁處命題。",
+        "missingEvidence": "不影響本題法條定位；本案實際登記與裁處仍待核"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "第 24 條直接規定旅館業登記，因此原答案正確。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "03-06",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism25"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "題目是民宿登記法源定位，並未認定新聞住宿業態。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "第 25 條第 2 項規定向地方主管機關申請登記。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "03-07",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism24",
+          "tourism25"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "只適用題目的旅館與民宿；觀光旅館另有規定。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "兩條均以地方主管機關辦理登記，不能擴張為所有觀光業態。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "03-08",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "hold",
+      "status": "hold",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism55",
+          "rooms2017"
+        ]
+      },
+      "applicabilityCheck": {
+        "status": "case_evidence_incomplete",
+        "scope": "法條的行政處罰不能單獨推出個別退費額。",
+        "missingEvidence": "契約、付款、取消或違約原因及時點"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "第 55 條規定罰鍰與歇業，訂房退費仍須比對契約與取消事實。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "03-09",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "lodgingLookup",
+          "tourism24",
+          "tourism25"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "官方合法旅宿查詢實際展示登記證號，支持查詢來源。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "本輪沒查特定業者的歷史紀錄，不能認定案件合法性。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "03-10",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism24",
+          "tourism25",
+          "rooms2017"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "資格與價格約定各自需要資料。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "先核對資格再分析價格可避免混用行政與契約問題。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "04-01",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "hold",
+      "officialTextCheck": {
+        "status": "incomplete",
+        "sourceIds": [
+          "travelStatusGuide",
+          "travelStatus2026"
+        ],
+        "sourceIssues": [
+          "travelStatus2026"
+        ]
+      },
+      "applicabilityCheck": {
+        "status": "incomplete",
+        "scope": "分類判讀原答可支持，但舊解析引用 11 月 2 日歷史數量不能由現在附件證實。",
+        "missingEvidence": "待取得 11 月 2 日官方附件封存原件，核實歷史數量。"
+      },
+      "answerCheck": {
+        "status": "needs_evidence_or_qualification",
+        "explanation": "異動原因和日期必須逐項看；本輪附件已是 12 月 10 日版，不把歷史數量標已核。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "04-02",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism31",
+          "travel66"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "付款不當然構成保險事故。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "先查本人的契約、行程與履行可能，再比對承保原因。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "04-03",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism31",
+          "travel66"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "角色是教學整理，須連到同筆交易及實際保單。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "法規涉及業者、旅客、機關與保險人，但不能推定指定保險公司已承保本案。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "04-04",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism31",
+          "travel66"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "第 66 條訂事故範圍與保額限制。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "停業不必然滿足財務困難等要件，也不等於全額退費。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "04-05",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism30",
+          "tourism31"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "僅辨識制度法源，不涉及某業者保障結果。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "第 30 條是保證金，第 31 條才是兩類保險。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "04-06",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "travel66"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "第 66 條第 4 項載承保原因及限額。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "財務困難、不能經營、無力支付致旅遊不能完成須相互連結。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "04-07",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "hold",
+      "officialTextCheck": {
+        "status": "incomplete",
+        "sourceIds": [
+          "travel2",
+          "travelStatusGuide",
+          "travelStatus2026"
+        ],
+        "sourceIssues": [
+          "travelStatus2026"
+        ]
+      },
+      "applicabilityCheck": {
+        "status": "incomplete",
+        "scope": "官方管理公告機關可確認，惟舊解析宣稱核得 11 月 2 日附件缺保存證據。",
+        "missingEvidence": "待取得 11 月 2 日官方附件封存原件，核實歷史數量。"
+      },
+      "answerCheck": {
+        "status": "needs_evidence_or_qualification",
+        "explanation": "觀光署負責公告；歷史版本與數量須另取封存原件。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "04-08",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "travel2",
+          "travel66"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "行政異動公告與保險給付要件不同。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "公告沒有成立政府直接退款的規定，須循適用保障或契約處理。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "04-09",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "consumer43",
+          "travel66"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "申訴管道與保障查證可並行。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "保存交易證據、向業者申訴並查保單，不保證會全額賠付。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "04-10",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "hold",
+      "status": "hold",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "travel66",
+          "travelStatusGuide"
+        ]
+      },
+      "applicabilityCheck": {
+        "status": "case_evidence_incomplete",
+        "scope": "公告異動原因與保險承保要件不同，個別理賠尚不能確認。",
+        "missingEvidence": "各交易日期的狀態、契約、保單、無法履約原因；11 月 2 日官方歷史附件封存原件。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "第 66 條有財務困難等承保要件，不能只因列入名單就保證理賠。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "05-01",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "taipei2026"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "官方說明要求聯絡平台並可向飯店確認安排。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "兩者核對訂單與房況，各有資料；不推定兩者都負賠償責任。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "05-02",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "taipei2026"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "官方統計明確涵蓋多類交易。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "405 件不是全部查無訂單，不得縮成單一爭議。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "05-03",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "taipei2026",
+          "consumer4"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "官方稿提第三方轉售及資訊同步可能性。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "AI 可整理角色及待查資料，可能原因不能升格為本案事實。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "05-04",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "taipei2026",
+          "consumer4"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "第三方介入不使依法依約義務當然消滅。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "不能直接推論免責；實際責任仍查契約及適用法。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "05-05",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "consumer4"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "題目直接問交易資訊法源。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "第 4 條要求充分正確資訊及交易公平。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "05-06",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "consumer43"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "題目直接問申訴管道。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "第 43 條列申訴對象與十五日妥適處理；不是十五日必退款。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "05-07",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "taipei2026"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "官方建議向飯店確認是否收到訂單與保留房間。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "最可能掌握不代表已取得本案飯店紀錄。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "05-08",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "taipei2026",
+          "consumer4"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "官方稿要求確認交易與向平台反映。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "平台適合核對條款及退款客服，但仍應取得原始紀錄。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "05-09",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "taipei2026"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "官方第三步明列保存交易及額外支出證據。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "保留單據可支持主張，不代表全部費用必獲賠。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "05-10",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "hold",
+      "status": "hold",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "taipei2026",
+          "consumer4"
+        ]
+      },
+      "applicabilityCheck": {
+        "status": "case_evidence_incomplete",
+        "scope": "官方新聞稿支持爭議類型，沒有提供每筆交易準據法及責任結果。",
+        "missingEvidence": "個別交易條款、第三方角色、準據法及退款紀錄"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "先查交易約定與第三方關係，不能由 405 件統計推定本案結果。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "06-01",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism26",
+          "tourism27",
+          "tourism32",
+          "leader2023"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "112 年歷史規則區分外語／華語領隊執業範圍，與業者執照不同。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "出國行程須查相應領隊證及旅行業資格；本題不判定當事人持何證。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "06-02",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "hold",
+      "status": "hold",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism27",
+          "tourism55"
+        ]
+      },
+      "applicabilityCheck": {
+        "status": "case_evidence_incomplete",
+        "scope": "查得一般規範不等於查得當事人最終裁處；維持待核。",
+        "missingEvidence": "具案號、日期、對象、理由的官方最終裁處"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "不能把媒體報導或法條推論當成主管機關裁處。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "06-03",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism26",
+          "tourism27",
+          "leader2023"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "法規不能證明實際委任關係。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "承辦旅行社必須有契約或收款等證據，未取得則註明待查。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "06-04",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism26",
+          "tourism27",
+          "tourism32",
+          "leader2023"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "個人執業證不等於公司旅行業資格。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "是否招攬、收費及安排須以事證判斷，領隊證不能替代經營資格。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "06-05",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism3"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "僅問中央主管機關。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "第 3 條為交通部；與委任觀光署辦理事項不同。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "06-06",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "leader2023"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "112 年 10 月 19 日版第 2 條已明列觀光署，適用於 2024 年題設時間。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "執業證核發與管理由交通部委任觀光署執行。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "06-07",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism32",
+          "leader2023",
+          "tourism32Effective"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "以官方歷史規則及市政府留存法規 PDF 補查施行時間。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "第 32 條規定執業基本條件，第 1 項已於 2023 年 7 月 1 日施行。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "06-08",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "emergency"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "領事事務局正文指引駐外館處及緊急聯絡中心。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "可尋外交部或駐外館處協助；不將其當旅行業資格裁處機關。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "06-09",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism27"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "誰持有匯款資料是一般查證推理，不是第 27 條逐字法律命令。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "付款人與收款方最適合先提供交易證據，仍須核對帳戶及契約關係。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "06-10",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "hold",
+      "status": "hold",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "tourism26",
+          "tourism27",
+          "tourism32"
+        ]
+      },
+      "applicabilityCheck": {
+        "status": "case_evidence_incomplete",
+        "scope": "個人執業與旅行業資格是不同要件；本次現行法查閱未補足歷史個案。",
+        "missingEvidence": "事件時有效證件、承辦契約、收款及主管機關結果"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "即使有領隊執業證，也不能據此推定取得旅行業經營資格。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "07-01",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "hold",
+      "officialTextCheck": {
+        "status": "incomplete",
+        "sourceIds": [
+          "court3016"
+        ],
+        "sourceIssues": [
+          "court3016"
+        ]
+      },
+      "applicabilityCheck": {
+        "status": "incomplete",
+        "scope": "本輪不能讀取司法院原文，無法重新確認個案通知日期。",
+        "missingEvidence": "待取得官方裁判可讀原件與必要的陳述來源限定。"
+      },
+      "answerCheck": {
+        "status": "needs_evidence_or_qualification",
+        "explanation": "保留原答案與前次紀錄，等待官方裁判可讀原件，不以第三方轉載完成驗收。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "07-02",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "hold",
+      "officialTextCheck": {
+        "status": "incomplete",
+        "sourceIds": [
+          "court3016"
+        ],
+        "sourceIssues": [
+          "court3016"
+        ]
+      },
+      "applicabilityCheck": {
+        "status": "incomplete",
+        "scope": "既有紀錄指出退款屬被告答辯；原題未交代陳述來源，本輪又未取到官方原文。",
+        "missingEvidence": "待取得官方裁判可讀原件與必要的陳述來源限定。"
+      },
+      "answerCheck": {
+        "status": "needs_evidence_or_qualification",
+        "explanation": "保留原答 8 萬元，須補官方原件並區分答辯與法院認定。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "07-03",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "method",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "foreign2016"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "第 3 點把廣告等列契約內容；其餘文件是查明履行的證據方向。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "尋找廣告、契約、訂位及通知合理；不聲稱本輪已讀個案證物。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "07-04",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "civil224",
+          "foreign2016"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "法條前段與旅遊規範不得記載事項第 10 點支持不能因委任就當然免責。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "先查契約及履行輔助人有無故意過失；本輪不重述法院個案事實認定。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "07-05",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "civil514"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "純法源定位可由官方民法條文獨立確認。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "第 514 條之 5 以不得已事由為變更限制；不等於本輪已核法院引用方式。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "07-06",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "civil224",
+          "foreign2016"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "民法第 224 條規範代理人／使用人履行故意過失責任。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "旅遊定型化契約另禁止排除履行輔助人責任，不能僅用但書推導免責。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "07-07",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "foreign2016"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "第 20 點明定旅遊中與不可抗力／不可歸責前提。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "若題設為出發前，不能直接套用；個案時間另待官方裁判重核。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "07-08",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "method",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "civil224",
+          "civil514",
+          "foreign2016"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "題目本身是假設未取得官方原文，考來源標示。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "method_inference_supported",
+        "explanation": "此時應標教材或轉載並待核，不宣稱本輪已取得裁判。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "07-09",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "confirmed",
+      "officialTextCheck": {
+        "status": "verified_for_listed_scope",
+        "sourceIds": [
+          "foreign2016"
+        ],
+        "sourceIssues": []
+      },
+      "applicabilityCheck": {
+        "status": "verified_question_scope",
+        "scope": "第 21 點是可歸責且未達約定服務的差額，不是所有取消景點。",
+        "missingEvidence": "本題不以個案定責為範圍；個案事實仍依各案待核清單補證。"
+      },
+      "answerCheck": {
+        "status": "supported_with_scope_limit",
+        "explanation": "原則為各該差額兩倍，未說明差額時另有全部旅費 5% 下限。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    },
+    {
+      "id": "07-10",
+      "reviewedOn": "2026-12-14",
+      "previousStatus": "confirmed",
+      "status": "hold",
+      "officialTextCheck": {
+        "status": "incomplete",
+        "sourceIds": [
+          "court3016",
+          "civil249",
+          "consumer51"
+        ],
+        "sourceIssues": [
+          "court3016"
+        ]
+      },
+      "applicabilityCheck": {
+        "status": "incomplete",
+        "scope": "一般法律可讀，判決主文與確定狀態的本輪官方證據仍缺。",
+        "missingEvidence": "待取得官方裁判可讀原件與必要的陳述來源限定。"
+      },
+      "answerCheck": {
+        "status": "needs_evidence_or_qualification",
+        "explanation": "保留前次一審駁回紀錄，但不能把前次文字或第三方轉載當本輪確認。"
+      },
+      "caseEstablished": false,
+      "questionChanged": false
+    }
+  ],
+  "limitations": [
+    "所有 70 題均保留原題幹與正答；不以改寫假設情境繞過驗收。",
+    "來源法條支持問題範圍，不代表新聞個案具備全部構成要件。",
+    "原 11 題個案缺件仍待補；新增歷史附件、用語與裁判原文待核項。",
+    "司法院本輪讀取失敗；前次紀錄與第三方轉載不能代替當輪官方原文確認。",
+    "同一旅行業公告 URL 已換版，原 11 月 2 日歷史數量不能由目前回傳文件證實。",
+    "部分官方歷史資料經官方網域搜尋索引讀得，已在 source.accessMethod 明示。"
+  ],
+  "releaseGate": {
+    "all70TripleVerified": false,
+    "reviewedItemCount": 70,
+    "unresolvedItemIds": [
+      "01-01",
+      "01-02",
+      "01-10",
+      "02-01",
+      "02-03",
+      "02-04",
+      "03-01",
+      "03-08",
+      "04-01",
+      "04-07",
+      "04-10",
+      "05-10",
+      "06-02",
+      "06-10",
+      "07-01",
+      "07-02",
+      "07-10"
+    ],
+    "note": "70 題均有當輪三層複核紀錄，但紀錄完整不等於證據全數通過。歷史附件版本、官方裁判讀取、用語限定與個案事證缺件仍阻擋正式發布。"
+  }
+}
