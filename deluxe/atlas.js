@@ -18,7 +18,7 @@ function atlas(solved) {
   const next = nextPort();
   const label = i => player.best[i] >= 60 ? '已破案 ' + player.best[i] + '分' :
     player.best[i] !== undefined ? '再挑戰 ' + player.best[i] + '分' : '接受委託 · 10題';
-  return `<section class="atlas">
+  return `<section class="atlas" id="atlas">
     <div class="chart-title"><h2>七境遠征圖</h2><strong>全圖印章　${solved} / 12</strong></div>
     <div class="case-grid chart">
       <img class="terrain" src="assets/atlas.webp" width="1536" height="1024" alt="西南港口至東北冰域的七境地圖">
@@ -38,10 +38,10 @@ function atlas(solved) {
 
 function finale() {
   if (nextPort() !== -1 || document.querySelector('.cinema')) return;
-  const full = graduate();
+  const endFrame=realms.length;
   const dialog = document.createElement('dialog');
   dialog.className = 'cinema';
-  dialog.setAttribute('aria-label',full?'全學期回顧':'十二境遠征・破案回顧');
+  dialog.setAttribute('aria-label','十二境遠征・破案回顧');
   dialog.innerHTML = `<div class="film"></div><div class="reel" aria-hidden="true">${realms.map((_,i)=>`<img src="${badgeFile(i)}" alt="">`).join('')}</div>
     <div class="row"><button class="pause">暫停</button><button class="skip">跳至授勳</button><button class="exit">關閉回顧</button></div>`;
   document.body.append(dialog);
@@ -52,17 +52,17 @@ function finale() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function schedule() {
     clearTimeout(timer);
-    if (!paused && frame < (full?14:12)) timer = setTimeout(()=>show(frame+1), frame<0 ? 2400 : 3300);
+    if (!paused && frame < (endFrame)) timer = setTimeout(()=>show(frame+1), frame<0 ? 2400 : 3300);
   }
   function show(i) {
     frame = i;
     badges.forEach((b,k)=> b.classList.toggle('bright', k<=i));
-    const end = i===(full?14:12);
+    const end = i===(endFrame);
     skip.hidden = end;
     pause.textContent = end ? '重新播放' : paused ? '繼續播放' : '暫停';
     if (end) {
       film.innerHTML = `<section class="award"><div class="rays"></div><img class="grand" src="assets/seal-8.webp" alt="">
-        <p class="eyebrow">ROYAL DETECTIVE GUILD</p><h2>${full?'17 週全破・公會首席偵探':'十二案全破・皇家公會總章'}</h2>
+        <p class="eyebrow">ROYAL DETECTIVE GUILD</p><h2>${'十二案全破・皇家公會總章'}</h2>
         <p>${name}　Lv. ${level()} · ${xp()} EXP</p><p>完美破案 ${realms.filter((_,k)=>player.best[k]===100).length} 案 · 十二枚印章集齊</p></section>`;
       if (!reduced) {
         for (let k=0;k<40;k++) {
@@ -73,10 +73,7 @@ function finale() {
       }
       guildAudio.tone(true);
     } else if (i<0) {
-      film.innerHTML = `<section class="opening">${portrait(player.hero)}<h2>${name} 的十二境遠征</h2><p>${full?'從第一份卷宗到三分鐘結案發表。':'十二封委託，一段值得記住的旅程。'}</p></section>`;
-    } else if (i>=12) {
-      film.innerHTML = `<section class="opening"><h2>${i===12?'第 14、15 週 · 追查原文':'第 16、17 週 · 結案陳詞'}</h2>
-      ${talk(i===12?'從停機原因到十二萬元，你分清了園方說法、市府公告和最終認定。':'證據、改善建議、還沒解開的疑問……三分鐘，換你向公會報告了！')}</section>`;
+      film.innerHTML = `<section class="opening">${portrait(player.hero)}<h2>${name} 的十二境遠征</h2><p>${'十二封委託，一段值得記住的旅程。'}</p></section>`;
     } else {
       film.innerHTML = `<section class="memory">${scene(i)}<div><p class="eyebrow">CASE ${String(i+1).padStart(2,'0')}　${realms[i][0]} · 最佳 ${player.best[i]} 分</p>
         <h2>${CASES[i].title}</h2><p>${memories[i]}</p></div></section>`;
@@ -84,16 +81,16 @@ function finale() {
     schedule();
   }
   pause.onclick = () => {
-    if(frame===(full?14:12)) { paused=false; dialog.classList.remove('paused'); show(-1); return; }
+    if(frame===(endFrame)) { paused=false; dialog.classList.remove('paused'); show(-1); return; }
     paused = !paused;
     dialog.classList.toggle('paused',paused);
     pause.textContent = paused ? '繼續播放' : '暫停';
     schedule();
   };
-  skip.onclick = () => { paused=false; dialog.classList.remove('paused'); show(full?14:12); pause.focus(); };
+  skip.onclick = () => { paused=false; dialog.classList.remove('paused'); show(endFrame); pause.focus(); };
   dialog.querySelector('.exit').onclick = () => dialog.close();
   dialog.onclose = () => { clearTimeout(timer); dialog.remove(); guildAudio.screen(); };
   dialog.showModal();
   guildAudio.change('honor');
-  show(reduced ? (full?14:12) : -1);
+  show(reduced ? (endFrame) : -1);
 }

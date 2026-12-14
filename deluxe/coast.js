@@ -100,11 +100,6 @@ function caseList(indices) {
     <small>第${CASES[i].week}週 · ${realms[i][0]}</small>${CASES[i].title}
     <small>${player.best[i]===undefined?'出發':player.best[i]+' 分'}</small></button>`).join('');
 }
-function weekCases(i) {
-  const ids=CASES.map((_,n)=>n).filter(n=>CASES[n].week===i+1 || i>=15);
-  if(!ids.length) ids.push(weeks[i][1]);
-  return `<details><summary>選擇獨立冒險 · ${ids.length} 案</summary>${caseList(ids)}</details>`;
-}
 function coastMap(next){
   return `<div class="chart-title" id="coast"><h2>遠洋五境</h2><small>第 6、14、15 週</small></div>
   <div class="case-grid chart">
@@ -123,36 +118,13 @@ function coastMap(next){
   </div>`;
 }
 
-const actionPlans = [
-  '付款後向航空公司確認電子票號','訂房前列出房型提供的用品','把報價和追加費用寫清楚',
-  '報名前核對業者當日營業狀態','入住前向旅館再次確認訂單','行前核對承辦單位及收款人',
-  '行程變動時保留通知與旅客回覆','保留每次檢查與復運紀錄','建立清潔與複查紀錄',
-  '出發前向地接社核對接待安排','取消時逐項說明費用並附憑證','轉機時留存行李編號與航班異動'
-];
-function finalQuest(weekIndex,id){
-  const plan=actionPlans[id];
-  const name=files17[id][0];
-  if(weekIndex===15) return [
-    '改善提案',id,'提出旅客、業者與機關各能採取的一項行動。',
-    [`「${name}」如何預防類似爭議？`,plan,'只在事後發一張折價券','等下次有人反映再說','先從本案最容易發生落差的環節著手。'],
-    ['要讓剛才的建議落實，還缺哪一步？','指定負責人和檢查時間','增加宣傳次數','換一個活動名稱','讓每個行動都能追蹤。'],
-    ['公會想知道改善有沒有效。你會交出什麼？','改善前後的紀錄與追蹤結果','只交口頭承諾','只交活動海報','用實際紀錄檢查執行成果。']
-  ];
-  return [
-    '結案發表',id,'用三分鐘說明事件、證據、查核結果和自己的建議。',
-    [`介紹「${name}」，哪一種開場最清楚？`,'先說發生什麼事和資料來源','先宣布誰一定有罪','只介紹遊戲分數','讓聽眾先了解事情經過。'],
-    ['同學問 AI 的回答可信嗎，你會展示什麼？','原句、查到的資料和修正理由','只有 AI 的答案','只有搜尋結果筆數','說出你親自查核的過程。'],
-    ['發表結尾，哪一項是你可以提出的具體建議？',plan,'請大家凡事小心','以後再討論如何改善','把建議說成可執行的行動，並交代仍待查證的地方。']
-  ];
-}
 function quickHelp() {
   return `<div class="row aid"><button data-action="reduce">小助手 · 刪去一個錯誤選項</button>
     <button data-action="focusClue">找關鍵線索</button></div><div class="clue" role="status"></div>`;
 }
 function reduce(){
   const options=[...app.querySelectorAll('.opts button')];
-  const wrong=options.filter((button,n)=>!button.disabled && (button.dataset.action==='reply' ?
-    quest.choices[n]!==quest.lesson[quest.step+3][1] : !current().choices[n].correct));
+  const wrong=options.filter((button,n)=>!button.disabled && !current().choices[n].correct);
   if(!wrong.length) return;
   const eliminated=shuffled(wrong)[0];
   eliminated.disabled=true;
@@ -161,11 +133,6 @@ function reduce(){
   app.querySelector('.clue').textContent='已劃掉一個錯誤選項，繼續推理吧！';
 }
 function focusClue(){
-  const weekly=!!app.querySelector('[data-action=reply]');
-  const text=weekly?quest.lesson[quest.step+3][4]:current().explain;
+  const text=current().explain;
   app.querySelector('.clue').textContent='線索提示 · '+text;
-}
-function finalDoors(){
-  return `<div class="last-four">${['高空停機','旅館稽查','改善提案','結案發表'].map((label,n)=>
-    `<button data-action="${n<2?'brief':'week'}" data-index="${n<2?n+7:n+13}"><small>第 ${n+14} 週</small><br>${label} › ${(n<2?player.best[n+7]>=60:passed.has(n+13))?'✓':''}</button>`).join('')}</div>`;
 }

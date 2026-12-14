@@ -150,7 +150,7 @@ function home(moveFocus = true) {
         <button data-action="wrong">錯題救援 (${player.wrong.length})</button>
       </div>
     </section>
-    ${missionDoor()}${finalDoors()}
+    <nav class="row compass"><a href="#atlas">七境遠征</a><a href="#coast">遠洋五境</a><a href="#ledger">依週次選案</a></nav>
     ${atlas(solved)}`, moveFocus);
 }
 
@@ -187,12 +187,12 @@ function route(index, active = -1) {
 }
 
 function brief(index) {
-  const [realm, , item, story] = realms[index];
+  const [realm, , item] = realms[index];
   render(`${homeButton}<section class="panel" data-case="${index}">
-    ${scene(index)}<p class="eyebrow">${realm} · 公會委託</p><h2>${CASES[index].title}</h2>
-    ${talk(story)}${route(index)}
+    <p class="eyebrow">${realm} · 公會委託</p><h2>${CASES[index].title}</h2>
+    ${narrator(index)}${route(index)}
     <p>任務道具 · ${item}</p>
-    <details><summary>查閱課堂案件檔案</summary>${details(index)}</details>
+    <details><summary>查閱事件來源</summary>${details(index)}</details>
     <p><button class="primary" data-action="start" data-index="${index}">接受委託</button></p>
   </section>`);
 }
@@ -216,7 +216,7 @@ function start(mode, index = -1) {
     return;
   }
   session = {
-    mode, index, streak: 0, position: 0, score: 0, locked: false, mistakes: [],
+    mode, index, tokens: new Set(), streak: 0, position: 0, score: 0, locked: false, mistakes: [],
     items: selection.map(question => ({
       ...question,
       choices: shuffled(question.options.map((label, option) => ({ label, correct: option === question.correct }))),
@@ -261,7 +261,8 @@ function showQuestion() {
       <p class="eyebrow">${CASES[question.caseIndex].title} · ${stages[stage]}</p>
       <progress max="${session.items.length}" value="${session.position}" aria-label="關卡進度"></progress>
       <details><summary>查閱案件檔案</summary>${details(question.caseIndex)}</details>
-      ${talk(question.q)}${partner(question.caseIndex)}${quickHelp()}<p class="eyebrow">你的判斷</p>
+      ${session.mode==="case"?cluePouch(question.caseIndex):""}
+    ${talk(question.q)}${partner(question.caseIndex)}${quickHelp()}<p class="eyebrow">你的判斷</p>
       <div class="opts">${question.choices.map((choice, index) =>
         `<button data-action="answer" data-index="${index}">${String.fromCharCode(65 + index)}．${choice.label}</button>`
       ).join('')}</div>
@@ -279,6 +280,10 @@ function answer(index) {
   session.streak = correct ? session.streak + 1 : 0;
   session.score += Number(correct);
   if (!correct) session.mistakes.push(question);
+  if(correct && session.mode==='case') {
+    session.tokens.add(stageFor(question));
+    app.querySelector('.pouch').outerHTML=cluePouch(question.caseIndex);
+  }
   const wrong = new Set(player.wrong);
   if (correct) wrong.delete(question.id);
   else wrong.add(question.id);
@@ -466,7 +471,10 @@ function library() {
 
 const handlers = {
   home: () => home(),
-  reduce, focusClue, board, week, reply, advance, redo: promptQuest,
+  reduce, focusClue,
+  nextLine: () => tell(1),
+  previousLine: () => tell(-1),
+  restartStory: () => tell(-2),
   replay: finale,
   heroes: choose,
   choose: index => { player.hero = index; savePlayer(); home(); },

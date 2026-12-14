@@ -339,48 +339,28 @@ test('公會遠征可解碼、循環、調整音量，音效獨立且重新整�
   } finally { await browser.close(); }
 });
 
-test('週任務答錯重試、17 週印記、舊存檔和全學期動畫', {timeout:90000}, async()=>{
+test('從地圖追問說書人及使用小助手', async()=>{
   const browser=await launch(chromium);
   try {
-    const page=await browser.newPage({viewport:{width:375,height:820}});
-    page.setDefaultTimeout(5500);
-    const errors=[];
-    page.on('pageerror',e=>errors.push(e.message));
-    await page.addInitScript(()=>localStorage.setItem('tourismRPGPreview',JSON.stringify({hero:3,best:{0:60,1:70,2:80,3:90,4:100,5:80,6:70,7:80,8:90,9:60,10:70,11:90}})));
+    const page=await browser.newPage({viewport:{width:360,height:800}});
     await page.goto(origin+'/deluxe/');
-    await page.locator('[data-action=board]').click();
-    assert.equal(await page.locator('.weekgrid button').count(),17);
-    for(let i=0;i<17;i++){
-      await page.locator('.weekgrid button').nth(i).click();
-      const answers=await page.evaluate(i=>quest.lesson.slice(3).map(q=>q[1]),i);
-      if(i===13){
-        await page.locator('[data-action=reduce]').click();
-        assert.equal(await page.locator('.removed').count(),1);
-        await page.locator('[data-action=focusClue]').click();
-        assert.ok(await page.locator('.clue').innerText());
-      }
-      if(i===0){
-        await page.locator(".whisper summary").click();
-        assert.equal(await page.locator(".whisper .talk").isVisible(),true);
-        await page.locator(".casefile summary").click();
-        assert.equal(await page.locator(".casefile a").first().isVisible(),true);
-        await page.locator('.opts button').filter({hasText:'營收'}).click();
-        await page.locator('[data-action=redo]').click();
-      }
-      for(const a of answers) {
-        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-        await page.locator('.opts button').filter({hasText:a}).click();
-        await page.locator('[data-action=advance]').click();
-      }
-      if(i===16) {
-        await page.locator('.skip').click();
-        assert.match(await page.locator('.award').innerText(),/17 週全破/);
-        await page.locator('.exit').click();
-      }
-      await page.locator('[data-action=board]').click();
+    assert.doesNotMatch(await page.locator('body').innerText(),/週任務|週印記/);
+    for(let i=0;i<12;i++){
+      await page.locator('.case-grid .tile').nth(i).click();
+      await page.locator('.reader img').evaluate(image=>image.decode());
+      await page.locator('[data-action=nextLine]').click();
+      await page.locator('[data-action=nextLine]').click();
+      assert.match(await page.locator('.chapter').innerText(),/3 \/ 3/);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      if(i<11) await page.locator('[data-action=home]').click();
     }
-    await page.reload();
-    assert.match(await page.locator('.desk').innerText(),/17\/17/);
-    assert.deepEqual(errors,[]);
+    await page.locator('[data-action=start]').click();
+    await page.locator('[data-action=question]').click();
+    await page.locator('[data-action=reduce]').click();
+    await page.locator('[data-action=focusClue]').click();
+    assert.equal(await page.locator('.removed').count(),1);
+    assert.match(await page.locator('.clue').innerText(),/線索提示/);
+    await page.locator('.opts button').filter({hasText:'航空公司通報'}).click();
+    assert.equal(await page.locator('.earned').count(),1);
   } finally {await browser.close();}
 });
