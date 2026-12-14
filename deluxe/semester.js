@@ -37,9 +37,13 @@ const hooks = [
  '你看這個「將」字。差一個字，案卷裡能寫下的結論就不一樣。'
 ];
 const praise = ['這條線索接上了！','兩份資料對得起來了。','抓到關鍵了，搭檔！','證據到手，繼續追！','你找出了那個容易忽略的細節。','這一筆，記進調查簿！'];
-function talk(line,style='') {
+function talk(line,style='',explanation='') {
+  const control = explanation ? `<details class="answer-note">
+    <summary><span>顯示全文</span><span>收合全文</span></summary>
+    <p>${explanation}</p>
+  </details>` : skipLine;
   const [name,role] = heroes[player.hero];
-  return `<div class="talk ${style}">${speaker(portrait(player.hero),heroes[player.hero][2])}<div><small>${name} · ${role}</small><p>${line}</p>${skipLine}</div></div>`;
+  return `<div class="talk ${style}">${speaker(portrait(player.hero),heroes[player.hero][2])}<div><small>${name} · ${role}</small><p>${line}</p>${control}</div></div>`;
 }
 function burst(good) {
   const node=app.querySelector('.talk.hit,.talk.miss');

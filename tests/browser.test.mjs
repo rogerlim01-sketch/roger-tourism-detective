@@ -405,3 +405,36 @@ test('逐字對話、跳過、換段、搭檔提示與減少動畫', async () =>
     assert.deepEqual(errors,[]);
   } finally {await browser.close();}
 });
+
+test('答錯後可等台詞結束再展開全文、收合或直接下一步',async()=>{
+  const browser=await launch(chromium);
+  try {
+    const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference'});
+    await page.goto(origin+'/deluxe/');
+    await page.locator('.case-grid .tile').first().click();
+    await page.locator('[data-action=start]').click();
+    await page.locator('[data-action=question]').click();
+    for(const mode of ['no-preference','reduce']){
+      await page.emulateMedia({reducedMotion:mode});
+      const [wrong,why]=await page.evaluate(()=>[current().choices.findIndex(c=>!c.correct),current().explain]);
+      await page.locator('.opts button').nth(wrong).click();
+      const toggle=page.locator('#feedback .answer-note summary');
+      const note=page.locator('#feedback .answer-note p');
+      await toggle.waitFor();
+      await page.locator('#feedback .typing').waitFor({state:'detached'});
+      assert.equal(await toggle.innerText(),'顯示全文');
+      assert.ok(await note.isHidden());
+      if(mode==='no-preference'){
+        await toggle.click();
+        assert.equal(await note.innerText(),why);
+        assert.equal(await toggle.innerText(),'收合全文');
+        await toggle.click();
+        assert.ok(await note.isHidden());
+        await toggle.click();
+        assert.ok(await note.isVisible());
+      }
+      await page.locator('[data-action=next]').click();
+      assert.equal(await toggle.count(),0);
+    }
+  }finally{await browser.close();}
+});
