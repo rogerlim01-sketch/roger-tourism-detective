@@ -140,3 +140,9 @@ summary { padding: .2rem 0; color: #ffdea0; }
 .review-checks dt { color: var(--ivory); font-weight: 700; }
 .review-checks dd { margin: .2rem 0 .7rem .8rem; overflow-wrap: anywhere; }
 #review-status { margin-block: .8rem; padding: .7rem; border-left: 3px solid var(--gold); }
+.audio-bar { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.45rem; margin-top:.7rem; font-size:.86rem; }
+.audio-bar button { padding:.3rem .65rem; background:#101b30ed; }
+.audio-bar button[aria-pressed=true] { color:#ffe2a3; border-color:var(--gold); }
+.audio-bar label { display:flex; align-items:center; gap:.2rem; }
+.audio-bar input { width:96px; height:38px; accent-color:#edc27a; cursor:pointer; }
+@media (max-width:480px) { .audio-bar label { order:3; flex-basis:100%; justify-content:center; } }

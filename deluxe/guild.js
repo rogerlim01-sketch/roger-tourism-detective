@@ -51,7 +51,7 @@ function readSave() {
       /^[0-6]$/.test(key) && Number.isInteger(score) && score >= 0 && score <= 100)),
     wrong: data.questionVersion === questionVersion && Array.isArray(data.wrong)
       ? [...new Set(data.wrong)].filter(id => all.some(question => question.id === id)) : [],
-    sound: data.sound === true,
+    sound: data.sound !== false,
     questionVersion,
   };
 }
@@ -145,7 +145,6 @@ function home(moveFocus = true) {
         <button data-action="library">法規圖鑑</button>
         <button data-action="random">隨機挑戰</button>
         <button data-action="wrong">錯題救援 (${player.wrong.length})</button>
-        <button data-action="sound" aria-pressed="${player.sound}">音效 ${player.sound ? '開' : '關'}</button>
       </div>
     </section>
     <h2 class="section-title">七大領域・冒險地圖</h2>
@@ -273,23 +272,6 @@ function showQuestion() {
     </section>`);
 }
 
-function playTone(correct) {
-  if (!player.sound) return;
-  try {
-    const audio = new (window.AudioContext || window.webkitAudioContext)();
-    const oscillator = audio.createOscillator();
-    const gain = audio.createGain();
-    oscillator.frequency.value = correct ? 782 : 262;
-    gain.gain.value = 0.04;
-    oscillator.connect(gain);
-    gain.connect(audio.destination);
-    oscillator.start();
-    oscillator.stop(audio.currentTime + 0.18);
-    oscillator.onended = () => audio.close();
-  } catch (error) {
-    // Audio support is optional.
-  }
-}
 
 function answer(index) {
   if (session.locked) return;
@@ -303,7 +285,7 @@ function answer(index) {
   else wrong.add(question.id);
   player.wrong = [...wrong];
   savePlayer();
-  playTone(correct);
+  guildAudio.tone(correct);
   app.querySelectorAll('.opts button').forEach((button, choice) => {
     button.disabled = true;
     if (question.choices[choice].correct) button.classList.add('ok');
@@ -487,7 +469,6 @@ const handlers = {
   reviewRetry: library,
   wrong: () => start('wrong'),
   random: () => start('random'),
-  sound: () => { player.sound = !player.sound; savePlayer(); home(); },
   question: showQuestion,
   answer,
   next,

@@ -13,6 +13,7 @@ const types = {
   '.json': 'application/json',
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
+  '.mp3': 'audio/mpeg',
 };
 const legalReview = JSON.parse(await readFile('docs/legal-review.json', 'utf8'));
 const pendingLegalCount = legalReview.items.filter(item => item.status === 'hold').length;
@@ -289,5 +290,32 @@ test('逐題法規檔案載入失敗可重試且離頁不覆寫', { timeout: 40_
     await page.waitForLoadState('networkidle');
     assert.equal(await page.locator('.case-grid .tile').count(), 7);
     assert.equal(await page.locator('#review-status').count(), 0);
+  } finally { await browser.close(); }
+});
+
+test('公會遠征可解碼、循環、調整音量，音效獨立且重新整理保留設定', async () => {
+  const browser = await launch(chromium);
+  try {
+    const page = await browser.newPage();
+    await page.addInitScript(() => {
+      const original = AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start = function(...args) {
+        if (this.loop) window.loopSeconds = this.buffer.duration;
+        return original.apply(this, args);
+      };
+    });
+    await page.goto(origin + '/deluxe/');
+    await page.locator('.case-grid .tile').first().click();
+    await page.waitForFunction(() => window.loopSeconds > 59, null, {timeout:10000});
+    await page.locator('#volume').fill('22');
+    await page.locator('#music').click();
+    assert.equal(await page.locator('#effects').innerText(), '音效 開');
+    await page.locator('#effects').click();
+    await page.reload();
+    assert.equal(await page.locator('#volume').inputValue(), '22');
+    assert.match(await page.locator('#music').innerText(), /音樂 關/);
+    assert.equal(await page.locator('#effects').innerText(), '音效 關');
+    await page.locator('#music').click();
+    await page.waitForFunction(() => window.loopSeconds > 59, null, {timeout:10000});
   } finally { await browser.close(); }
 });
