@@ -16,59 +16,15 @@ function evidence17(i, includeLinks=true) {
   const [title,credit,fact,limit] = files17[i];
   const extra = i===7 ? [[parkLaw,'觀光遊樂業管理規則 §36、37']] : i===8 ?
     [[sourceUrls[9],'中央社 · 同日報導'],[sourceUrls[10],'旅館業管理規則 §29']] :
+    i===9 ? [[sourceUrls[11],'交通部公告原文']] :
+    i===10 ? [['https://www.nexttv.com.tw/NextTV/News/Home/Life/2026-04-27/2327700.html','壹電視 · 旅客說法'],[LEGAL_SOURCES.foreign2016[2],'國外旅遊定型化契約應記載及不得記載事項']] :
+    i===11 ? [[LEGAL_SOURCES.foreign2016[2],'國外旅遊定型化契約應記載及不得記載事項']] :
     DOSSIERS[i].sources.map(id=>[LEGAL_SOURCES[id][2],LEGAL_SOURCES[id][0]]);
   return `<aside class="proof"><strong>${title} · 事件查核</strong><p>${fact}</p>
-  <a target="_blank" rel="noopener noreferrer" href="${sourceUrls[i]}">${credit} ↗</a>
+  <a target="_blank" rel="noopener noreferrer" href="${sourceUrls[i>=9?i+2:i]}">${credit} ↗</a>
   <p class="limit">證據界線｜${limit}</p>
   ${includeLinks?extra.map(([url,name])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a>`).join('　'):''}</aside>`;
 }
-// A quest contains a case reference, a classroom deliverable, and reasoning checks.
-// The first option is correct in source order only. The UI shuffles every round.
-const weeks = [
- ['辨認現場問題',4,'用一句話寫下旅客向櫃檯求助時，要先確認的事。',
- ['旅客出示確認信，櫃檯卻查不到訂單。先釐清什麼？','入住日期、姓名與雙方訂單編號','平台的年度營收','旅客曾經住過幾間飯店','先確認雙方搜尋的是同一筆預訂。']],
- ['改寫 AI 提問',0,'寫出包含情境、任務、內容和格式的提問。',
- ['哪個提問最方便查核？','旅客已付款但無票號，請以表格列出待查資料及查詢對象','幫我寫一篇很長的機票介紹','請直接判斷誰一定有罪','說清楚已知狀況、需要什麼、如何呈現，才能逐項驗證。']],
- ['破解數字陷阱',4,'把一項過度推論改成有來源的句子。',
- ['若 AI 把 405 件全寫成到店無房，該怎麼修正？','405 件涵蓋多種旅遊交易','405 家旅館遭裁罰','405 名旅客已獲退款','市府統計的單位和範圍都要保留。']],
- ['找對主管機關',2,'列出查核旅宿登記的機關與官方查詢入口。',
- ['想核對臺中這處住宿當時的登記狀態，最適合向誰查？','臺中市政府觀光旅遊局','信用卡客服','訂房網站的評論者','向地方主管機關核對名稱、地址與當時登記資料。']],
- ['新人三項提醒',1,'寫三句可以直接對訂房旅客說的提醒。',
- ['哪組提醒最能減少服務認知落差？','看房型說明、問清用品、留存確認內容','只看星等、人氣和折扣','先付款、刪對話、到店再問','保留訂房時的揭示，日後才能比較。']],
- ['把新聞對回條文',7,'在法規連結搜尋第 36 條，記下查核對象與紀錄。',
- ['想查業者定期或不定期檢查、製作紀錄的依據，要查哪裡？','觀光遊樂業管理規則第 36 條','園方的售票說明','社群留言的排序','第 36 條規範業者檢查與紀錄，是否落實仍需資料。']],
- ['住宿身分辨識',2,'核對住宿名稱、地址與旅宿登記。',
- ['平台標成民宿，可以直接確認是哪一種登記嗎？','要比對官方登記類別及地址','可以，平台標籤就是登記證','只要能包棟就屬合法民宿','廣告用語不能取代主管機關登記。']],
- ['期中個人報告',1,'用三分鐘介紹一個觀光工作及新手提醒。',
- ['報告中哪種說明能讓同學追查依據？','展示原始提問、官方資料與自己的修正','只放 AI 的結論','只貼一張沒有日期的截圖','讓聽眾能重做你的查證步驟。']],
- ['期中複習挑戰',3,'複習任務｜把公告日期與查詢日期分欄記錄。',
- ['新附件和舊新聞的家數不同，應怎麼處理？','先核對日期、版本和異動分類','挑數字大的那份','將兩份家數直接相加','名單會更新，兩個時間點也可能列到同一業者。']],
- ['低價機票追蹤',0,'分辨付款、訂位及開票三個階段。',
- ['哪項最能核對該旅客的電子機票有沒有實際開立？','向航空公司核對旅客資料及電子票號','只比對轉帳金額','只看群組內的優惠海報','有付款證明仍需核對個別開票狀況。']],
- ['申訴證據整理',4,'整理旅客、平台與旅店各自掌握的證據。',
- ['哪一組資料最適合重建訂房流程？','確認信、付款明細與旅店回覆時間','飯店外觀與周邊景點','同平台的其他旅客星等','對照交易識別資料及每個時間點的回覆。']],
- ['追查招攬關係',5,'畫出招攬、收款和實際承辦者的關係。',
- ['查到有人自稱持有領隊證，下一步要查什麼？','核對證照、承辦旅行業及收款人','直接判定其有旅行業執照','直接判定收費構成犯罪','個人證照與實際承辦單位是不同問題。']],
- ['法庭卷宗解讀',6,'找出主文與抗辯的差別，列兩項法規依據。',
- ['判決記載 8 萬元已刷退的說法，應標在哪裡？','收款旅行社的答辯','主文命令另付 8 萬元','已確定的二審判決','查事實及理由中被告答辯，主文則是駁回原告之訴。']],
- ['高空停機之謎',7,'期末第 4 頁｜拆成兩個爭點，各寫依據與缺少的證據。',
- ['天雨濕滑是誰的說明？','園方經中央社轉述的說明','司法判決的認定','政府最終調查結論','事件發生與原因認定要分開。'],
- ['檢查義務與復運條件要分開查，哪組資料最合適？','業者檢查紀錄及主管機關檢查結果','票價及排隊時間','停機影片的按讚數','分別對照管理規則第 36、37 條。'],
- ['依第 37 條，判斷未複檢合格前不得使用的前提，要查哪一項？','主管機關檢查是否認定不合規定或有危險之虞','是否有人上傳影片','設施當天是否售票','停機事實不能單獨替代主管機關檢查結果。']],
- ['十二萬元的證據',8,'期末第 5 頁｜保留 AI 原句，查原文，再寫修正理由。',
- ['依市府說明，哪些單位聯合到場？','觀旅局與衛生局','法院與旅行社','航空公司與地政事務所','2 月 22 日聯合稽查，2 月 23 日發布說明。'],
- ['AI 若說旅館業管理規則第 29 條固定罰 12 萬元，哪裡要修正？','這條說明檢查權責，不能單憑它算出金額','只需把新臺幣改成美元','罰鍰一律按住房人數計算','請把檢查規定、個案處分和已付款證明分開。'],
- ['哪句最符合市府新聞稿內文？','市府當時表示將裁處 12 萬元','業者已繳清 12 萬元','每位房客已收到 12 萬元','「將裁處」不能當成收款證明。']],
- ['三方行動方案',8,'期末第 6 頁｜沿用自己的案件，提出旅客、業者和機關的處理與預防措施。',
- ['旅客如何保留有用的住宿紀錄？','留存房況照片、日期與反映紀錄，避開他人個資','公開所有房客姓名','刪除訂單後口頭轉述','證據應能對應到該次入住。'],
- ['旅館哪項措施最容易追蹤改善成效？','記錄清潔人員、複核時間及缺失改善結果','只調整房間宣傳照','移除客訴管道','提出可檢驗的改善建議，不代表該店已經執行。'],
- ['若要驗證主管機關後續追蹤，最需要什麼？','後續複查紀錄及處理文件','第一次新聞稿的分享數','一篇匿名留言','提出後續應查資料，不能預設複查已合格。']],
- ['三分鐘結案發表',7,'沿用自己的同一案件，用六頁正文做三分鐘發表。本關只練習發表準備。',
- ['前三頁用什麼順序最符合報告要求？','事件與問題、人物與權責、規定與官方來源','先宣布違法，再猜原因，最後補故事','每頁介紹不同案件','前三頁先建立事實和查證基礎。'],
- ['第四至第六頁怎麼銜接？','爭點及缺口、AI 查核、個人分析和改善','三頁都抄新聞標題','省略查證，只秀總分','保留實際完整提問，口頭至少說明一項 AI 查證。'],
- ['以義大案例示範，哪句適合作為結案發言？','園方有說明，仍要查主管機關檢查結果才能判斷後續限制','有新聞就能確定裁罰','只要重新運作就證明從沒問題','結案要說明可以確認什麼、還缺什麼。']]
-];
-
 const hooks = [
  '飛艇快離港了，旅客手上只有收據。你會先找哪份紀錄？',
  '門口貼了新告示，但旅客說訂房時沒見過。陪我翻翻舊資料吧。',
@@ -96,85 +52,6 @@ function burst(good) {
     node.append(star);
   }
 }
-const bookKey='guild:semester:1';
-function readBook(){
-  try {
-    const data=JSON.parse(localStorage.getItem(bookKey));
-    return Array.isArray(data)? data.filter(i=>Number.isInteger(i)&&weeks[i]):[];
-  } catch {return [];}
-}
-const passed = new Set(readBook());
-let quest, temporary=false;
-function graduate(){return passed.size===weeks.length && nextPort()===-1;}
-function missionDoor(){
-  return `<div class="dispatch desk"><button class="primary" data-action="board">✦ 週任務公會　${passed.size}/17</button>
-    ${graduate()?'<button data-action="replay">全學期回顧</button>':'<small>第 14–17 週 · 高空停機、旅館稽查、提案與結案</small>'}</div>`;
-}
-function board(){
-  render(`${homeButton}<h2>週任務公會 · ${passed.size} / 17</h2>
-    <p>自由選週。每關答對才能前進，答錯可查看卷宗再試。週印記與七境主線分開計算。</p>
-    <progress value="${passed.size}" max="17" aria-label="週任務進度"></progress>
-    ${graduate()?'<button class="primary" data-action="replay">全學期回顧</button>':'<p class="muted">集滿 17 週印記和七境主線的 7 枚勳章，解鎖學期終章。</p>'}
-    ${[0,9,13].map((start,g)=>`<h3>${['見習偵探','七境實案','終章委託'][g]}</h3><div class="grid weekgrid">${weeks.map(([name,id],i)=>i>=start && i<[9,13,17][g]?
-      `<button data-action="week" data-index="${i}" class="${passed.has(i)?'cleared':''}"><small>第 ${i+1} 週　${passed.has(i)?'✓ 已取得印記':'◇ '+(weeks[i].length-3)+' 關'}</small><br>${name}</button>`:'').join('')}</div>`).join('')}`);
-}
-function week(i){
-  quest={i,step:0,streak:0};
-  promptQuest();
-}
-function promptQuest(){
-  const {i,step}=quest;
-  const [name,id,task,...questions]=weeks[i];
-  const [q,a,b,c]=questions[step];
-  quest.choices=shuffled([a,b,c]);
-  quest.locked=false;
-  render(`<div class="row"><button data-action="board">回週任務</button><span>第 ${i+1} 週 · ${step+1} / ${questions.length}</span></div>
-  <section class="panel quest-room" style="--land:url(assets/realm-${[1,2,3,4,5,6,7,8,2][id]}.webp)">
-    <div class="quest-heading"><small>公會委託　✦　${step+1} / ${questions.length}</small><h2>${name}</h2></div>
-    ${talk(step===0?hooks[id]:step===1?'第二份卷宗送到了。這次換你帶路。':'最後一關！想清楚，哪些話我們有證據能說？')}
-    <details class="casefile"><summary>翻開真實卷宗 · ${files17[id][0]}</summary>${evidence17(id)}</details>
-    <h3>${q}</h3>${partner(id)}<p class="eyebrow">你要怎麼回答？</p>
-    <div class="opts">${quest.choices.map((v,n)=>`<button data-action="reply" data-index="${n}">▸ ${v}</button>`).join('')}</div>
-    <div id="feedback" aria-live="polite"></div></section>`);
-}
-function reply(n){
-  if(quest.locked) return;
-  quest.locked=true;
-  const {i,step}=quest;
-  const [,id,,...questions]=weeks[i];
-  const [,answer,,,why]=questions[step];
-  const good=quest.choices[n]===answer;
-  quest.streak=good?quest.streak+1:0;
-  app.querySelectorAll('.opts button').forEach((b,k)=>{b.disabled=true;if(k===n)b.classList.add(good?'ok':'bad');});
-  guildAudio.tone(good);
-  const last=step===questions.length-1;
-  const wrap=app.querySelector('#feedback');
-  wrap.innerHTML=`<div class="mine">我選「${quest.choices[n]}」。</div>${talk(good?praise[player.hero]+' '+why:'等等，這個推論還有缺口。'+why,good?'hit':'miss')}
-    ${good&&quest.streak>1?`<strong class="level">✦ ${quest.streak} 連擊</strong>`:''}
-    ${good?'':evidence17(id)}
-    <button class="primary" data-action="${good?'advance':'redo'}">${good?(last?'領取週印記':'追查下一條線索'):'重新判讀'}</button>`;
-  burst(good);
-  wrap.querySelector('button').focus();
-}
-function advance(){
-  const {i}=quest;
-  if(++quest.step < weeks[i].length-3) return promptQuest();
-  const first=!graduate();
-  passed.add(i);
-  readBook().forEach(v=>passed.add(v));
-  try {localStorage.setItem(bookKey,JSON.stringify([...passed]));} catch {temporary=true;}
-  const next=weeks.findIndex((_,n)=>!passed.has(n));
-  render(`<section class="panel reward"><div class="weekseal">✦<br>W${String(i+1).padStart(2,'0')}</div>
-    <h2>印記入手 · ${weeks[i][0]}</h2><p>${passed.size} / 17 週</p>
-    ${temporary?'<p>瀏覽器未允許儲存，本次進度僅在此頁保留。</p>':''}
-    ${talk('這份委託完成了！帶回課堂的任務是……')}
-    <p>${weeks[i][2]}</p>
-    <div class="row">${next>=0?`<button class="primary" data-action="week" data-index="${next}">前往第 ${next+1} 週</button>`:''}
-    <button data-action="board">回週任務</button>${homeButton}</div></section>
-    ${evidence17(weeks[i][1])}`);
-  if(first && graduate()) finale();
-}
-
 function partner(i){
   const cues=[
     '把付款、訂位、開票分成三格。你手上的證明能填哪一格？',
@@ -189,5 +66,50 @@ function partner(i){
   ];
   return `<details class="whisper"><summary>✧ 問搭檔 · 我漏掉了什麼？</summary>
     <div class="mine">我有點卡住了。你會從哪裡查起？</div>
-    ${talk(heroes[player.hero][3]+' '+cues[i])}</details>`;
+    ${talk(heroes[player.hero][3]+' '+(cues[i] || hooks[i]))}</details>`;
+}
+
+const chronicles = [
+  ['旅客在群組裡看見優惠機票，先把錢付了。你猜，付款成功後，手上就一定有機票嗎？','業者後來宣布停止服務。有人擔心旅程受影響，現在最要緊的是查清每張票到底開了沒有。','先拿付款紀錄，再找航空公司核對電子票號。','付款明細','開票紀錄'],
+  ['房間訂好了，旅客才收到通知，行李裡得多塞一條大浴巾。旅館提到環保政策，這和旅客原先的理解有落差。','觀光署回應，旅宿應事前說清楚服務內容。我想知道，訂房當下旅客究竟看到了哪些說明？','找出當時的房型頁面，再查一次性用品清單。','訂房頁面','用品清單'],
+  ['一家人想包棟過年。據旅客說，價格早就談好了，後來業者又要求補差額。','媒體追查時，又引出旅宿登記問題。原來這份卷宗裡，藏著價格與營業資格兩條線。','把報價與對話排在一起，再拿地址查旅宿登記。','原始報價','登記資料'],
+  ['準備出國前，旅客發現旅行社的名字上了異動名單。你會先看名字，還是先看表頭？','同一篇報導提到停業，也提到廢止或撤銷執照。名單還會更新，當時的狀態和今天可能不同。','核對公告日期、公司全名和異動類別，再問這一團怎麼安排。','異動名單','出團通知'],
+  ['手機上有訂房確認信，飯店櫃檯卻找不到訂單。這種爭議出現在臺北市政府的消費提醒裡。','平台與飯店之間可能還有供應商。要追出訂單在哪裡中斷，得把每一手留下的紀錄接起來。','從入住日期、訂單編號和旅店回覆開始追。','確認信','旅店回覆'],
+  ['有旅客跟著網紅去烏茲別克旅行。回來後，團員向媒體反映收費與簽證資料的問題。','誰在招攬、誰拿到款項、誰承辦行程？光看網紅的自我介紹，還拼不出完整的關係。','追查收據上的名字與實際承辦單位，對照團員的說法。','收款證明','承辦契約'],
+  ['兩位旅客期待著紐西蘭的冰河遊船。依他們在法庭上的說法，出發前收到了行程和住宿變更的通知。','旅行社答辯稱已刷退定金，旅客另行求償。一審駁回原告之訴。這份判決裡，有三種聲音得聽清楚。','先讀旅客主張，再讀業者答辯，最後核對法院主文。','變更通知','裁判主文'],
+  ['高雄義大遊樂世界的「極限挑戰」在運轉中停了下來。遊客想知道發生了什麼，園方也出面說明。','園方表示天雨濕滑，檢查處理後恢復運作。這是園方的說法，卷宗裡還缺主管機關最後的調查結論。','查當天的檢查紀錄，再找有沒有主管機關的書面通知。','值班日誌','檢查文件'],
+  ['臺南一家旅館出現衛生疑慮，市府派員聯合稽查，要求改善。隔天，大家都盯著新聞裡的十二萬元。','我反覆讀了新聞稿，發現金額前有一個「將」字。從公布裁處方向，到正式裁處和繳款，每一步都有不同的文件。','把市府說明、裁處書和繳款證明依序排好，看看缺哪一份。','稽查紀錄','市府公告'],
+  ['春節到越南富國島旅行，部分旅客卻遇上地接社沒有接待的狀況。原本安排好的服務出了問題。','觀光署查處後，交通部公布美加國際旅行社當時停止經營旅行業業務三個月。至於每位旅客多花了多少錢，得逐筆核對。','查公告的對象和期間，再看個人代墊的單據。','處分公告','支出收據'],
+  ['旅客說，原本要去西班牙和葡萄牙，出發前五天才收到取消通知，還有一筆近兩萬元的費用爭議。','報導裡出現戰爭因素和人數不足兩種說法。業者當時未向媒體回應，真正原因仍待確認。','找出取消通知，核對最低成團人數，再請業者列出費用憑證。','取消訊息','費用明細'],
+  ['一趟挪威極光之旅，旅客回來後卻談起誤點、沒到的行李，還有與原訂內容不同的行程。','旅行社表示仍在協調。班機何時抵達、行李送到哪裡、旅程如何調整，需要分別追蹤。','把班機和行李各畫一條時間線，再核對原訂的行程表。','行李條碼','行程對照表']
+];
+
+function testimony(i, page) {
+  const labels=['事件起因','後續發展','調查方向'];
+  return `<div class="chapter">${labels[page]}　${page+1} / 3</div>
+    <p class="speech">${chronicles[i][page]}</p>
+    <div class="row">${page ? '<button data-action="previousLine">上一段</button>' : ''}
+    ${page<2 ? `<button data-action="nextLine">${page?'該查什麼？':'後來呢？'} ▸</button>` :
+    '<button data-action="restartStory">重看案情</button>'}</div>`;
+}
+function tell(delta) {
+  const panel=app.querySelector('.testimony');
+  const page=Math.max(0,Math.min(2,Number(panel.dataset.page)+delta));
+  panel.dataset.page=page;
+  panel.innerHTML=testimony(Number(panel.dataset.file),page);
+  panel.querySelector('button:last-child').focus({preventScroll:true});
+}
+function narrator(i) {
+  return `<div class="story-stage">
+    ${scene(i)}
+    <div class="reader"><img src="assets/iris.webp" alt="伊莉絲" width="620" height="620">
+    <div><strong>伊莉絲 · 公會說書人</strong>
+    <div class="testimony" aria-live="polite" data-page="0" data-file="${i}">${testimony(i,0)}</div></div></div>
+  </div>`;
+}
+function cluePouch(i) {
+  const tokens=[...session.tokens];
+  const names=[chronicles[i][3],chronicles[i][4],'推理筆記',realms[i][2]];
+  return `<div class="pouch" aria-label="本次調查進度">${names.map((name,k)=>
+    `<span class="${tokens.includes(k)?'earned':''}">${tokens.includes(k)?'◆':'◇'} ${name}</span>`).join('')}</div>`;
 }
