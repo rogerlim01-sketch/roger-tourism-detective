@@ -106,6 +106,12 @@ for (const [name, engine, device] of profiles) {
       await page.goto(origin + '/deluxe/');
       assert.equal(await page.locator('.case-grid .tile').count(), 7);
       await page.screenshot({ path: 'output/playwright/' + name + '-home.png', fullPage: true });
+      assert.equal(await page.locator('.pin.won').count(), 1);
+      await page.locator('.terrain').evaluate(img => img.decode());
+      assert.equal(await page.locator('.pin').evaluateAll(pins => pins.every(pin => {
+        const r = pin.getBoundingClientRect();
+        return pin.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)) || r.bottom > innerHeight || r.top < 0;
+      })),true);
       assert.match(await page.locator('.guild').innerText(), /凱伊.*Lv\. 1/s);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.getByRole('button', { name: '選擇冒險搭檔' }).click();
@@ -195,10 +201,23 @@ test('七案完整通關、公會總章及隨機挑戰', { timeout: 100_000 }, a
         await page.getByRole('button', { name: /下一步/ }).click();
       }
       assert.match(await page.locator('.score').innerText(), /100 分/);
+      assert.equal(await page.locator('dialog[open]').count(), index === 6 ? 1 : 0);
+      if (index === 6) {
+        await page.locator('.pause').click();
+        assert.equal(await page.locator('.pause').innerText(), '繼續播放');
+        await page.locator('.pause').click();
+        await page.locator('.memory').waitFor();
+        await page.locator('.skip').click();
+        assert.equal(await page.locator('.bright').count(), 7);
+        assert.match(await page.locator('.award').innerText(), /700 EXP/);
+        await page.locator('.exit').click();
+      }
       await homeButton.click();
     }
     assert.match(await page.locator('.guild').innerText(), /Lv\. 8.*EXP 700.*7\/7/s);
     await page.getByRole('button', { name: '榮耀收藏館' }).click();
+    await page.locator('[data-action=replay]').click();
+    await page.locator('.exit').click();
     assert.equal(await page.getByText('皇家公會總章 · 七案全破').count(), 1);
     assert.equal(await page.locator('.medal').count(), 8);
     assert.ok(await page.locator('.medal').evaluateAll(images => Promise.all(images.map(

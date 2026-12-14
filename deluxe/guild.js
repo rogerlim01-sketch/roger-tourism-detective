@@ -147,16 +147,7 @@ function home(moveFocus = true) {
         <button data-action="wrong">錯題救援 (${player.wrong.length})</button>
       </div>
     </section>
-    <h2 class="section-title">七大領域・冒險地圖</h2>
-    <div class="grid case-grid">${CASES.map((record, index) => `
-      <button class="tile" data-action="brief" data-index="${index}">
-        ${scene(index)}
-        <span class="case-no">CASE ${String(index + 1).padStart(2, '0')}</span>
-        <small>第${record.week}週 · ${realms[index][0]}</small>
-        <h3>${record.title}</h3>
-        <span class="ranktag">${player.best[index] >= 60 ? '已破案 ' + player.best[index] + '分' :
-          player.best[index] !== undefined ? '再挑戰 ' + player.best[index] + '分' : '接受委託 · 10題'}</span>
-      </button>`).join('')}</div>`, moveFocus);
+    ${atlas(solved)}`, moveFocus);
 }
 
 function choose() {
@@ -220,7 +211,7 @@ function start(mode, index = -1) {
     return;
   }
   session = {
-    mode, index, position: 0, score: 0, locked: false, mistakes: [],
+    mode, index, streak: 0, position: 0, score: 0, locked: false, mistakes: [],
     items: selection.map(question => ({
       ...question,
       choices: shuffled(question.options.map((label, option) => ({ label, correct: option === question.correct }))),
@@ -278,6 +269,7 @@ function answer(index) {
   session.locked = true;
   const question = current();
   const correct = question.choices[index].correct;
+  session.streak = correct ? session.streak + 1 : 0;
   session.score += Number(correct);
   if (!correct) session.mistakes.push(question);
   const wrong = new Set(player.wrong);
@@ -292,7 +284,7 @@ function answer(index) {
     else if (choice === index) button.classList.add('bad');
   });
   const feedback = document.querySelector('#feedback');
-  feedback.innerHTML = `<h3>${correct ? '取得線索' : '重新核對線索'}</h3>
+  feedback.innerHTML = `<h3>${session.streak >= 2 ? '✦ ' + session.streak + ' 連擊 · 取得線索' : correct ? '取得線索' : '重新核對線索'}</h3>
     <p><strong>正解</strong> ${question.options[question.correct]}</p><p>${question.explain}</p>
     <button class="primary" data-action="next">下一步 →</button>`;
   feedback.querySelector('button').focus();
@@ -307,6 +299,7 @@ function next() {
 }
 
 function finish() {
+  const incomplete = nextPort() !== -1;
   const oldXp = xp();
   const oldLevel = level();
   const score = Math.round(session.score / session.items.length * 100);
@@ -319,16 +312,18 @@ function finish() {
     <p class="score">${score} 分</p><p>${session.score}/${session.items.length} 題正確 · EXP +${xp() - oldXp}</p>
     ${level() > oldLevel ? '<p class="level">升級至 Lv. ' + level() + '</p>' : ''}
     ${isCase && score >= 60 ? seal(session.index, score) + '<p>取得道具 · ' + realms[session.index][2] + '</p>' : ''}
-    <div class="row">${homeButton}<button data-action="wrong">錯題救援</button>
+    <div class="row">${isCase && nextPort() === -1 ? replayButton() : isCase && score >= 60 ? `<button class="primary" data-action="brief" data-index="${nextPort()}">下一站 · ${realms[nextPort()][0]}</button>` : ''}
+    ${homeButton}<button data-action="wrong">錯題救援</button>
     <button data-action="retry">再挑戰</button></div></section>
     ${session.mistakes.map(question => `<section class="panel"><h3>${question.q}</h3>
     <p>正解 · ${question.options[question.correct]}</p><p>${question.explain}</p></section>`).join('')}`);
+  if (isCase && incomplete && nextPort() === -1) finale();
 }
 
 function collection() {
   const complete = realms.every((realm, index) => player.best[index] >= 60);
   const guildSeal = complete ? '<section class="panel reward"><img class="medal" src="assets/seal-8.webp" alt="" width="400" height="400"><strong>皇家公會總章 · 七案全破</strong></section>' : '';
-  render(`${homeButton}<h2>榮耀收藏館</h2>${guildSeal}<div class="grid">${realms.map((realm, index) =>
+  render(`${homeButton}<h2>榮耀收藏館</h2>${guildSeal}${complete ? replayButton() : ''}<div class="grid">${realms.map((realm, index) =>
     `<section class="panel reward">
       ${player.best[index] >= 60 ? seal(index, player.best[index]) + '<p>' + realm[2] + '</p>' :
         '<h3>' + realm[1] + '</h3><p>尚未解鎖 · 達 60 分取得</p>'}
@@ -460,6 +455,7 @@ function library() {
 
 const handlers = {
   home: () => home(),
+  replay: finale,
   heroes: choose,
   choose: index => { player.hero = index; savePlayer(); home(); },
   brief,

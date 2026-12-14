@@ -1,0 +1,80 @@
+.masthead { min-height:0; padding:1.25rem 1rem; background-position:center 50%; }
+.masthead h1 { font-size:clamp(1.6rem,4vw,2.8rem); }
+.masthead .crest { display:none }
+.masthead .eyebrow { margin:0 }
+.guild { grid-template-columns:90px 1fr auto; padding:.85rem; gap:.9rem }
+.guild h2 { font-size:1.15rem }
+.guild p,.guild button { font-size:.85rem }
+.guild .row { margin:0 }
+.guild-tools { grid-column:3;display:grid;grid-template-columns:auto auto }
+.guild button { padding:.35rem .65rem; text-align:center }
+.guild progress { margin:.3rem 0 .5rem; height:.48rem }
+.chart-title,.dispatch { display:flex;align-items:center;gap:.6rem; flex-wrap:wrap; justify-content:space-between }
+.chart-title strong { color:var(--gold); font-size:.9rem }
+.chart-title h2 { font-size:1.35rem }
+.dispatch { margin:.65rem 0 }
+.chart { position:relative; border:3px double #f2cd85; box-shadow:0 12px 30px #03070d99; isolation:isolate; container-type:inline-size }
+.terrain { display:block;width:100%;height:auto }
+.chart svg { position:absolute;inset:0;width:100%;height:100%;pointer-events:none }
+.chart path { fill:none;stroke-linecap:round }
+.shadow { stroke:#24190d99;stroke-width:.85 }
+.trail { stroke:#ffedae;stroke-width:.42;stroke-dasharray:.35 1.08 }
+.lit { stroke:#72ffcc;stroke-width:.48;filter:drop-shadow(0 0 1px #036752) }
+.chart .pin { position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:44px;padding:0;border:0;background:transparent;box-shadow:none }
+.chart .pin:hover { background:transparent;z-index:1 }
+.pin b { display:grid;place-items:center;width:clamp(32px,5cqw,54px);aspect-ratio:1;border-radius:50%;background:radial-gradient(#3e5271,#101a2c);border:3px double #ffdf8a;color:#fff4cf;font:bold clamp(18px,2.6cqw,29px) Georgia;box-shadow:0 3px 6px #000a;transition:transform .2s }
+.pin b img { width:100%;border-radius:50%;aspect-ratio:1;object-fit:cover;border:0 }
+.pin:hover b,.pin:focus-visible b { transform:translateY(-4px) scale(1.12) }
+.pin.beacon b { background:radial-gradient(#aa491b,#711e12);animation:signal 2.3s ease-out infinite }
+.pin.beacon b:before { content:"";position:absolute;bottom:105%;border:8px solid transparent;border-top:12px solid #ffea92;filter:drop-shadow(0 2px 3px #271400) }
+.chart .pin span { position:absolute;top:96%;margin:0;white-space:nowrap;padding:.05em .48em;border-radius:4px;background:#0b182df2;color:#ffebbf;border:1px solid #efd096;font-size:clamp(12px,1.85cqw,19px);font-weight:700;box-shadow:0 2px 5px #1119 }
+.chart .won span { background:#0e4439;color:#d5ffdc }
+.ledger { display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;width:100%;margin:.35rem 0 }
+.ledger small:last-child { margin-left:auto;color:var(--gold) }
+@keyframes signal { 0% {box-shadow:0 0 0 0 #fff6b3} 80%,100% {box-shadow:0 0 0 16px #ffe18800} }
+@keyframes stamp { from { opacity:0;transform:scale(1.5) rotate(-18deg) } 70% { transform:scale(.92) rotate(3deg) } }
+.reward .medal,#feedback h3,.route [aria-current] span { animation:stamp .5s both }
+.cinema { width:min(900px,96vw);max-width:96vw;max-height:95dvh;padding:0;background:#081424;color:#ffefce;border:3px double var(--gold);box-shadow:0 0 60px #000b;text-align:center }
+.cinema::backdrop { background:#030816ed }
+.cinema .row { padding:.6rem;justify-content:center }
+.cinema button { font-size:.9rem;padding:.45rem .7rem }
+.film { position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#65522d,#09182b 70%);isolation:isolate }
+.film section { position:relative;display:grid;align-content:center;justify-items:center;min-height:clamp(320px,51vh,490px);padding:1rem }
+.film h2 { font-size:clamp(1.3rem,4vw,2.1rem);margin:.35em 0 }
+.film p { margin:.2rem 0 }
+.opening { background:linear-gradient(#09172b35,#09172bf5),url(assets/atlas.webp) center/cover }
+.opening img,.grand { width:clamp(110px,22vh,210px);height:auto;border-radius:50%;border:3px double var(--gold);animation:stamp .8s both }
+.memory .scene { position:absolute;inset:0;height:100%;width:100%;z-index:-1;animation:arrive .55s both }
+.memory:before { content:"";position:absolute;inset:0;background:linear-gradient(transparent 10%,#081424ee 78%);z-index:0 }
+.memory div { position:relative;align-self:end;animation:rise .6s both;text-shadow:0 2px 4px black }
+.film .memory { align-content:end;padding-bottom:2rem }
+.reel { display:flex;justify-content:center;gap:min(1vw,12px);padding:.8rem 0 .3rem }
+.reel img { width:min(10vw,64px);aspect-ratio:1;border-radius:50%;opacity:.24;filter:grayscale(1);transition:.45s }
+.reel .bright { opacity:1;filter:none;box-shadow:0 0 12px #f7ca6c80 }
+.rays { position:absolute;top:50%;left:50%;width:140%;aspect-ratio:1;z-index:-1;background:repeating-conic-gradient(#ffd77518 0 6deg,transparent 7deg 17deg);animation:spin 30s linear infinite }
+.film i { position:absolute;top:-2%;width:6px;height:10px;background:#ffe394;animation:shower 2.6s ease-in both }
+.film i:nth-child(even) { background:#67ead9 }
+.cinema.paused * { animation-play-state:paused!important }
+@keyframes shower { to {transform:translate(22px,65vh) rotate(690deg);opacity:0} }
+@keyframes spin { from {transform:translate(-50%,-50%)} to {transform:translate(-50%,-50%) rotate(360deg)} }
+@keyframes arrive { from {clip-path:inset(0 50%)} to {clip-path:inset(0)} }
+@keyframes rise { from {opacity:0;transform:translateY(20px)} }
+@media(max-width:800px) {
+  .guild {grid-template-columns:72px 1fr;gap:.55rem}
+  .guild-tools {grid-column:1/-1;display:flex}
+  .guild-tools button {flex:auto}
+}
+@media(max-width:480px) {
+  .chart-title h2 { font-size:1.1rem }
+  .chart-title strong { font-size:.78rem }
+  .chart .pin span { top:88%;font-size:12px;padding:0 .2rem }
+  .pin.beacon b:before {bottom:92%}
+  .guild .portrait {align-self:start}
+  .dispatch {justify-content:center}
+  .cinema button {font-size:.8rem;padding:.35rem .45rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  .chart .pin.beacon b,.film *,.reward .medal,#feedback h3,.route [aria-current] span {animation:none}
+  .rays {display:none}
+  .reel img,.pin b {transition:none}
+}
