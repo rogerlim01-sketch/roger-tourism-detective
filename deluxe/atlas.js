@@ -37,9 +37,10 @@ function atlas(solved) {
 
 function finale() {
   if (nextPort() !== -1 || document.querySelector('.cinema')) return;
+  const full = graduate();
   const dialog = document.createElement('dialog');
   dialog.className = 'cinema';
-  dialog.setAttribute('aria-label','七境遠征・破案回顧');
+  dialog.setAttribute('aria-label',full?'全學期回顧':'七境遠征・破案回顧');
   dialog.innerHTML = `<div class="film"></div><div class="reel" aria-hidden="true">${realms.map((_,i)=>`<img src="assets/seal-${i+1}.webp" alt="">`).join('')}</div>
     <div class="row"><button class="pause">暫停</button><button class="skip">跳至授勳</button><button class="exit">關閉回顧</button></div>`;
   document.body.append(dialog);
@@ -50,17 +51,17 @@ function finale() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function schedule() {
     clearTimeout(timer);
-    if (!paused && frame < 7) timer = setTimeout(()=>show(frame+1), frame<0 ? 2400 : 3300);
+    if (!paused && frame < (full?9:7)) timer = setTimeout(()=>show(frame+1), frame<0 ? 2400 : 3300);
   }
   function show(i) {
     frame = i;
     badges.forEach((b,k)=> b.classList.toggle('bright', k<=i));
-    const end = i===7;
+    const end = i===(full?9:7);
     skip.hidden = end;
     pause.textContent = end ? '重新播放' : paused ? '繼續播放' : '暫停';
     if (end) {
       film.innerHTML = `<section class="award"><div class="rays"></div><img class="grand" src="assets/seal-8.webp" alt="">
-        <p class="eyebrow">ROYAL DETECTIVE GUILD</p><h2>七案全破・皇家公會總章</h2>
+        <p class="eyebrow">ROYAL DETECTIVE GUILD</p><h2>${full?'17 週全破・公會首席偵探':'七案全破・皇家公會總章'}</h2>
         <p>${name}　Lv. ${level()} · ${xp()} EXP</p><p>完美破案 ${realms.filter((_,k)=>player.best[k]===100).length} 案 · 七枚印章集齊</p></section>`;
       if (!reduced) {
         for (let k=0;k<40;k++) {
@@ -71,7 +72,10 @@ function finale() {
       }
       guildAudio.tone(true);
     } else if (i<0) {
-      film.innerHTML = `<section class="opening">${portrait(player.hero)}<h2>${name} 的七境遠征</h2><p>七封委託，一段值得記住的旅程。</p></section>`;
+      film.innerHTML = `<section class="opening">${portrait(player.hero)}<h2>${name} 的七境遠征</h2><p>${full?'從第一份卷宗到三分鐘結案發表。':'七封委託，一段值得記住的旅程。'}</p></section>`;
+    } else if (i>=7) {
+      film.innerHTML = `<section class="opening"><h2>${i===7?'第 14、15 週 · 追查原文':'第 16、17 週 · 結案陳詞'}</h2>
+      ${talk(i===7?'從停機原因到十二萬元，你分清了園方說法、市府公告和最終認定。':'證據、改善建議、還沒解開的疑問……三分鐘，換你向公會報告了！')}</section>`;
     } else {
       film.innerHTML = `<section class="memory">${scene(i)}<div><p class="eyebrow">CASE 0${i+1}　${realms[i][0]} · 最佳 ${player.best[i]} 分</p>
         <h2>${CASES[i].title}</h2><p>${memories[i]}</p></div></section>`;
@@ -79,15 +83,15 @@ function finale() {
     schedule();
   }
   pause.onclick = () => {
-    if(frame===7) { paused=false; dialog.classList.remove('paused'); show(-1); return; }
+    if(frame===(full?9:7)) { paused=false; dialog.classList.remove('paused'); show(-1); return; }
     paused = !paused;
     dialog.classList.toggle('paused',paused);
     pause.textContent = paused ? '繼續播放' : '暫停';
     schedule();
   };
-  skip.onclick = () => { paused=false; dialog.classList.remove('paused'); show(7); pause.focus(); };
+  skip.onclick = () => { paused=false; dialog.classList.remove('paused'); show(full?9:7); pause.focus(); };
   dialog.querySelector('.exit').onclick = () => dialog.close();
   dialog.onclose = () => { clearTimeout(timer); dialog.remove(); };
   dialog.showModal();
-  show(reduced ? 7 : -1);
+  show(reduced ? (full?9:7) : -1);
 }
