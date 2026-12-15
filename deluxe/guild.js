@@ -36,14 +36,16 @@ const clues = [
   ["先想要還原哪一次對話", "把旅客得知消息的那一刻圈起來", "把媒體轉述的兩條說法分開", "先畫出可以列入計算的條件", "同一國可能有很多條航線", "先付出的錢後來有沒有回來？", "把決定當下和事後知道的事分開", "找出兩張票是否買了同一趟車", "每個項目先各自扣回退款", "把截止、作決定、停飛依序標在紙上"],
   ["誰能調閱託運行李的去向？", "想像同一人託運兩件行李", "比較同一地點的預定與實際時間", "改變順序是否等於少去一站？", "旅館能比本人更早拿到行李嗎？", "購買與銀行入帳可能不同天", "一次只更換一個條件", "收到邀請後還有哪一步？", "從午夜切成兩段計算", "分兩次試算，每次只改回一個時間"]
 ];
+const legacyQuestions = installExamItems();
 const all = CASES.flatMap((record, caseIndex) =>
   record.questions.map((question, index) => ({
     ...question,
-    hint: clues[caseIndex][index],
+    hint: question.hint || clues[caseIndex][index],
     caseIndex,
-    id: caseIndex + '-v' + questionVersion + '-' + index,
+    id: question.refs ? caseIndex + '-exam1-' + index : caseIndex + '-v' + questionVersion + '-' + index,
   }))
 );
+const rescueBank = all.concat(legacyQuestions);
 let session;
 let originalSave;
 let saveBackedUp = false;
@@ -66,7 +68,7 @@ function readSave() {
     best: Object.fromEntries(Object.entries(data.best || {}).filter(([key, score]) =>
       /^(?:[0-9]|1[01])$/.test(key) && Number.isInteger(score) && score >= 0 && score <= 100)),
     wrong: data.questionVersion === questionVersion && Array.isArray(data.wrong)
-      ? [...new Set(data.wrong)].filter(id => all.some(question => question.id === id)) : [],
+      ? [...new Set(data.wrong)].filter(id => rescueBank.some(question => question.id === id)) : [],
     sound: data.sound !== false,
     questionVersion,
   };
@@ -206,6 +208,7 @@ function brief(index) {
   render(`${homeButton}<section class="panel" data-case="${index}">
     <p class="eyebrow">${realm} · 公會委託</p><h2>${CASES[index].title}</h2>
     ${narrator(index)}${route(index)}
+    <p class="exam-label">每案 10 題 · 7 題案件推理 ＋ 3 題法規仿題</p>
     <p>任務道具 · ${item}</p>
     <details><summary>查閱事件來源</summary>${details(index)}</details>
     <p><button class="primary" data-action="start" data-index="${index}">接受委託</button></p>
@@ -224,7 +227,7 @@ function shuffled(values) {
 function start(mode, index = -1) {
   let selection = all;
   if (mode === 'case') selection = all.filter(question => question.caseIndex === index);
-  if (mode === 'wrong') selection = shuffled(all.filter(question => player.wrong.includes(question.id)));
+  if (mode === 'wrong') selection = shuffled(rescueBank.filter(question => player.wrong.includes(question.id)));
   if (mode === 'random') selection = shuffled(all).slice(0, 15);
   if (!selection.length) {
     render(`${homeButton}<section class="panel"><h2>目前沒有待複習錯題</h2></section>`);
@@ -277,6 +280,7 @@ function showQuestion() {
       <progress max="${session.items.length}" value="${session.position}" aria-label="關卡進度"></progress>
       <details><summary>查閱案件檔案</summary>${details(question.caseIndex)}</details>
       ${session.mode==="case"?cluePouch(question.caseIndex):""}
+    ${question.refs ? `<p class="exam-label">導遊執業法規仿題 · ${question.format}<small>四選一　依題設情境選出最適當的答案</small></p>` : ''}
     ${talk(question.q)}${partner(question.caseIndex)}${quickHelp()}<p class="eyebrow">你的判斷</p>
       <div class="opts">${question.choices.map((choice, index) =>
         `<button data-action="answer" data-index="${index}">${String.fromCharCode(65 + index)}．${choice.label}</button>`
@@ -315,6 +319,7 @@ function answer(index) {
     <div class="mine">我的判斷是「${question.choices[index].label}」。</div>
     ${correct ? talk(praise[player.hero]+' '+question.explain,'hit') : talk('先等等，再核對一次。','miss',question.explain)}
     <p><strong>正解</strong> ${question.options[question.correct]}</p>
+    ${examSource(question)}
     <button class="primary" data-action="next">下一步 →</button>`;
   burst(correct);
   feedback.querySelector('.answer-note summary, [data-action=next]').focus();
@@ -334,6 +339,8 @@ function finish() {
   const oldXp = xp();
   const oldLevel = level();
   const score = Math.round(session.score / session.items.length * 100);
+  const legalCount = session.items.filter(item=>item.refs).length;
+  const legalCorrect = legalCount - session.mistakes.filter(item=>item.refs).length;
   const isCase = session.mode === 'case';
   if (isCase) {
     player.best[session.index] = Math.max(player.best[session.index] || 0, score);
@@ -341,6 +348,7 @@ function finish() {
   }
   render(`<section class="panel reward" data-reward="${score>=60}"><h2>${score >= 60 ? '任務完成' : '繼續修練'}</h2>
     <p class="score">${score} 分</p><p>${session.score}/${session.items.length} 題正確 · EXP +${xp() - oldXp}</p>
+    ${legalCount ? `<p class="exam-label">法規仿題答對 ${legalCorrect} / ${legalCount} 題${legalCount < session.items.length ? '　·　案件推理答對 '+(session.score-legalCorrect)+' / '+(session.items.length-legalCount)+' 題' : ''}</p>` : ''}
     ${level() > oldLevel ? '<p class="level">升級至 Lv. ' + level() + '</p>' : ''}
     ${isCase && score >= 60 ? seal(session.index, score) + '<p>取得道具 · ' + realms[session.index][2] + '</p>' : ''}
     ${isCase ? fullReading(session.index) : ""}
@@ -348,7 +356,7 @@ function finish() {
     ${homeButton}<button data-action="wrong">錯題救援</button>
     <button data-action="retry">再挑戰</button></div></section>
     ${session.mistakes.map(question => `<section class="panel"><h3>${question.q}</h3>
-    <p>正解 · ${question.options[question.correct]}</p><p>${question.explain}</p>${fullReading(question.caseIndex)}</section>`).join('')}`);
+    <p>正解 · ${question.options[question.correct]}</p><p>${question.explain}</p>${examSource(question)}${fullReading(question.caseIndex)}</section>`).join('')}`);
   if (isCase && incomplete && nextPort() === -1) finale();
 }
 
@@ -474,7 +482,7 @@ async function loadReview(status, containers) {
 
 function library() {
   render(`${homeButton}<h2>法規收藏圖鑑</h2>
-    <p>以下為原始法律題查證檔案；目前遊戲使用證據推理題，兩者並非同一套題目。收藏只記錄遊戲研讀進度，不代表法規驗收通過。</p>
+    <p>關卡採用 36 題原創法規仿題，搭配 84 題案件推理。題型參考 <a href="https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113" target="_blank" rel="noopener noreferrer">觀光署 113 年導遊執業法規試題 ↗</a>（代號 2201）。下方另存早期 70 題的查證紀錄，未納入計分。</p>
     <div id="review-status" role="status">正在載入 70 題原始法律題查證紀錄……</div>
     ${DOSSIERS.map((record, index) => `<details class="dossier">
       <summary>${CASES[index].title} · ${player.best[index] >= 60 ? '已收藏' : '可研讀'}</summary>

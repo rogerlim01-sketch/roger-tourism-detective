@@ -193,6 +193,9 @@ test('十二案完整通關、公會總章及隨機挑戰', { timeout: 100_000 }
       assert.equal(new Set(item.options).size, 4);
       assert.ok(item.hint && item.hint !== item.explain && !item.hint.includes(item.options[item.correct]),item.q);
     }
+    assert.equal(bank.filter(item=>item.refs).length,36);
+    assert.equal(new Set(bank.map(item=>item.id)).size,120);
+    for (let k=0;k<12;k++) assert.deepEqual(bank.slice(k*10,k*10+10).map((q,i)=>q.refs?i+1:0).filter(Boolean),[4,7,10]);
     const homeButton = page.getByRole('button', { name: '返回總部' });
     for (const [index, caseAnswers] of answers.entries()) {
       await page.locator('.case-grid .tile').nth(index).click();
@@ -204,10 +207,17 @@ test('十二案完整通關、公會總章及隨機挑戰', { timeout: 100_000 }
         const labels = await options.allTextContents();
         const choice = labels.findIndex(label => label.slice(2) === answer);
         assert.ok(choice >= 0, answer);
+        const law=await page.evaluate(()=>!!current().refs);
+        assert.equal(await page.locator('.exam-label').count(),Number(law));
         await options.nth(choice).click();
+        if(law){
+          const refs=await page.locator('#feedback .rule-links a').evaluateAll(nodes=>nodes.map(a=>a.href));
+          assert.ok(refs.length && refs.every(h=>h.startsWith('https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=') && h.includes('&flno=')));
+        }
         await page.getByRole('button', { name: /下一步/ }).click();
       }
       assert.match(await page.locator('.score').innerText(), /100 分/);
+      assert.match(await page.locator('.reward .exam-label').innerText(), /3 \/ 3.*7 \/ 7/);
       assert.equal(await page.locator('dialog[open]').count(), index === 11 ? 1 : 0);
       if (index === 11) {
         await page.locator('.pause').click();
@@ -481,5 +491,32 @@ test('十二案來源、說書人、關卡、搭檔和正誤回饋均可隨時�
       await inspect('#feedback',11);
       await page.locator('[data-action=next]').click();
     }
+  }finally{await browser.close();}
+});
+
+test('新法規仿題與同題號舊錯題分開複習', async()=>{
+  const browser=await launch(chromium);
+  try{
+    const page=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
+    await page.goto(origin+'/deluxe/');
+    await page.evaluate(()=>{
+      localStorage.setItem('tourismRPGPreview',JSON.stringify({best:{0:90},wrong:['0-v4-3','0-exam1-3'],questionVersion:4}));
+    });
+    await page.reload();
+    assert.equal(await page.evaluate(()=>player.best[0]),90);
+    await page.locator('[data-action=wrong]').click();
+    const types=[];
+    for(let i=0;i<2;i++){
+      const go=page.locator('[data-action=question]');
+      if(await go.count()) await go.click();
+      const [id,key]=await page.evaluate(()=>[current().id,current().choices.findIndex(x=>x.correct)]);
+      types.push(id);
+      await page.locator('.opts button').nth(key).click();
+      assert.equal(await page.locator('.rule-links').count(),Number(id.includes('exam')));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.locator('[data-action=next]').click();
+    }
+    assert.deepEqual(types.sort(),['0-exam1-3','0-v4-3']);
+    assert.equal(await page.evaluate(()=>player.wrong.length),0);
   }finally{await browser.close();}
 });
