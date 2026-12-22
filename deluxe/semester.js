@@ -77,6 +77,21 @@ const caseReadings = [
     '旅行社表示已提供部分補償，仍會和旅客協調，也考慮向航空公司求償。這些回應尚不能說明每位團員的處理結果。遊戲裡用來推算時間的數字屬於假設情境。']
 ];
 
+// Week 15: verified news video, separate from the article reading control.
+function caseVideo(i) {
+  if (i !== 8) return '';
+  return `<details class="answer-note" data-video="week15">
+    <summary>▶ 案件影片（台視新聞）</summary>
+    <article class="reading">
+      <h3>台南過年1晚6250元旅館 遭投訴衛生疑慮</h3>
+      <div class="credit">台視新聞 TTV NEWS · 2026/02/22</div>
+      <iframe title="台視新聞：臺南旅館衛生疑慮" src="https://www.youtube-nocookie.com/embed/y9ja7QXlIxk" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000"></iframe>
+      <p><a class="original" href="https://www.youtube.com/watch?v=y9ja7QXlIxk" target="_blank" rel="noopener noreferrer">無法播放？在 YouTube 觀看原始影片 ↗</a></p>
+      <p>查證任務：區分旅客的衛生疑慮、聯合稽查的事實及正式裁處的證據。</p>
+    </article>
+  </details>`;
+}
+
 function fullReading(i, explanation='') {
   const [kind,heading,opening,followup]=caseReadings[i];
   const [,credit,fact,limit]=files17[i];
@@ -93,7 +108,7 @@ function fullReading(i, explanation='') {
       <h4>還有哪些事需要查證？</h4><p>${limit}</p>
       <small>以上為教學整理。原文在來源網站另開分頁，返回後可繼續作答。</small>
     </article>
-  </details>`;
+  </details>${caseVideo(i)}`;
 }
 
 function talk(line,style='',explanation='') {
