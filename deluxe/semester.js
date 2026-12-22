@@ -81,12 +81,13 @@ const caseReadings = [
 function caseVideo(i) {
   if (i !== 8) return '';
   return `<details class="answer-note" data-video="week15">
-    <summary>▶ 案件影片（台視新聞）</summary>
+    <summary>▶ 案件影片（公視新聞）</summary>
     <article class="reading">
-      <h3>台南過年1晚6250元旅館 遭投訴衛生疑慮</h3>
-      <div class="credit">台視新聞 TTV NEWS · 2026/02/22</div>
-      <iframe title="台視新聞：臺南旅館衛生疑慮" src="https://www.youtube-nocookie.com/embed/y9ja7QXlIxk" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000"></iframe>
-      <p><a class="original" href="https://www.youtube.com/watch?v=y9ja7QXlIxk" target="_blank" rel="noopener noreferrer">無法播放？在 YouTube 觀看原始影片 ↗</a></p>
+      <h3>一晚6千旅館見蟑螂屍體 台南觀旅局派員稽查</h3>
+      <div class="credit">公視晚間新聞 · 2026/02/22</div>
+      <iframe title="公視新聞：臺南旅館衛生疑慮" src="https://www.youtube-nocookie.com/embed/kgs1Jo12hvg" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000"></iframe>
+      <p><a class="original" href="https://www.youtube.com/watch?v=kgs1Jo12hvg" target="_blank" rel="noopener noreferrer">無法播放？在 YouTube 觀看原始影片 ↗</a></p>
+      <p><a href="https://www.youtube.com/watch?v=y9ja7QXlIxk" target="_blank" rel="noopener noreferrer">台視同一案件報導 ↗</a></p>
       <p>查證任務：區分旅客的衛生疑慮、聯合稽查的事實及正式裁處的證據。</p>
     </article>
   </details>`;
